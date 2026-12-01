@@ -1,27 +1,27 @@
 {
-  "generated_at_lima": "2026-11-27T22:41:28.731548-05:00",
+  "generated_at_lima": "2026-11-30T22:41:48.388627-05:00",
   "signal_date": "2026-11-27",
   "mode": "CIERRE DIARIO",
   "market_open": false,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": 0.02913013485441925,
+    "return_estimated": 0.026967493637583256,
     "signal": "SUBE",
-    "vc_estimated": 73.49466494205198
+    "vc_estimated": 73.34022131413926
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": 0.031326904994429194,
+    "return_estimated": 0.027664404381339495,
     "signal": "SUBE",
-    "vc_estimated": 61.01982368071854,
+    "vc_estimated": 60.803126976153784,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -12.474841261333445,
-    "return_difference_pp": 0.21967701400099454
+    "vc_difference": -12.537094337985472,
+    "return_difference_pp": 0.06969107437562391
   },
   "cycle": {
     "train_window": 60,
