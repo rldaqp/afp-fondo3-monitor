@@ -1,12 +1,12 @@
 {
-  "generated_at_lima": "2026-12-02T06:41:04.075560-05:00",
+  "generated_at_lima": "2026-12-02T16:44:50.682734-05:00",
   "mode": "CIERRE DIARIO",
   "market_open": false,
-  "signal_date": "2026-11-27",
-  "vc_base": 28.0331042,
-  "vc_estimated": 28.57707325798257,
-  "return_estimated": 0.019404524525777293,
-  "signal": "SUBE",
+  "signal_date": "2026-12-02",
+  "vc_base": 29.422105790835527,
+  "vc_estimated": 29.345539513761107,
+  "return_estimated": -0.0026023384464299434,
+  "signal": "BAJA",
   "assets": [
     {
       "serie": "SPY",
@@ -25,8 +25,8 @@
       "timestamp": "2026-11-27",
       "precio_anterior": 101.44000244140624,
       "precio_actual": 106.87000274658205,
-      "retorno": 0.053529181530848735,
-      "retorno_modelo": 0.053529181530848735,
+      "retorno": 0.05352918153084918,
+      "retorno_modelo": 0.05352918153084918,
       "estado": "CIERRE DIARIO YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -69,8 +69,8 @@
       "timestamp": "2026-11-27",
       "precio_anterior": 56.400001525878906,
       "precio_actual": 58.09999847412109,
-      "retorno": 0.030141789046976397,
-      "retorno_modelo": 0.030141789046976397,
+      "retorno": 0.030141789046976175,
+      "retorno_modelo": 0.030141789046976175,
       "estado": "CIERRE DIARIO YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -88,11 +88,11 @@
   ],
   "action": "CIERRE",
   "engine": "LIVE HABITAT INDEPENDIENTE",
-  "warning": null,
-  "fx_source": "BCRP",
-  "fx_provisional": false,
+  "warning": "Cierre OLS pesado pendiente; cálculo provisional coherente con los activos del mismo día.",
+  "fx_source": "YAHOO PEN=X PROVISIONAL",
+  "fx_provisional": true,
   "fx_rule": "BCRP si existe; Yahoo PEN=X solo como respaldo provisional cuando BCRP aún no publicó la fecha.",
   "model_snapshot_source": "PREDICCION OLS EXACTA DE HÁBITAT",
-  "model_snapshot_date": "2026-11-27",
+  "model_snapshot_date": "2026-12-02",
   "note": "Cierre diario de Hábitat alineado con el OLS exacto del mismo día."
 }
