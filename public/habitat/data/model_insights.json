@@ -10,7 +10,7 @@
   "performance": {
     "window_n": 90,
     "classification_accuracy": 0.8444444444444444,
-    "mae_return_pp": 0.30344903991862154,
+    "mae_return_pp": 0.30344903991862143,
     "sube_n": 38,
     "sube_accuracy": 1.0,
     "baja_n": 40,
@@ -19,15 +19,22 @@
     "neutro_accuracy": 0.4166666666666667
   },
   "uncertainty": {
-    "relative_q80": 0.004611725602356377,
+    "relative_q80": 0.004611725602356384,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
     "zero_change_mae_pp": 0.9817148855152761,
-    "ols_mae_pp": 0.30344903991862154,
-    "ols_mae_improvement_vs_zero": 0.6908990131494754
+    "ols_mae_pp": 0.30344903991862143,
+    "ols_mae_improvement_vs_zero": 0.6908990131494755
   },
   "contributions": [
+    {
+      "feature": "ret_USD_PEN",
+      "label": "USD/PEN",
+      "value": -0.027699448741103194,
+      "coefficient": 0.16085707630092597,
+      "contribution_pp": -0.4455652339641224
+    },
     {
       "feature": "ret_EEM",
       "label": "EEM",
@@ -55,13 +62,6 @@
       "value": 0.020646765793411292,
       "coefficient": 0.031742611299552415,
       "contribution_pp": 0.06553822611731495
-    },
-    {
-      "feature": "ret_USD_PEN",
-      "label": "USD/PEN",
-      "value": 0.0026770275118845888,
-      "coefficient": 0.16085707630092597,
-      "contribution_pp": 0.04306188187388973
     },
     {
       "feature": "ret_FCX",
