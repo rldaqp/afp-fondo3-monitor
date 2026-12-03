@@ -1,7 +1,7 @@
 {
   "descripcion": "Experimento octubre 2026: amortiguación del 20% del movimiento diario de los modelos. Reanclaje al VC SBS de la rueda anterior cuando está disponible; de lo contrario encadenamiento independiente de cada serie experimental. No es VC oficial.",
   "fuente_version": "v3-30vc-through-20260930",
-  "fuente_generado": "2026-12-03T15:14:39.067523-05:00",
+  "fuente_generado": "2026-12-03T15:17:43.733856-05:00",
   "formula_niveles": "ancla_niveles + 0.8 * (niveles_hoy - niveles_ayer)",
   "formula_retornos": "ancla_retornos * (1 + 0.8 * retorno_estimado_hoy)",
   "observaciones": [
@@ -622,8 +622,8 @@
     },
     {
       "fecha": "2026-12-01",
-      "vc_sbs": null,
-      "vc_sbs_origen": "pendiente",
+      "vc_sbs": 62.4946776,
+      "vc_sbs_origen": "monitor",
       "vc_sbs_anterior": 62.2142334,
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.2142334,
@@ -632,21 +632,21 @@
       "vc_niveles_defensivo": 62.81570510565481,
       "vc_retornos_visor": 62.94468415584447,
       "vc_retornos_defensivo": 62.79859400467557,
-      "error_abs_niveles_defensivo": null,
-      "error_abs_retornos_defensivo": null
+      "error_abs_niveles_defensivo": 0.3210275056548042,
+      "error_abs_retornos_defensivo": 0.3039164046755687
     },
     {
       "fecha": "2026-12-02",
       "vc_sbs": null,
       "vc_sbs_origen": "pendiente",
-      "vc_sbs_anterior": null,
-      "anclaje_tipo": "encadenado desde proyección 20% de rueda anterior",
-      "anclaje_niveles": 62.81570510565481,
-      "anclaje_retornos": 62.79859400467557,
+      "vc_sbs_anterior": 62.4946776,
+      "anclaje_tipo": "SBS oficial de rueda anterior",
+      "anclaje_niveles": 62.4946776,
+      "anclaje_retornos": 62.4946776,
       "vc_niveles_visor": 63.36947230811577,
-      "vc_niveles_defensivo": 62.433768728004914,
-      "vc_retornos_visor": 62.481065058094075,
-      "vc_retornos_defensivo": 62.428559548131396,
+      "vc_niveles_defensivo": 62.11274122235011,
+      "vc_retornos_visor": 62.03437302572686,
+      "vc_retornos_defensivo": 62.126433940581485,
       "error_abs_niveles_defensivo": null,
       "error_abs_retornos_defensivo": null
     }

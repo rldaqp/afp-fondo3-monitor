@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-03T15:14:39.067523-05:00",
+  "generated_at_lima": "2026-12-03T15:17:43.733856-05:00",
   "model_version": "v3-30vc-through-20260930",
   "history_start": "2026-01-05",
   "training": {
@@ -50,14 +50,14 @@
   "metrics": {
     "validation_from_2026_08_18": {
       "niveles": {
-        "n": 42,
-        "mae_pct": 1.0270387993402537,
-        "rmse_pct": 1.1522772963146741
+        "n": 43,
+        "mae_pct": 1.053473444656671,
+        "rmse_pct": 1.1856401064648392
       },
       "retornos": {
-        "n": 42,
-        "mae_pct": 0.5026360223444847,
-        "rmse_pct": 0.710850133423749
+        "n": 43,
+        "mae_pct": 0.5076926685577368,
+        "rmse_pct": 0.7110659492976891
       }
     },
     "retrospective_before_2026_07_07": {
@@ -77,9 +77,9 @@
     "market_date": "2026-12-02",
     "vc_niveles": 63.36947230811577,
     "ret_vc_estimado": -0.007365500422601518,
-    "vc_retornos": 62.481065058094075,
-    "latest_sbs_date": "2026-11-30",
-    "latest_sbs_vc": 62.2142334
+    "vc_retornos": 62.03437302572686,
+    "latest_sbs_date": "2026-12-01",
+    "latest_sbs_vc": 62.4946776
   },
   "sources": {
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
@@ -3610,19 +3610,19 @@
     },
     {
       "fecha": "2026-12-01",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 739.05,
       "EEM": 60.42,
       "MCHI": 47.71,
       "QQQ": 670.01,
       "SPBLSCUP": 365.32,
       "source": "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA",
-      "vc_sbs": null,
+      "vc_sbs": 62.4946776,
       "vc_niveles": 63.84689278017814,
       "ret_vc_estimado": 0.011740894581921625,
       "vc_retornos": 62.94468415584447,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null
+      "error_niveles_pct": 2.1637285479461976,
+      "error_retornos_pct": 0.7200718095143221
     },
     {
       "fecha": "2026-12-02",
@@ -3636,10 +3636,10 @@
       "vc_sbs": null,
       "vc_niveles": 63.36947230811577,
       "ret_vc_estimado": -0.007365500422601518,
-      "vc_retornos": 62.481065058094075,
+      "vc_retornos": 62.03437302572686,
       "error_niveles_pct": null,
       "error_retornos_pct": null
     }
   ],
-  "data_revision": "5f820a65d93606af22a35ab67b064a2fddad8713c9aa10e8e59ebc54c02f045b"
+  "data_revision": "f63fa9d88ba04fc48ccd64c356754445c73bf806f7180226e77c357ab464d494"
 }
