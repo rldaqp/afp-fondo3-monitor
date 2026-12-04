@@ -1,7 +1,7 @@
 {
   "afp": "Hábitat",
   "fund": 3,
-  "generated_at_lima": "2026-12-03T20:14:48.604736-05:00",
+  "generated_at_lima": "2026-12-04T01:51:37.256320-05:00",
   "model": "OLS rolling 90",
   "window": 90,
   "threshold": 0.001,
@@ -10,11 +10,11 @@
   "training_n": 90,
   "latest_sbs_date": "2026-12-01",
   "latest_sbs_vc": 29.5462454,
-  "latest_market_date": "2026-12-02",
-  "latest_estimate_date": "2026-12-02",
-  "latest_estimated_vc": 29.4565321506906,
-  "latest_return_estimated": -0.0030363671625567145,
-  "signal": "BAJA",
+  "latest_market_date": "2026-12-03",
+  "latest_estimate_date": "2026-12-03",
+  "latest_estimated_vc": 29.705160058624777,
+  "latest_return_estimated": 0.00844050164025674,
+  "signal": "SUBE",
   "estimate_type": "CIERRE DIARIO · OLS ROLLING 90 · MISMA METODOLOGÍA PROFUTURO",
   "coefficients": {
     "intercept": -0.0006829170619889401,
@@ -39,8 +39,8 @@
     "EEM",
     "USD_PEN"
   ],
-  "latest_fx_source": "BCRP",
-  "latest_fx_provisional": false,
+  "latest_fx_source": "YAHOO PEN=X PROVISIONAL",
+  "latest_fx_provisional": true,
   "sources": {
     "sbs": "SBS oficial · Hábitat Fondo 3",
     "market": "Yahoo Finance actualizado; respaldo guardado solo donde Yahoo no trae valor; BCRP exclusivo para USD/PEN hasta 2026-12-02; reintento individual Yahoo habilitado para huecos recientes",
