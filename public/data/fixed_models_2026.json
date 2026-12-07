@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-07T10:37:47.382385-05:00",
+  "generated_at_lima": "2026-12-07T10:44:25.662187-05:00",
   "model_version": "v3-30vc-through-20260930",
   "history_start": "2026-01-05",
   "training": {
@@ -50,14 +50,14 @@
   "metrics": {
     "validation_from_2026_08_18": {
       "niveles": {
-        "n": 43,
-        "mae_pct": 1.053473444656671,
-        "rmse_pct": 1.1856401064648392
+        "n": 45,
+        "mae_pct": 1.0779031392217338,
+        "rmse_pct": 1.2099426157702475
       },
       "retornos": {
-        "n": 43,
-        "mae_pct": 0.5076926685577368,
-        "rmse_pct": 0.7110659492976891
+        "n": 45,
+        "mae_pct": 0.5218617800491573,
+        "rmse_pct": 0.7168127049843298
       }
     },
     "retrospective_before_2026_07_07": {
@@ -77,9 +77,9 @@
     "market_date": "2026-12-04",
     "vc_niveles": 62.90918217281485,
     "ret_vc_estimado": -0.017509452193465655,
-    "vc_retornos": 61.70012533497563,
-    "latest_sbs_date": "2026-12-01",
-    "latest_sbs_vc": 62.4946776
+    "vc_retornos": 61.80878719430716,
+    "latest_sbs_date": "2026-12-03",
+    "latest_sbs_vc": 62.9103123
   },
   "sources": {
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
@@ -3626,35 +3626,35 @@
     },
     {
       "fecha": "2026-12-02",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 738.86,
       "EEM": 59.98,
       "MCHI": 47.68,
       "QQQ": 666.26,
       "SPBLSCUP": 364.53,
       "source": "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA",
-      "vc_sbs": null,
+      "vc_sbs": 62.6047142,
       "vc_niveles": 63.36947230811577,
       "ret_vc_estimado": -0.007365500422601518,
       "vc_retornos": 62.03437302572686,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null
+      "error_niveles_pct": 1.2215663275334743,
+      "error_retornos_pct": -0.911019531933488
     },
     {
       "fecha": "2026-12-03",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 739.18,
       "EEM": 60.55,
       "MCHI": 47.07,
       "QQQ": 672.16,
       "SPBLSCUP": 367.56,
       "source": "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA",
-      "vc_sbs": null,
+      "vc_sbs": 62.9103123,
       "vc_niveles": 64.15890384797598,
       "ret_vc_estimado": 0.012337368149775055,
-      "vc_retornos": 62.79971392368573,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null
+      "vc_retornos": 63.37709160699685,
+      "error_niveles_pct": 1.9847168172076879,
+      "error_retornos_pct": 0.741975822295915
     },
     {
       "fecha": "2026-12-04",
@@ -3668,10 +3668,10 @@
       "vc_sbs": null,
       "vc_niveles": 62.90918217281485,
       "ret_vc_estimado": -0.017509452193465655,
-      "vc_retornos": 61.70012533497563,
+      "vc_retornos": 61.80878719430716,
       "error_niveles_pct": null,
       "error_retornos_pct": null
     }
   ],
-  "data_revision": "7bc1b82fc24ca6cda838d09ff7114b9532e6ffc435282f4f6f1fe06063dcb020"
+  "data_revision": "7992a3f96056c7b38a0e5c28c1d33adeae4c26f3e2cc547ce7bdb6d4ac8cfeac"
 }
