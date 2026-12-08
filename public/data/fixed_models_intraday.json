@@ -1,6 +1,6 @@
 {
-  "generated_at_lima": "2026-12-08T16:25:10.778763-05:00",
-  "generated_at_ny": "2026-12-08T16:25:10.778763-05:00",
+  "generated_at_lima": "2026-12-08T16:28:39.744282-05:00",
+  "generated_at_ny": "2026-12-08T16:28:39.744282-05:00",
   "signal_date": "2026-12-08",
   "market_open": false,
   "session_open_ny": "2026-12-08T09:30:00-05:00",
@@ -12,7 +12,6 @@
   "fresh_factors": 4,
   "total_factors": 5,
   "problems": [
-    "SPBLSCUP google_finance_snapshot: ValueError: Google: SPBLSCUP sin precio principal",
     "SPBLSCUP: falta cierre confirmado de 2026-12-08; dato 2026-12-07"
   ],
   "base_revision": "6aa44eccc6bf2bfb46e0369956a91073c591e3c84412881edad821991d6df7bb",
@@ -117,7 +116,7 @@
     {
       "ticker": "SPBLSCUP",
       "timestamp": "2026-12-07",
-      "quote_timestamp": null,
+      "quote_timestamp": "2026-12-07T17:56:23-05:00",
       "fresh": false,
       "close_confirmed": false,
       "price_previous": 363.76,
@@ -132,7 +131,7 @@
       "return_contribution": 0.0,
       "level_weight_abs_pct": 11.081987820945354,
       "return_weight_abs_pct": 0.0,
-      "source": "CIERRE PREVIO · FALLBACK NO ACTUAL"
+      "source": "GOOGLE FINANCE SPBLSCUP · SNAPSHOT NO CONSOLIDADO + CIERRE BASE FIJA"
     }
   ],
   "weight_note": "Peso relativo del aporte absoluto; no representa tenencia de cartera.",
