@@ -10,7 +10,7 @@
   "performance": {
     "window_n": 90,
     "classification_accuracy": 0.8444444444444444,
-    "mae_return_pp": 0.29552162642642676,
+    "mae_return_pp": 0.2955216264264269,
     "sube_n": 39,
     "sube_accuracy": 1.0,
     "baja_n": 39,
@@ -19,21 +19,21 @@
     "neutro_accuracy": 0.4166666666666667
   },
   "uncertainty": {
-    "relative_q80": 0.004611725602356321,
+    "relative_q80": 0.004611725602356316,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
     "zero_change_mae_pp": 0.9413002550015535,
-    "ols_mae_pp": 0.29552162642642676,
-    "ols_mae_improvement_vs_zero": 0.6860495629782454
+    "ols_mae_pp": 0.2955216264264269,
+    "ols_mae_improvement_vs_zero": 0.6860495629782453
   },
   "contributions": [
     {
       "feature": "ret_USD_PEN",
       "label": "USD/PEN",
       "value": -0.029428909948053028,
-      "coefficient": 0.48577355434893776,
-      "contribution_pp": -1.4295786186080532
+      "coefficient": 0.4857735543489382,
+      "contribution_pp": -1.4295786186080546
     },
     {
       "feature": "ret_EEM",
@@ -46,43 +46,43 @@
       "feature": "ret_EPU",
       "label": "EPU",
       "value": -0.011469064525113981,
-      "coefficient": 0.15587159469527614,
-      "contribution_pp": -0.17877013771925362
+      "coefficient": 0.15587159469527628,
+      "contribution_pp": -0.1787701377192538
     },
     {
       "feature": "ret_SPY",
       "label": "SPY",
       "value": -0.009531922698751805,
-      "coefficient": 0.11417860343585816,
-      "contribution_pp": -0.10883416218020373
+      "coefficient": 0.11417860343585796,
+      "contribution_pp": -0.10883416218020353
     },
     {
       "feature": "ret_MCHI",
       "label": "MCHI",
       "value": 0.008802057348541448,
-      "coefficient": -0.11530441103421256,
+      "coefficient": -0.11530441103421257,
       "contribution_pp": -0.10149160384629342
     },
     {
       "feature": "intercept",
       "label": "Base",
       "value": 1.0,
-      "coefficient": -0.0006406661328697837,
-      "contribution_pp": -0.06406661328697837
+      "coefficient": -0.000640666132869783,
+      "contribution_pp": -0.0640666132869783
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
       "value": -0.028116914893654532,
-      "coefficient": 0.021706900040335333,
-      "contribution_pp": -0.06103310610391747
+      "coefficient": 0.021706900040335486,
+      "contribution_pp": -0.0610331061039179
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
       "value": -0.016691459031858313,
-      "coefficient": 0.035284478952437026,
-      "contribution_pp": -0.058894943489506954
+      "coefficient": 0.03528447895243686,
+      "contribution_pp": -0.058894943489506676
     }
   ],
   "quality": {
