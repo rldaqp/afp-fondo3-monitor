@@ -1,6 +1,6 @@
 {
-  "generated_at_lima": "2026-12-08T16:11:47.328897-05:00",
-  "generated_at_ny": "2026-12-08T16:11:47.328897-05:00",
+  "generated_at_lima": "2026-12-08T16:16:41.777430-05:00",
+  "generated_at_ny": "2026-12-08T16:16:41.777430-05:00",
   "signal_date": "2026-12-08",
   "market_open": false,
   "session_open_ny": "2026-12-08T09:30:00-05:00",
@@ -9,11 +9,9 @@
   "next_session_close_ny": "2026-12-09T16:00:00-05:00",
   "mode": "CIERRE / ÚLTIMO SNAPSHOT",
   "close_consolidated": false,
-  "fresh_factors": 3,
+  "fresh_factors": 4,
   "total_factors": 5,
   "problems": [
-    "SPY google_finance_snapshot: ValueError: Google: SPY sin identidad principal verificable",
-    "SPY: falta cierre confirmado de 2026-12-08; dato 2026-12-08",
     "SPBLSCUP: falta cierre confirmado de 2026-12-08; dato 2026-12-07"
   ],
   "base_revision": "6aa44eccc6bf2bfb46e0369956a91073c591e3c84412881edad821991d6df7bb",
@@ -22,12 +20,12 @@
   "previous_close_rule": "Cierre regular validado de la sesión anterior; sin reutilizar otra fecha.",
   "models": {
     "niveles": {
-      "vc_intraday": 62.14007612527319,
+      "vc_intraday": 62.14784332550659,
       "equation": "VC = 13.88935016 - 0.03515844·SPY + 0.74157875·EEM - 0.10681725·MCHI + 0.03592193·QQQ + 0.03329520·SPBLSCUP"
     },
     "retornos": {
-      "return_intraday": 0.005484200531053649,
-      "vc_intraday": 61.180689181734095,
+      "return_intraday": 0.005588411296966336,
+      "vc_intraday": 61.18703009338177,
       "base_vc": 60.84699207548073,
       "base_date": "2026-12-07",
       "base_rule": "VC estimado por retornos de la sesión anterior",
@@ -38,22 +36,22 @@
     {
       "ticker": "SPY",
       "timestamp": "2026-12-08",
-      "quote_timestamp": "2026-12-08T15:55:00-05:00",
-      "fresh": false,
-      "close_confirmed": false,
+      "quote_timestamp": "2026-12-08T16:00:00-05:00",
+      "fresh": true,
+      "close_confirmed": true,
       "price_previous": 721.14,
-      "price_current": 724.3699951171875,
-      "return": 0.004479012559541085,
+      "price_current": 724.36,
+      "return": 0.004465152397592709,
       "previous_close_date": "2026-12-07",
       "previous_close_basis": "CIERRE BASE FIJA",
       "provider_previous_close": null,
       "level_coefficient": -0.03515844391161688,
       "return_coefficient": -0.6302663993238228,
-      "level_contribution": -25.467721844585828,
-      "return_contribution": -0.002822971118428139,
-      "level_weight_abs_pct": 23.304475502350492,
-      "return_weight_abs_pct": 25.274784126852634,
-      "source": "YAHOO SPY · SNAPSHOT NO CONSOLIDADO + CIERRE BASE FIJA"
+      "level_contribution": -25.4673704318188,
+      "return_contribution": -0.0028142355240628907,
+      "level_weight_abs_pct": 23.302647580727324,
+      "return_weight_abs_pct": 25.00240303122333,
+      "source": "YAHOO SPY · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
       "ticker": "EEM",
@@ -62,17 +60,17 @@
       "fresh": true,
       "close_confirmed": true,
       "price_previous": 58.03,
-      "price_current": 58.41,
-      "return": 0.006548337067034282,
+      "price_current": 58.42,
+      "return": 0.006720661726693056,
       "previous_close_date": "2026-12-07",
       "previous_close_basis": "CIERRE BASE FIJA",
       "provider_previous_close": null,
       "level_coefficient": 0.7415787466367807,
       "return_coefficient": 0.5540424204898641,
-      "level_contribution": 43.315614591054356,
-      "return_contribution": 0.003628056518803171,
-      "level_weight_abs_pct": 39.63635559028535,
-      "return_weight_abs_pct": 32.48292011001135,
+      "level_contribution": 43.32303037852073,
+      "return_contribution": 0.00372353169035061,
+      "level_weight_abs_pct": 39.6405789809574,
+      "return_weight_abs_pct": 33.08082753758805,
       "source": "YAHOO EEM · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
@@ -91,8 +89,8 @@
       "return_coefficient": -0.012803321943839846,
       "level_contribution": -5.048183203957529,
       "return_contribution": -7.356665087969223e-05,
-      "level_weight_abs_pct": 4.619386945009203,
-      "return_weight_abs_pct": 0.6586610850468348,
+      "level_weight_abs_pct": 4.61908835227823,
+      "return_weight_abs_pct": 0.6535853304473678,
       "source": "YAHOO MCHI · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
@@ -111,8 +109,8 @@
       "return_coefficient": 0.5371307116230812,
       "level_contribution": 23.339556211187144,
       "return_contribution": 0.0046445263036211165,
-      "level_weight_abs_pct": 21.357077766065437,
-      "return_weight_abs_pct": 41.583634678089176,
+      "level_weight_abs_pct": 21.35569726509168,
+      "return_weight_abs_pct": 41.26318410074125,
       "source": "YAHOO QQQ · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
@@ -131,7 +129,7 @@
       "return_coefficient": 0.27871670470934645,
       "level_contribution": 12.111460209797793,
       "return_contribution": 0.0,
-      "level_weight_abs_pct": 11.08270419628951,
+      "level_weight_abs_pct": 11.081987820945354,
       "return_weight_abs_pct": 0.0,
       "source": "GOOGLE FINANCE SPBLSCUP · SNAPSHOT NO CONSOLIDADO + CIERRE BASE FIJA"
     }
