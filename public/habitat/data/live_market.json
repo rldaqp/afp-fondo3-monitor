@@ -1,12 +1,12 @@
 {
-  "generated_at_lima": "2026-12-07T21:52:41.067445-05:00",
+  "generated_at_lima": "2026-12-08T00:42:29.157917-05:00",
   "mode": "CIERRE DIARIO",
   "market_open": false,
-  "signal_date": "2026-12-04",
-  "vc_base": 29.8772586,
-  "vc_estimated": 29.91354805872498,
-  "return_estimated": 0.0012146180883201294,
-  "signal": "SUBE",
+  "signal_date": "2026-12-07",
+  "vc_base": 29.551188785301452,
+  "vc_estimated": 28.66108746882029,
+  "return_estimated": -0.030120660219391623,
+  "signal": "BAJA",
   "assets": [
     {
       "serie": "SPY",
@@ -80,19 +80,19 @@
       "timestamp": "2026-12-03",
       "precio_anterior": 3.471,
       "precio_actual": 3.471,
-      "retorno": 0.026983618176389834,
-      "retorno_modelo": 0.026983618176389834,
+      "retorno": 0.0,
+      "retorno_modelo": 0.0,
       "estado": "BCRP REZAGADO · MODELO USA 0 %",
       "usado_modelo": true
     }
   ],
   "action": "CIERRE",
   "engine": "LIVE HABITAT INDEPENDIENTE",
-  "warning": null,
+  "warning": "Cierre OLS pesado pendiente; cálculo provisional coherente con los activos del mismo día.",
   "fx_source": "YAHOO PEN=X PROVISIONAL",
   "fx_provisional": true,
   "fx_rule": "Histórico/entrenamiento: BCRP. Predicción: BCRP si existe; si está rezagado, Yahoo PEN=X provisional; 0 % solo si ambas fuentes faltan.",
   "model_snapshot_source": "PREDICCION OLS EXACTA DE HÁBITAT",
-  "model_snapshot_date": "2026-12-04",
+  "model_snapshot_date": "2026-12-07",
   "note": "Cierre diario de Hábitat alineado con el OLS exacto del mismo día."
 }
