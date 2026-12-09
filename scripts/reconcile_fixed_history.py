@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from fixed_model_contract import FACTORS, recalculate, validate_snapshot
+from fixed_model_contract import FACTORS, BVL_HOLIDAYS, confirmed_close, recalculate, validate_snapshot
 from build_fixed_levels_returns_monitor import (
     LEVEL_COEFF, RETURN_COEFF, TRAIN_R2_LEVEL, TRAIN_R2_RETURN,
     TRAIN_ADJ_R2_LEVEL, TRAIN_ADJ_R2_RETURN,
@@ -40,7 +40,9 @@ def cache_close(root, snap):
         with path.open(encoding="utf-8") as f:
             rows = {r["fecha"]: r for r in csv.DictReader(f)}
         rows[snap["signal_date"]] = {"fecha": snap["signal_date"], **{f: prices[f] for f in factors},
-                                    "source": "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO"}
+                                    "source": ("FERIADO BVL · ARRASTRE CIERRE 2026-12-07; NO COTIZACIÓN NUEVA"
+                                               if factors == ["SPBLSCUP"] and snap["signal_date"] in BVL_HOLIDAYS
+                                               else "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO")}
         write_rows(path, [rows[k] for k in sorted(rows)])
 
 
@@ -77,6 +79,27 @@ def main(sbs_only=False, root=ROOT):
     if root == ROOT:
         synchronize_calibration(base)
     recalculate(base, official)
+    if sbs_only and snap_path.exists():
+        old = json.loads(snap_path.read_text(encoding="utf-8"))
+        target = old["signal_date"]
+        if target in BVL_HOLIDAYS and target > base["latest"]["market_date"] and confirmed_close(old):
+            # Rebuild the missing holiday row from the previously published, dated close.
+            old["close_consolidated"] = True
+            old["base_revision"] = base["data_revision"]
+            # SBS may have reanchored the historical base since publication.
+            prior = base["rows"][-1]
+            anchor = prior["vc_sbs"] if prior["vc_sbs"] is not None else prior["vc_retornos"]
+            old["models"]["retornos"]["base_vc"] = anchor
+            old["models"]["retornos"]["vc_intraday"] = anchor * (1 + old["models"]["retornos"]["return_intraday"])
+            old["latest_sbs_date"] = base["latest"]["latest_sbs_date"]
+            old["latest_sbs_vc"] = base["latest"]["latest_sbs_vc"]
+            validate_snapshot(base, old)
+            row = {k: None for k in prior}
+            row.update({"fecha": target, "source": "CIERRE NY VERIFICADO · FERIADO BVL · SPBLSCUP 2026-12-07"})
+            row.update({t["ticker"]: t["price_current"] for t in old["tickers"]})
+            base["rows"].append(row)
+            cache_close(root, old)
+            recalculate(base, official)
     if not sbs_only:
         snap = json.loads(snap_path.read_text(encoding="utf-8"))
         validate_snapshot(base, snap)
@@ -89,7 +112,7 @@ def main(sbs_only=False, root=ROOT):
                 base["rows"].append(row)
                 base["rows"].sort(key=lambda r: r["fecha"])
             row.update({t["ticker"]: t["price_current"] for t in snap["tickers"]})
-            row["source"] = "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA"
+            row["source"] = ("CIERRE NY VERIFICADO · FERIADO BVL · SPBLSCUP 2026-12-07" if target in BVL_HOLIDAYS else "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA")
             cache_close(root, snap)
             recalculate(base, official)
         snap["base_revision"] = base["data_revision"]

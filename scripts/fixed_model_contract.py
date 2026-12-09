@@ -6,6 +6,25 @@ import json
 import math
 
 FACTORS = ["SPY", "EEM", "MCHI", "QQQ", "SPBLSCUP"]
+# Confirmed BVL holidays; extend only from the official exchange calendar.
+BVL_HOLIDAYS = {"2026-12-08", "2026-12-09"}
+
+def factor_date(row, factor):
+    if factor == "SPBLSCUP" and row["fecha"] in BVL_HOLIDAYS:
+        return "2026-12-07"
+    return row["fecha"]
+
+def confirmed_close(snap):
+    if snap["market_open"]:
+        return False
+    holiday = snap["signal_date"] in BVL_HOLIDAYS
+    return all(
+        (not t["fresh"] and not t.get("close_confirmed")
+         and t["timestamp"] == "2026-12-07" and t["return"] == 0)
+        if holiday and t["ticker"] == "SPBLSCUP"
+        else (t["fresh"] and t.get("close_confirmed") and t["timestamp"] == snap["signal_date"])
+        for t in snap["tickers"]
+    )
 
 
 def finite(v):
@@ -80,7 +99,7 @@ def validate_snapshot(base, snap):
         f = t["ticker"]
         assert finite(t["price_current"]) and t["price_current"] > 0
         close(t["price_previous"], prior[f], (f, "cierre previo"))
-        assert t["previous_close_date"] == prior["fecha"] < target
+        assert t["previous_close_date"] == factor_date(prior, f) < target
         close(t["return"], t["price_current"]/t["price_previous"]-1, (f, "retorno"))
         close(t["level_contribution"], lc[f]*t["price_current"], (f, "aporte niveles"))
         close(t["return_contribution"], rc[f]*t["return"], (f, "aporte retornos"))
@@ -114,7 +133,7 @@ def validate_snapshot(base, snap):
     assert snap["total_factors"] == 5
     mode = ("INTRADÍA" if snap["fresh_factors"] == 5 else "INTRADÍA PARCIAL") if snap["market_open"] else "CIERRE / ÚLTIMO SNAPSHOT"
     assert snap["mode"] == mode
-    consolidated = not snap["market_open"] and snap["fresh_factors"] == 5 and all(t.get("close_confirmed") for t in tickers)
+    consolidated = confirmed_close(snap)
     assert snap["close_consolidated"] == consolidated
     assert snap["base_revision"] == history_revision(base), "Snapshot calculado con otra base SBS/histórica"
     assert snap["latest_sbs_date"] == base["latest"]["latest_sbs_date"]

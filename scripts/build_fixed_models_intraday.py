@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from fixed_market_quotes import google_html_quote, positive, session_context, yahoo_chart_quote
-from fixed_model_contract import history_revision, validate_snapshot
+from fixed_model_contract import BVL_HOLIDAYS, factor_date, confirmed_close, history_revision, validate_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "public" / "data" / "fixed_models_2026.json"
@@ -32,7 +32,7 @@ def validated_previous_close_map(rows, target_date):
     if not eligible:
         raise ValueError("No existe la sesión anterior en la base fija")
     prior = eligible[-1]
-    return {f: {"price": float(prior[f]), "date": prior["fecha"]} for f in FACTORS if positive(prior.get(f))}
+    return {f: {"price": float(prior[f]), "date": factor_date(prior, f)} for f in FACTORS if positive(prior.get(f))}
 
 
 def quote_record(ticker, price, stamp, confirmed, baseline, now, provider):
@@ -85,6 +85,15 @@ def build_snapshot(base, now, previous_snapshot=None):
     previous_map = {t["ticker"]: t for t in (previous_snapshot or {}).get("tickers", [])}
     for ticker in FACTORS:
         failures = []
+        if ticker == "SPBLSCUP" and target in BVL_HOLIDAYS:
+            prior = baseline[ticker]
+            fmap[ticker] = {
+                "precio_anterior": prior["price"], "precio_actual": prior["price"], "retorno": 0.0,
+                "timestamp": prior["date"], "quote_timestamp": None, "fresh": False, "close_confirmed": False,
+                "previous_close_date": prior["date"], "previous_close_basis": "CIERRE BASE FIJA",
+                "provider_previous_close": None, "source": "FERIADO BVL · ÚLTIMO CIERRE VÁLIDO",
+            }
+            continue
         providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot]
         for provider in providers:
             try:
@@ -163,6 +172,7 @@ def build_snapshot(base, now, previous_snapshot=None):
         "weight_note": "Peso relativo del aporte absoluto; no representa tenencia de cartera.",
         "source_live": "Cierre regular Yahoo con hora propia; Google Finance con precio y fecha del instrumento principal.",
     }
+    payload["close_consolidated"] = confirmed_close(payload)
     validate_snapshot(base, payload)
     return payload
 

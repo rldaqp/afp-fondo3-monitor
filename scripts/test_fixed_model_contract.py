@@ -104,6 +104,22 @@ class ModelTests(unittest.TestCase):
         self.assertFalse(snap["close_consolidated"])
         self.assertEqual(snap["tickers"][-1]["timestamp"], "2026-09-02")
 
+    def test_bvl_holiday_preserves_real_date_and_consolidates_four(self):
+        base, official = fixture()
+        prior = base["rows"][-1]
+        prior["fecha"] = "2026-12-07"
+        recalculate(base, official)
+        now = datetime(2026, 12, 8, 18, 30, tzinfo=NY)
+        def holiday_provider(ticker, now, baseline):
+            return quote_record(ticker, baseline["price"] * 1.001,
+                                datetime(2026, 12, 8, 16, 0, tzinfo=NY), True, baseline, now, "TEST")
+        with patch("build_fixed_models_intraday.liquid_snapshot", holiday_provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=AssertionError("BVL closed")):
+            snap = build_snapshot(base, now)
+        self.assertEqual(snap["fresh_factors"], 4)
+        self.assertTrue(snap["close_consolidated"])
+        self.assertEqual(snap["tickers"][-1]["timestamp"], "2026-12-07")
+        self.assertEqual(snap["tickers"][-1]["return"], 0)
+
     def test_same_inputs_reproduce_sheet(self):
         base, official = fixture()
         official["2026-09-01"] = 70.8600385
