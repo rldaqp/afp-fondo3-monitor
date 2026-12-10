@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-10T15:45:22.061217-05:00",
+  "generated_at_lima": "2026-12-10T15:50:34.180657-05:00",
   "model_version": "v3-30vc-through-20260930",
   "history_start": "2026-01-05",
   "training": {
@@ -50,14 +50,14 @@
   "metrics": {
     "validation_from_2026_08_18": {
       "niveles": {
-        "n": 45,
-        "mae_pct": 1.0779031392217338,
-        "rmse_pct": 1.2099426157702475
+        "n": 46,
+        "mae_pct": 1.0772652486107328,
+        "rmse_pct": 1.206663829108398
       },
       "retornos": {
-        "n": 45,
-        "mae_pct": 0.5218617800491573,
-        "rmse_pct": 0.7168127049843298
+        "n": 46,
+        "mae_pct": 0.5261465515229087,
+        "rmse_pct": 0.7168594813470497
       }
     },
     "retrospective_before_2026_07_07": {
@@ -77,9 +77,9 @@
     "market_date": "2026-12-09",
     "vc_niveles": 62.71397525953811,
     "ret_vc_estimado": 0.008562097688583261,
-    "vc_retornos": 61.710919422315584,
-    "latest_sbs_date": "2026-12-03",
-    "latest_sbs_vc": 62.9103123
+    "vc_retornos": 62.15781000116258,
+    "latest_sbs_date": "2026-12-04",
+    "latest_sbs_vc": 62.2563865
   },
   "sources": {
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
@@ -3658,19 +3658,19 @@
     },
     {
       "fecha": "2026-12-04",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 728.08,
       "EEM": 59.13,
       "MCHI": 46.58,
       "QQQ": 654.41,
       "SPBLSCUP": 367.51,
       "source": "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA",
-      "vc_sbs": null,
+      "vc_sbs": 62.2563865,
       "vc_niveles": 62.90918217281485,
       "ret_vc_estimado": -0.017509452193465655,
       "vc_retornos": 61.80878719430716,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null
+      "error_niveles_pct": 1.0485601711156978,
+      "error_retornos_pct": -0.7189612678417223
     },
     {
       "fecha": "2026-12-07",
@@ -3684,7 +3684,7 @@
       "vc_sbs": null,
       "vc_niveles": 61.80059330551584,
       "ret_vc_estimado": -0.015560815257591964,
-      "vc_retornos": 60.84699207548073,
+      "vc_retornos": 61.28762637106825,
       "error_niveles_pct": null,
       "error_retornos_pct": null
     },
@@ -3700,7 +3700,7 @@
       "vc_sbs": null,
       "vc_niveles": 62.14784332550659,
       "ret_vc_estimado": 0.005588411296966336,
-      "vc_retornos": 61.18703009338177,
+      "vc_retornos": 61.630126834644585,
       "error_niveles_pct": null,
       "error_retornos_pct": null
     },
@@ -3716,10 +3716,10 @@
       "vc_sbs": null,
       "vc_niveles": 62.71397525953811,
       "ret_vc_estimado": 0.008562097688583261,
-      "vc_retornos": 61.710919422315584,
+      "vc_retornos": 62.15781000116258,
       "error_niveles_pct": null,
       "error_retornos_pct": null
     }
   ],
-  "data_revision": "b8f9889f55b53a01e678b8bcc60163453f53b224a69545df7fb9e66b5738df78"
+  "data_revision": "3f8e37b47ae1d8e61f0c63bf7d4e5f63d49350dee9b1ef966e55df1515647a70"
 }
