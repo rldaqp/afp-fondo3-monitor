@@ -9,79 +9,79 @@
   },
   "performance": {
     "window_n": 90,
-    "classification_accuracy": 0.8444444444444444,
-    "mae_return_pp": 0.29552162642642676,
+    "classification_accuracy": 0.8555555555555555,
+    "mae_return_pp": 0.29439260327682815,
     "sube_n": 39,
     "sube_accuracy": 1.0,
-    "baja_n": 39,
-    "baja_accuracy": 0.8205128205128205,
-    "neutro_n": 12,
-    "neutro_accuracy": 0.4166666666666667
+    "baja_n": 40,
+    "baja_accuracy": 0.825,
+    "neutro_n": 11,
+    "neutro_accuracy": 0.45454545454545453
   },
   "uncertainty": {
-    "relative_q80": 0.004611725602356321,
+    "relative_q80": 0.0046117256023563286,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
-    "zero_change_mae_pp": 0.9413002550015535,
-    "ols_mae_pp": 0.29552162642642676,
-    "ols_mae_improvement_vs_zero": 0.6860495629782454
+    "zero_change_mae_pp": 0.9508535398297359,
+    "ols_mae_pp": 0.29439260327682815,
+    "ols_mae_improvement_vs_zero": 0.6903912212079019
   },
   "contributions": [
     {
       "feature": "ret_EEM",
       "label": "EEM",
       "value": 0.009928138466854808,
-      "coefficient": 0.5425955622022518,
-      "contribution_pp": 0.5386963873044887
+      "coefficient": 0.542562817893231,
+      "contribution_pp": 0.5386638783010927
     },
     {
       "feature": "ret_EPU",
       "label": "EPU",
       "value": 0.025194836901379913,
-      "coefficient": 0.15587159469527614,
-      "contribution_pp": 0.3927159405905477
+      "coefficient": 0.15390841437766523,
+      "contribution_pp": 0.38776973979952706
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
       "value": 0.028915240688350163,
-      "coefficient": 0.035284478952437026,
-      "contribution_pp": 0.10202592014727421
+      "coefficient": 0.03417606072769602,
+      "contribution_pp": 0.09882090217210021
     },
     {
       "feature": "intercept",
       "label": "Base",
       "value": 1.0,
-      "coefficient": -0.0006406661328697837,
-      "contribution_pp": -0.06406661328697837
+      "coefficient": -0.0005876608677915464,
+      "contribution_pp": -0.05876608677915464
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
       "value": 0.020450634127490153,
-      "coefficient": 0.021706900040335333,
-      "contribution_pp": 0.04439198707668991
+      "coefficient": 0.021626350073690515,
+      "contribution_pp": 0.044227257287006445
     },
     {
       "feature": "ret_MCHI",
       "label": "MCHI",
       "value": -0.0014811616019952956,
-      "coefficient": -0.11530441103421256,
-      "contribution_pp": 0.01707844661645583
+      "coefficient": -0.11166978379317945,
+      "contribution_pp": 0.016540099585757397
     },
     {
       "feature": "ret_SPY",
       "label": "SPY",
       "value": 0.0005384265507821784,
-      "coefficient": 0.11417860343585816,
-      "contribution_pp": 0.006147679162109529
+      "coefficient": 0.11756609647837275,
+      "contribution_pp": 0.006330070781577505
     },
     {
       "feature": "ret_USD_PEN",
       "label": "USD/PEN",
       "value": 0.0,
-      "coefficient": 0.48577355434893776,
+      "coefficient": 0.4861087059782246,
       "contribution_pp": 0.0
     }
   ],
@@ -90,7 +90,7 @@
     "warnings": [],
     "critical": [],
     "training_n": 90,
-    "latest_sbs_date": "2026-12-03",
+    "latest_sbs_date": "2026-12-04",
     "fx_provisional": true
   },
   "challenger_huber": {
