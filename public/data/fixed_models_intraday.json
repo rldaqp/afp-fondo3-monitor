@@ -1,6 +1,6 @@
 {
-  "generated_at_lima": "2026-12-11T16:06:53.710374-05:00",
-  "generated_at_ny": "2026-12-11T16:06:53.710374-05:00",
+  "generated_at_lima": "2026-12-11T16:10:16.458847-05:00",
+  "generated_at_ny": "2026-12-11T16:10:16.458847-05:00",
   "signal_date": "2026-12-11",
   "market_open": false,
   "session_open_ny": "2026-12-11T09:30:00-05:00",
@@ -21,12 +21,12 @@
   "previous_close_rule": "Cierre regular validado de la sesión anterior; sin reutilizar otra fecha.",
   "models": {
     "niveles": {
-      "vc_intraday": 61.4519407533173,
+      "vc_intraday": 61.447612377939926,
       "equation": "VC = 13.88935016 - 0.03515844·SPY + 0.74157875·EEM - 0.10681725·MCHI + 0.03592193·QQQ + 0.03329520·SPBLSCUP"
     },
     "retornos": {
-      "return_intraday": 0.006642065075178456,
-      "vc_intraday": 61.2972409513346,
+      "return_intraday": 0.006541383815835839,
+      "vc_intraday": 61.29111018884482,
       "base_vc": 60.892787096828485,
       "base_date": "2026-12-10",
       "base_rule": "VC estimado por retornos de la sesión anterior",
@@ -50,8 +50,8 @@
       "return_coefficient": -0.6302663993238228,
       "level_contribution": -24.79935999749808,
       "return_contribution": -0.0016663759811546253,
-      "level_weight_abs_pct": 23.113925269741145,
-      "return_weight_abs_pct": 13.185298533836093,
+      "level_weight_abs_pct": 23.114857770889067,
+      "return_weight_abs_pct": 13.081088510408312,
       "source": "YAHOO SPY · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
@@ -70,8 +70,8 @@
       "return_coefficient": 0.5540424204898641,
       "level_contribution": 42.48504707375679,
       "return_contribution": 0.00281882121373766,
-      "level_weight_abs_pct": 39.59764297317831,
-      "return_weight_abs_pct": 22.304089615411026,
+      "level_weight_abs_pct": 39.59924048840329,
+      "return_weight_abs_pct": 22.127809215282607,
       "source": "YAHOO EEM · SNAPSHOT NO CONSOLIDADO + CIERRE BASE FIJA"
     },
     {
@@ -90,8 +90,8 @@
       "return_coefficient": -0.012803321943839846,
       "level_contribution": -5.065273963852435,
       "return_contribution": -0.000208541034661773,
-      "level_weight_abs_pct": 4.721023602345476,
-      "return_weight_abs_pct": 1.6500932740672953,
+      "level_weight_abs_pct": 4.72121406588108,
+      "return_weight_abs_pct": 1.6370517598150922,
       "source": "YAHOO MCHI · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
@@ -110,29 +110,29 @@
       "return_coefficient": 0.5371307116230812,
       "level_contribution": 23.01051132347306,
       "return_contribution": 0.006767201662402696,
-      "level_weight_abs_pct": 21.446651816939895,
-      "return_weight_abs_pct": 53.54588350200895,
+      "level_weight_abs_pct": 21.447517054116403,
+      "return_weight_abs_pct": 53.12268354488351,
       "source": "YAHOO QQQ · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
       "ticker": "SPBLSCUP",
       "timestamp": "2026-12-11",
-      "quote_timestamp": "2026-12-11T16:01:18-05:00",
+      "quote_timestamp": "2026-12-11T16:09:38-05:00",
       "fresh": true,
       "close_confirmed": true,
       "price_previous": 359.88,
-      "price_current": 358.36,
-      "return": -0.004223630098921793,
+      "price_current": 358.23,
+      "return": -0.0045848616205401704,
       "previous_close_date": "2026-12-10",
       "previous_close_basis": "CIERRE BASE FIJA",
       "provider_previous_close": null,
       "level_coefficient": 0.03329519521057234,
       "return_coefficient": 0.27871670470934645,
-      "level_contribution": 11.931666155660704,
-      "return_contribution": -0.0011771962630826931,
-      "level_weight_abs_pct": 11.120756337795184,
-      "return_weight_abs_pct": 9.314635074676632,
-      "source": "CACHE CIERRE VERIFICADO SPBLSCUP · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
+      "level_contribution": 11.92733778028333,
+      "return_contribution": -0.0012778775224253102,
+      "level_weight_abs_pct": 11.117170620710178,
+      "return_weight_abs_pct": 10.031366969610481,
+      "source": "GOOGLE FINANCE SPBLSCUP · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     }
   ],
   "weight_note": "Peso relativo del aporte absoluto; no representa tenencia de cartera.",
