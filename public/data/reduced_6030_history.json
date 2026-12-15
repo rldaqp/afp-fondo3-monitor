@@ -2,7 +2,7 @@
   "model": "OLS 60/30 sin NEM ni FCX + QQQ",
   "rule": "Backtest: coeficientes estimados con 60 observaciones y congelados 30; SBS solo evalua dentro de cada bloque. Operativo: cadena ciega desde el ancla del ciclo.",
   "first_date": "2025-05-19",
-  "last_date": "2026-12-11",
+  "last_date": "2026-12-14",
   "backtest_history": [
     {
       "fecha": "2025-05-19",
@@ -6854,9 +6854,9 @@
       "challenger_return": -0.0176462374647612,
       "official_vc": 70.2890760322442,
       "official_return": -0.0157570436862195,
-      "actual_vc": null,
-      "challenger_abs_error": null,
-      "official_abs_error": null
+      "actual_vc": 61.4538189,
+      "challenger_abs_error": 0.5053282985674983,
+      "official_abs_error": 8.835257132244195
     },
     {
       "fecha": "2026-12-08",
@@ -6868,9 +6868,9 @@
       "challenger_return": 0.0059536153831383,
       "official_vc": 71.6086005537306,
       "official_return": 0.0027199770582347,
-      "actual_vc": null,
-      "challenger_abs_error": null,
-      "official_abs_error": null
+      "actual_vc": 61.7242671,
+      "challenger_abs_error": 0.41291262734374357,
+      "official_abs_error": 9.884333453730598
     },
     {
       "fecha": "2026-12-09",
@@ -6910,6 +6910,20 @@
       "challenger_return": 0.0056410702557751,
       "official_vc": 71.37201946093366,
       "official_return": -0.0005928175796629,
+      "actual_vc": null,
+      "challenger_abs_error": null,
+      "official_abs_error": null
+    },
+    {
+      "fecha": "2026-12-14",
+      "source": "SOMBRA OPERATIVA 60/30",
+      "cycle_start": "2026-11-16",
+      "train_start": "2026-08-20",
+      "train_end": "2026-11-13",
+      "challenger_vc": 59.71166764998827,
+      "challenger_return": -0.0163662752999249,
+      "official_vc": 70.0168283710832,
+      "official_return": -0.0195692696820159,
       "actual_vc": null,
       "challenger_abs_error": null,
       "official_abs_error": null
