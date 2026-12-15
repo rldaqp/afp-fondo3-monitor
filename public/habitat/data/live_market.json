@@ -1,11 +1,11 @@
 {
-  "generated_at_lima": "2026-12-15T05:41:16.542880-05:00",
+  "generated_at_lima": "2026-12-15T11:50:21.947202-05:00",
   "mode": "CIERRE DIARIO",
   "market_open": false,
   "signal_date": "2026-12-14",
-  "vc_base": 28.494063405746036,
-  "vc_estimated": 28.099379364285177,
-  "return_estimated": -0.013851448136430668,
+  "vc_base": 28.736839918321095,
+  "vc_estimated": 28.343253815053522,
+  "return_estimated": -0.013696220753091327,
   "signal": "BAJA",
   "assets": [
     {
@@ -80,17 +80,17 @@
       "timestamp": "2026-12-11",
       "precio_anterior": 3.466,
       "precio_actual": 3.466,
-      "retorno": 0.0030316021811014338,
-      "retorno_modelo": 0.0030316021811014338,
+      "retorno": 0.0031736872475474076,
+      "retorno_modelo": 0.0031736872475474076,
       "estado": "BCRP REZAGADO · MODELO USA 0 %",
       "usado_modelo": true
     }
   ],
   "action": "CIERRE",
   "engine": "LIVE HABITAT INDEPENDIENTE",
-  "warning": null,
-  "fx_source": "YAHOO PEN=X PROVISIONAL",
-  "fx_provisional": true,
+  "warning": "Cierre OLS pesado pendiente; cálculo provisional coherente con los activos del mismo día.",
+  "fx_source": "BCRP",
+  "fx_provisional": false,
   "fx_rule": "Histórico/entrenamiento: BCRP. Predicción: BCRP si existe; si está rezagado, Yahoo PEN=X provisional; 0 % solo si ambas fuentes faltan.",
   "model_snapshot_source": "PREDICCION OLS EXACTA DE HÁBITAT",
   "model_snapshot_date": "2026-12-14",
