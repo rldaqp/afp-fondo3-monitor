@@ -1,7 +1,7 @@
 {
   "fund": "HÁBITAT Fondo 3",
-  "generated_at_lima": "2026-12-16T03:05:09.762042-05:00",
-  "generated_at_ny": "2026-12-16T03:05:09.762042-05:00",
+  "generated_at_lima": "2026-12-16T06:49:37.422323-05:00",
+  "generated_at_ny": "2026-12-16T06:49:37.422323-05:00",
   "signal_date": "2026-12-15",
   "market_open": false,
   "session_open_ny": "2026-12-15T09:30:00-05:00",
@@ -20,22 +20,22 @@
   "latest_sbs_vc": 28.6776602,
   "previous_close_rule": "Cierre regular validado de la sesión anterior; un dato antiguo nunca se reasigna a la fecha corriente.",
   "comparison_rule": "Misma lógica que Profuturo: Niveles es OLS absoluto directo; Retornos estima la variación diaria y la aplica al VC previo. Niveles normalizado se conserva solo como diagnóstico.",
-  "model_gap_pct": 0.28312790241509234,
+  "model_gap_pct": 0.28312790241515895,
   "models": {
     "niveles": {
-      "vc_intraday": 28.07753474796446,
-      "return_intraday": -0.006895959299934362,
+      "vc_intraday": 28.07753474796447,
+      "return_intraday": -0.00689595929993414,
       "vc_normalized_intraday": null,
-      "vc_raw_intraday": 28.07753474796446,
-      "vc_raw_previous": 28.272500762530232,
+      "vc_raw_intraday": 28.07753474796447,
+      "vc_raw_previous": 28.272500762530235,
       "normalized_base_vc": null,
       "normalized_base_date": "2026-12-14",
       "normalized_base_rule": "Sin base consecutiva para diagnóstico normalizado",
       "equation": "6.227223972195 − 0.009191792673×VC_SPY + 0.143215237872×VC_EEM − 0.075598162789×VC_MCHI + 0.020263083159×VC_QQQ + 0.031691585124×VC_SPBLSCUP"
     },
     "retornos": {
-      "return_intraday": -0.01143245593674741,
-      "vc_intraday": 27.998263850811014,
+      "return_intraday": -0.011432455936747424,
+      "vc_intraday": 27.99826385081101,
       "base_vc": 28.322054490815418,
       "base_date": "2026-12-14",
       "base_rule": "VC estimado por Retornos de la sesión anterior",
@@ -55,12 +55,12 @@
       "previous_close_date": "2026-12-14",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO SPY · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": -0.00919179267344315,
-      "return_coefficient": -0.1549923993231462,
-      "level_contribution": -6.32919268115275,
-      "return_contribution": 0.0019689883389388666,
-      "level_weight_abs_pct": 15.269976642479655,
-      "return_weight_abs_pct": 10.194327975303777
+      "level_coefficient": -0.009191792673443206,
+      "return_coefficient": -0.1549923993231459,
+      "level_contribution": -6.329192681152789,
+      "return_contribution": 0.0019689883389388627,
+      "level_weight_abs_pct": 15.269976642479733,
+      "return_weight_abs_pct": 10.19432797530376
     },
     {
       "ticker": "EEM",
@@ -74,12 +74,12 @@
       "previous_close_date": "2026-12-14",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO EEM · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": 0.1432152378723631,
-      "return_coefficient": 0.44323016391164527,
-      "level_contribution": 7.8467628830267735,
-      "return_contribution": -0.013110059864430269,
-      "level_weight_abs_pct": 18.931306404954018,
-      "return_weight_abs_pct": 67.87660820068385
+      "level_coefficient": 0.14321523787236295,
+      "return_coefficient": 0.4432301639116454,
+      "level_contribution": 7.846762883026766,
+      "return_contribution": -0.01311005986443027,
+      "level_weight_abs_pct": 18.93130640495398,
+      "return_weight_abs_pct": 67.87660820068389
     },
     {
       "ticker": "MCHI",
@@ -93,12 +93,12 @@
       "previous_close_date": "2026-12-14",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO MCHI · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": -0.07559816278916187,
-      "return_coefficient": -0.10845638428279317,
-      "level_contribution": -3.4699556720225297,
-      "return_contribution": 0.002131137144217847,
-      "level_weight_abs_pct": 8.3717062714819,
-      "return_weight_abs_pct": 11.03384442602508
+      "level_coefficient": -0.0755981627891616,
+      "return_coefficient": -0.10845638428279279,
+      "level_contribution": -3.469955672022517,
+      "return_contribution": 0.0021311371442178395,
+      "level_weight_abs_pct": 8.37170627148186,
+      "return_weight_abs_pct": 11.033844426025048
     },
     {
       "ticker": "QQQ",
@@ -112,12 +112,12 @@
       "previous_close_date": "2026-12-14",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO QQQ · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": 0.02026308315897254,
-      "return_coefficient": 0.2522844752997033,
-      "level_contribution": 12.695429491591065,
-      "return_contribution": -0.0021043623470607706,
-      "level_weight_abs_pct": 30.629326925078693,
-      "return_weight_abs_pct": 10.895219397987297
+      "level_coefficient": 0.02026308315897256,
+      "return_coefficient": 0.2522844752997035,
+      "level_contribution": 12.695429491591076,
+      "return_contribution": -0.002104362347060772,
+      "level_weight_abs_pct": 30.629326925078686,
+      "return_weight_abs_pct": 10.89521939798731
     },
     {
       "ticker": "SPBLSCUP",
@@ -131,11 +131,11 @@
       "previous_close_date": "2026-12-14",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "CIERRE PREVIO · FALLBACK NO ACTUAL",
-      "level_coefficient": 0.0316915851241913,
-      "return_coefficient": 0.25126552533874336,
-      "level_contribution": 11.107266754326567,
+      "level_coefficient": 0.03169158512419131,
+      "return_coefficient": 0.2512655253387434,
+      "level_contribution": 11.107266754326572,
       "return_contribution": 0.0,
-      "level_weight_abs_pct": 26.797683756005743,
+      "level_weight_abs_pct": 26.797683756005725,
       "return_weight_abs_pct": 0.0
     }
   ],
