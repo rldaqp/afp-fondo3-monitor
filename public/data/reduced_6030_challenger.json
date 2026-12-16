@@ -1,33 +1,33 @@
 {
-  "generated_at_lima": "2026-12-16T01:24:51.260403-05:00",
-  "signal_date": "2026-12-14",
+  "generated_at_lima": "2026-12-16T16:36:19.920443-05:00",
+  "signal_date": "2026-12-15",
   "mode": "CIERRE DIARIO",
   "market_open": false,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": -0.018321239072725863,
+    "return_estimated": -0.017308154524118574,
     "signal": "BAJA",
-    "vc_estimated": 70.10595567224824
+    "vc_estimated": 70.1783044519955
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": -0.014245529274739892,
+    "return_estimated": -0.017749344770527246,
     "signal": "BAJA",
-    "vc_estimated": 59.84040793069031,
+    "vc_estimated": 58.7782798991195,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -10.265547741557931,
-    "return_difference_pp": 0.4075709797985971
+    "vc_difference": -11.400024552876005,
+    "return_difference_pp": -0.04411902464086723
   },
   "cycle": {
     "train_window": 60,
     "freeze_horizon": 30,
     "cycle_start": "2026-11-16",
-    "cycle_day": 20,
+    "cycle_day": 21,
     "anchor_date": "2026-11-13",
     "anchor_vc": 63.9162655,
     "train_start": "2026-08-20",
@@ -44,7 +44,7 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": -0.01369096184800167,
+    "return": -0.008341181699770162,
     "source": "CIERRE DIARIO YAHOO"
   },
   "blind_backtest": {
@@ -66,10 +66,10 @@
     "official_better_blocks": 3
   },
   "forward_sbs": {
-    "evaluated": 80,
-    "pending": 2,
-    "challenger_vc_mae": 0.7445319509258407,
-    "official_vc_mae": 3.903879746872576
+    "evaluated": 82,
+    "pending": 1,
+    "challenger_vc_mae": 0.7266887550800049,
+    "official_vc_mae": 4.085806141864753
   },
   "ledger": "data/rolling90/reduced_6030_shadow.csv"
 }
