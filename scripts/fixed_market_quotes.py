@@ -3,28 +3,60 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import exchange_calendars as xcals
 from bs4 import BeautifulSoup
 
 NY = ZoneInfo("America/New_York")
+LIMA = ZoneInfo("America/Lima")
 
 
 def session_context(now):
     now = now.astimezone(NY)
+    local_now = now.astimezone(LIMA)
     cal = xcals.get_calendar("XNYS")
     session = cal.date_to_session(now.date().isoformat(), direction="previous")
     if now < cal.session_open(session):
         session = cal.previous_session(session)
+    session_date = session.date()
     opening = cal.session_open(session).to_pydatetime().astimezone(NY)
     closing = cal.session_close(session).to_pydatetime().astimezone(NY)
     following = cal.next_session(session)
-    return {"date": session.date().isoformat(), "open": opening, "close": closing,
+
+    # La BVL tiene un horario propio: negociación continua 09:30–15:50,
+    # subasta de cierre 15:50–15:59 y after-market condicional 16:00–16:05.
+    # No se debe mantener la BVL abierta hasta el cierre de Nueva York.
+    from fixed_model_contract import BVL_HOLIDAYS
+    bvl_holiday = session_date.isoformat() in BVL_HOLIDAYS or session_date.weekday() >= 5
+    bvl_close = datetime.combine(session_date, time(15, 59), tzinfo=LIMA)
+    same_bvl_day = local_now.date() == session_date
+    local_time = local_now.timetz().replace(tzinfo=None)
+    if bvl_holiday or not same_bvl_day:
+        bvl_phase = "FERIADO / SIN RUEDA"
+    elif local_time < time(9, 15):
+        bvl_phase = "PREAPERTURA NO INICIADA"
+    elif local_time < time(9, 30):
+        bvl_phase = "SUBASTA DE APERTURA"
+    elif local_time < time(15, 50):
+        bvl_phase = "NEGOCIACIÓN REGULAR"
+    elif local_time < time(15, 59):
+        bvl_phase = "SUBASTA DE CIERRE"
+    elif local_time < time(16, 5):
+        bvl_phase = "AFTER MARKET (CONDICIONAL)"
+    else:
+        bvl_phase = "CERRADA"
+    bvl_market_open = (
+        not bvl_holiday and same_bvl_day
+        and time(9, 15) <= local_time < time(15, 59)
+    )
+    return {"date": session_date.isoformat(), "open": opening, "close": closing,
             "next_open": cal.session_open(following).to_pydatetime().astimezone(NY),
             "next_close": cal.session_close(following).to_pydatetime().astimezone(NY),
-            "market_open": opening <= now < closing}
+            "market_open": opening <= now < closing,
+            "bvl_market_open": bvl_market_open, "bvl_phase": bvl_phase,
+            "bvl_close": bvl_close, "bvl_close_lima": bvl_close.isoformat()}
 
 
 def positive(value):
@@ -123,5 +155,6 @@ def google_html_quote(html, ticker, exchange, now):
     if not positive(price) or stamp is None or stamp > now + timedelta(minutes=1):
         raise ValueError(f"Google: {ticker} sin precio y hora propios verificables")
     ctx = session_context(now)
-    confirmed = stamp.date().isoformat() == ctx["date"] and now >= ctx["close"] and stamp >= ctx["close"]
+    close_threshold = ctx["bvl_close"] if ticker == "SPBLSCUP" else ctx["close"]
+    confirmed = stamp.date().isoformat() == ctx["date"] and now >= close_threshold and stamp >= close_threshold
     return price, stamp, confirmed
