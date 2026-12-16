@@ -93,6 +93,9 @@ def validate_snapshot(base, snap):
     ctx = session_context(datetime.fromisoformat(snap["generated_at_ny"]))
     assert target == ctx["date"] and snap["market_open"] == ctx["market_open"], "Sesión/mercado incoherentes"
     assert snap["session_close_ny"] == ctx["close"].isoformat()
+    assert snap.get("bvl_session_close_lima") == ctx["bvl_close_lima"]
+    assert snap.get("bvl_market_open") == ctx["bvl_market_open"]
+    assert snap.get("bvl_phase") == ctx["bvl_phase"]
     lc, rc = (base["models"][k]["coefficients"] for k in ("niveles", "retornos"))
     level, ret = lc["intercept"], rc["intercept"]
     for t in tickers:
@@ -113,7 +116,8 @@ def validate_snapshot(base, snap):
         if t.get("close_confirmed"):
             stamp = datetime.fromisoformat(t["quote_timestamp"])
             assert stamp.date().isoformat() == target
-            assert datetime.fromisoformat(snap["session_close_ny"]) <= stamp <= datetime.fromisoformat(snap["generated_at_ny"])
+            close_threshold = ctx["bvl_close"] if f == "SPBLSCUP" else ctx["close"]
+            assert close_threshold <= stamp <= datetime.fromisoformat(snap["generated_at_ny"])
     close(snap["models"]["niveles"]["vc_intraday"], level, "Niveles snapshot")
     close(snap["models"]["retornos"]["return_intraday"], ret, "Retorno snapshot")
     anchor = prior.get("vc_sbs") if finite(prior.get("vc_sbs")) else prior["vc_retornos"]
