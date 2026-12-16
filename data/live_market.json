@@ -1,10 +1,10 @@
 {
-  "generated_at_lima": "2026-12-15T05:41:14.126314-05:00",
+  "generated_at_lima": "2026-12-16T01:24:48.411305-05:00",
   "mode": "CIERRE DIARIO",
   "market_open": false,
   "signal_date": "2026-12-14",
-  "vc_estimated": 70.0168283710832,
-  "return_estimated": -0.019569269682015927,
+  "vc_estimated": 70.10595567224824,
+  "return_estimated": -0.018321239072725863,
   "signal": "BAJA",
   "assets": [
     {
@@ -76,28 +76,28 @@
     {
       "serie": "USD_PEN",
       "ticker": "BCRP PD04646PD",
-      "timestamp": "2026-12-11",
+      "timestamp": "2026-12-14",
       "precio_anterior": 3.466,
-      "precio_actual": 3.466,
-      "retorno": 0.0,
-      "retorno_modelo": 0.0,
-      "estado": "BCRP REZAGADO · MODELO USA 0 %",
+      "precio_actual": 3.477,
+      "retorno": 0.0031736872475474076,
+      "retorno_modelo": 0.0031736872475474076,
+      "estado": "BCRP MISMA FECHA · USADO POR MODELO",
       "usado_modelo": true
     }
   ],
   "action": "CIERRE",
   "engine": "LIVE INDEPENDIENTE",
-  "fx_rule": "Histórico/entrenamiento: BCRP. Predicción: BCRP si existe; si está rezagado, Yahoo PEN=X provisional; 0 % solo si ambas fuentes faltan.",
-  "fx_source": "YAHOO PEN=X PROVISIONAL",
-  "fx_provisional": true,
+  "fx_rule": "BCRP si existe; Yahoo PEN=X solo como respaldo provisional cuando BCRP aún no publicó la fecha.",
+  "fx_source": "BCRP",
+  "fx_provisional": false,
   "experimental_assets": [
     {
       "serie": ".INX",
       "ticker": ".INX:INDEXSP",
-      "timestamp": "2026-12-14T15:55:00-05:00",
+      "timestamp": "2026-12-15T15:55:00-05:00",
       "precio_anterior": null,
-      "precio_actual": 6984.490234375,
-      "retorno": -0.011559258891742918,
+      "precio_actual": 6893.759765625,
+      "retorno": -0.013002973905967496,
       "retorno_modelo": null,
       "estado": "YAHOO ^GSPC · RESPALDO EQUIVALENTE · NUEVO 60/30 EXPERIMENTAL",
       "usado_modelo": false
@@ -105,10 +105,10 @@
     {
       "serie": "CPER",
       "ticker": "CPER:NYSEARCA",
-      "timestamp": "2026-12-14T15:55:00-05:00",
+      "timestamp": "2026-12-15T15:55:00-05:00",
       "precio_anterior": null,
-      "precio_actual": 31.469999313354492,
-      "retorno": -0.031394346334808754,
+      "precio_actual": 31.530000686645508,
+      "retorno": 0.0019066213727418901,
       "retorno_modelo": null,
       "estado": "YAHOO CPER · RESPALDO EQUIVALENTE · NUEVO 60/30 EXPERIMENTAL",
       "usado_modelo": false
@@ -116,10 +116,10 @@
     {
       "serie": "EEM",
       "ticker": "EEM:NYSEARCA",
-      "timestamp": "2026-12-14T15:55:00-05:00",
+      "timestamp": "2026-12-15T15:55:00-05:00",
       "precio_anterior": null,
-      "precio_actual": 56.439998626708984,
-      "retorno": -0.015008736855188776,
+      "precio_actual": 54.79999923706055,
+      "retorno": -0.02940134385989801,
       "retorno_modelo": null,
       "estado": "YAHOO EEM · RESPALDO EQUIVALENTE · NUEVO 60/30 EXPERIMENTAL",
       "usado_modelo": false
@@ -127,10 +127,10 @@
     {
       "serie": "NDX",
       "ticker": "NDX:INDEXNASDAQ",
-      "timestamp": "2026-12-14T15:55:00-05:00",
+      "timestamp": "2026-12-15T15:55:00-05:00",
       "precio_anterior": null,
-      "precio_actual": 25951.728515625,
-      "retorno": -0.013724134752069461,
+      "precio_actual": 25728.20703125,
+      "retorno": -0.008609240372432603,
       "retorno_modelo": null,
       "estado": "YAHOO ^NDX · RESPALDO EQUIVALENTE · NUEVO 60/30 EXPERIMENTAL",
       "usado_modelo": false
@@ -149,12 +149,12 @@
     {
       "serie": "USD/PEN",
       "ticker": "USD/PEN",
-      "timestamp": "2026-12-11",
+      "timestamp": "2026-12-14",
       "precio_anterior": 3.466,
-      "precio_actual": 3.466,
-      "retorno": 0.0,
+      "precio_actual": 3.477,
+      "retorno": 0.0031736872475474076,
       "retorno_modelo": null,
-      "estado": "BCRP REZAGADO · MODELO USA 0 % · NUEVO 60/30 EXPERIMENTAL",
+      "estado": "BCRP MISMA FECHA · USADO POR MODELO · NUEVO 60/30 EXPERIMENTAL",
       "usado_modelo": false
     }
   ],
