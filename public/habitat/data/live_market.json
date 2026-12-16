@@ -1,11 +1,11 @@
 {
-  "generated_at_lima": "2026-12-16T06:49:32.147664-05:00",
+  "generated_at_lima": "2026-12-16T13:58:30.359695-05:00",
   "mode": "CIERRE DIARIO",
   "market_open": false,
-  "signal_date": "2026-12-14",
-  "vc_base": 28.6776602,
-  "vc_estimated": 28.28454670965781,
-  "return_estimated": -0.01370800433510222,
+  "signal_date": "2026-12-15",
+  "vc_base": 28.28454670965781,
+  "vc_estimated": 27.89736539640873,
+  "return_estimated": -0.013688793291386853,
   "signal": "BAJA",
   "assets": [
     {
@@ -25,8 +25,8 @@
       "timestamp": "2026-12-14",
       "precio_anterior": 108.16000366210938,
       "precio_actual": 103.4499969482422,
-      "retorno": -0.043546658232198276,
-      "retorno_modelo": -0.043546658232198276,
+      "retorno": -0.043546658232198165,
+      "retorno_modelo": -0.043546658232198165,
       "estado": "CIERRE DIARIO YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -36,8 +36,8 @@
       "timestamp": "2026-12-14",
       "precio_anterior": 51.040000915527344,
       "precio_actual": 48.77999877929688,
-      "retorno": -0.0442790379249961,
-      "retorno_modelo": -0.0442790379249961,
+      "retorno": -0.04427903792499588,
+      "retorno_modelo": -0.04427903792499588,
       "estado": "CIERRE DIARIO YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -89,10 +89,10 @@
   "action": "CIERRE",
   "engine": "LIVE HABITAT INDEPENDIENTE",
   "warning": "Cierre OLS pesado pendiente; cálculo provisional coherente con los activos del mismo día.",
-  "fx_source": "BCRP",
-  "fx_provisional": false,
+  "fx_source": "YAHOO PEN=X PROVISIONAL",
+  "fx_provisional": true,
   "fx_rule": "BCRP si existe; Yahoo PEN=X solo como respaldo provisional cuando BCRP aún no publicó la fecha.",
   "model_snapshot_source": "PREDICCION OLS EXACTA DE HÁBITAT",
-  "model_snapshot_date": "2026-12-14",
+  "model_snapshot_date": "2026-12-15",
   "note": "Cierre diario de Hábitat alineado con el OLS exacto del mismo día."
 }
