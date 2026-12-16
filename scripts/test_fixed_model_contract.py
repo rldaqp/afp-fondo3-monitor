@@ -219,6 +219,24 @@ class QuoteTests(unittest.TestCase):
         self.assertFalse(ctx["market_open"])
         self.assertEqual(ctx["close"].utcoffset().total_seconds(), -5*3600)
 
+    def test_bvl_has_independent_local_close(self):
+        # 15:55 Lima: la BVL sigue en subasta de cierre, aunque NYSE no ha cerrado.
+        auction = session_context(datetime(2026, 12, 16, 15, 55, tzinfo=NY))
+        self.assertTrue(auction["market_open"])
+        self.assertTrue(auction["bvl_market_open"])
+        self.assertEqual(auction["bvl_phase"], "SUBASTA DE CIERRE")
+        # 15:59 Lima: termina la sesión regular/subasta BVL; NYSE sigue abierta un minuto.
+        closed = session_context(datetime(2026, 12, 16, 15, 59, tzinfo=NY))
+        self.assertTrue(closed["market_open"])
+        self.assertFalse(closed["bvl_market_open"])
+        self.assertEqual(closed["bvl_phase"], "AFTER MARKET (CONDICIONAL)")
+        self.assertEqual(closed["bvl_close"].hour, 15)
+        self.assertEqual(closed["bvl_close"].minute, 59)
+        # Tras 16:05 ya terminó también el after-market.
+        after = session_context(datetime(2026, 12, 16, 16, 6, tzinfo=NY))
+        self.assertFalse(after["bvl_market_open"])
+        self.assertEqual(after["bvl_phase"], "CERRADA")
+
 
 if __name__ == "__main__":
     unittest.main()
