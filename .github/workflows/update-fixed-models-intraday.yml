@@ -53,8 +53,9 @@ permissions:
   id-token: write
 
 concurrency:
-  group: profuturo-fixed-publish
-  cancel-in-progress: true
+  # Skipped workflow_run events must never cancel a real publication.
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && format('profuturo-skip-{0}', github.run_id) || 'profuturo-fixed-publish' }}
+  cancel-in-progress: false
 
 jobs:
   update:
