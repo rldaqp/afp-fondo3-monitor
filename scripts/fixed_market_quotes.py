@@ -30,26 +30,30 @@ def session_context(now):
     # No se debe mantener la BVL abierta hasta el cierre de Nueva York.
     from fixed_model_contract import BVL_HOLIDAYS
     bvl_holiday = session_date.isoformat() in BVL_HOLIDAYS or session_date.weekday() >= 5
-    bvl_close = datetime.combine(session_date, time(15, 59), tzinfo=LIMA)
+    # Lima does not change clocks; the BVL schedule shifts with US DST.
+    shift = timedelta(hours=1) if opening.astimezone(NY).dst() else timedelta(0)
+    def bvl_time(hour, minute):
+        return (datetime.combine(session_date, time(hour, minute)) - shift).time()
+    bvl_close = datetime.combine(session_date, bvl_time(15, 59), tzinfo=LIMA)
     same_bvl_day = local_now.date() == session_date
     local_time = local_now.timetz().replace(tzinfo=None)
     if bvl_holiday or not same_bvl_day:
         bvl_phase = "FERIADO / SIN RUEDA"
-    elif local_time < time(9, 15):
+    elif local_time < bvl_time(9, 15):
         bvl_phase = "PREAPERTURA NO INICIADA"
-    elif local_time < time(9, 30):
+    elif local_time < bvl_time(9, 30):
         bvl_phase = "SUBASTA DE APERTURA"
-    elif local_time < time(15, 50):
+    elif local_time < bvl_time(15, 50):
         bvl_phase = "NEGOCIACIÓN REGULAR"
-    elif local_time < time(15, 59):
+    elif local_time < bvl_time(15, 59):
         bvl_phase = "SUBASTA DE CIERRE"
-    elif local_time < time(16, 5):
+    elif local_time < bvl_time(16, 5):
         bvl_phase = "AFTER MARKET (CONDICIONAL)"
     else:
         bvl_phase = "CERRADA"
     bvl_market_open = (
         not bvl_holiday and same_bvl_day
-        and time(9, 15) <= local_time < time(15, 59)
+        and bvl_time(9, 15) <= local_time < bvl_time(15, 59)
     )
     return {"date": session_date.isoformat(), "open": opening, "close": closing,
             "next_open": cal.session_open(following).to_pydatetime().astimezone(NY),
@@ -92,7 +96,7 @@ def visible_google_stamp(text, now):
     match = re.search(
         r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),?\s+"
         r"(?:(\d{4}),?\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)\s+"
-        r"GMT\s*([+−-]\d{1,2})(?::(\d{2}))?", text, re.I,
+        r"(?:GMT|UTC)\s*([+−-]\d{1,2})(?::(\d{2}))?", text, re.I,
     )
     if not match:
         return None
@@ -138,7 +142,7 @@ def google_html_quote(html, ticker, exchange, now):
         # Google also serves a text-first layout without the legacy data attrs.
         text = re.sub(r"\s+", " ", main.get_text(" ", strip=True))
         if ticker == "SPBLSCUP":
-            label = r"S&P(?:/BVL)?\s+Peru\s+Select\s+20%\s+Capped\s+Index\s*\(USD\)"
+            label = r"S&P(?:\s*/\s*BVL)?\s+Per[uú]\s+Select\s+20%\s+Capped(?:\s+Index)?\s*\(USD\)"
         else:
             title = soup.title.get_text(" ", strip=True) if soup.title else ""
             marker = f" ({ticker})"

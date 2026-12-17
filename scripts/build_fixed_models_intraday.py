@@ -76,6 +76,28 @@ def google_finance_snapshot(ticker, now_ny, baseline=None):
     return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE")
 
 
+def google_browser_snapshot(ticker, now_ny, baseline=None):
+    # The static response sometimes lacks the quote; render the same instrument.
+    from selenium import webdriver
+    from selenium.webdriver.support.ui import WebDriverWait
+    options = webdriver.ChromeOptions()
+    for arg in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--lang=en-US"):
+        options.add_argument(arg)
+    driver = webdriver.Chrome(options=options)
+    try:
+        driver.set_page_load_timeout(25)
+        driver.get(f"https://www.google.com/finance/quote/{ticker}:{GOOGLE_EXCHANGES[ticker]}?hl=en&gl=us")
+        def parsed(d):
+            try:
+                return google_html_quote(d.page_source, ticker, GOOGLE_EXCHANGES[ticker], now_ny)
+            except ValueError:
+                return False
+        price, stamp, confirmed = WebDriverWait(driver, 20).until(parsed)
+        return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE RENDERIZADO")
+    finally:
+        driver.quit()
+
+
 def build_snapshot(base, now, previous_snapshot=None):
     ctx = session_context(now)
     target = ctx["date"]
@@ -94,7 +116,7 @@ def build_snapshot(base, now, previous_snapshot=None):
                 "provider_previous_close": None, "source": "FERIADO BVL · ÚLTIMO CIERRE VÁLIDO",
             }
             continue
-        providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot]
+        providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot, google_browser_snapshot]
         for provider in providers:
             try:
                 quote = provider(ticker, now, baseline.get(ticker))

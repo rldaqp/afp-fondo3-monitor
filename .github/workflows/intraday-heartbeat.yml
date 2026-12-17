@@ -28,7 +28,7 @@ permissions:
 concurrency:
   group: intraday-heartbeat
   # Un cron tardío no debe interrumpir el reloj que ya funciona.
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   heartbeat:

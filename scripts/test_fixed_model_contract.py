@@ -98,11 +98,18 @@ class ModelTests(unittest.TestCase):
 
     def test_missing_quote_cannot_become_current_close(self):
         base, _ = fixture()
-        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")):
+        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", side_effect=ValueError("missing")):
             snap = build_snapshot(base, NOW)
         self.assertEqual(snap["fresh_factors"], 4)
         self.assertFalse(snap["close_consolidated"])
         self.assertEqual(snap["tickers"][-1]["timestamp"], "2026-09-02")
+
+    def test_bvl_rendered_fallback_confirms_same_session(self):
+        base, _ = fixture()
+        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", provider):
+            snap = build_snapshot(base, NOW)
+        self.assertTrue(snap["close_consolidated"])
+        self.assertEqual(snap["fresh_factors"], 5)
 
     def test_bvl_holiday_preserves_real_date_and_consolidates_four(self):
         base, official = fixture()
@@ -184,6 +191,19 @@ class QuoteTests(unittest.TestCase):
         self.assertEqual(price, 455.91)
         self.assertEqual(stamp.isoformat(), "2026-09-03T16:57:49-04:00")
         self.assertTrue(confirmed)
+
+    def test_google_utc_and_accented_index_label(self):
+        html = "<main>S&amp;P Perú Select 20% Capped (USD) 455.91 Sep 3, 4:57:49 PM UTC-4</main>"
+        price, stamp, confirmed = google_html_quote(html, "SPBLSCUP", "INDEXSP", NOW)
+        self.assertEqual(price, 455.91)
+        self.assertTrue(confirmed)
+        self.assertEqual(stamp.isoformat(), "2026-09-03T16:57:49-04:00")
+
+    def test_bvl_summer_close_and_reject_preclose(self):
+        ctx = session_context(NOW)
+        self.assertEqual((ctx["bvl_close"].hour, ctx["bvl_close"].minute), (14, 59))
+        html = "<main>S&amp;P Peru Select 20% Capped Index (USD) 455.91 Sep 3, 3:55 PM GMT-4</main>"
+        self.assertFalse(google_html_quote(html, "SPBLSCUP", "INDEXSP", NOW)[2])
 
     def test_google_scopes_timestamp_to_main_quote(self):
         stamp = int(datetime(2026, 9, 2, 16, 0, tzinfo=NY).timestamp())
