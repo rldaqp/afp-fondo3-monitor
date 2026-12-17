@@ -64,14 +64,15 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(ctx["previous_date"], "2026-09-03")
         self.assertTrue(ctx["market_open"])
 
-    def test_preopen_wakes_at_open_and_does_not_fetch(self):
-        github = FakeGitHub()
+    def test_preopen_checks_previous_close_and_wakes_at_open(self):
+        github = FakeGitHub(snapshot(dt("2026-09-03T16:30:00")))
         result = Supervisor(github).tick(dt("2026-09-04T09:29:50"))
         self.assertEqual(result["sleep"], 10)
-        self.assertEqual(github.reads, 0)
+        self.assertEqual(github.reads, 1)
+        self.assertEqual(github.dispatched, [])
 
     def test_weekend_and_labor_day_do_not_dispatch(self):
-        for day in ("2026-09-05", "2026-09-06", "2026-09-07"):
+        for day in ("2026-09-05", "2026-09-06"):
             github = FakeGitHub()
             result = Supervisor(github).tick(dt(day + "T10:00:00"))
             self.assertEqual(result["state"], "fuera_de_sesion")
@@ -149,6 +150,31 @@ class RecoveryTests(unittest.TestCase):
         supervisor.tick(NOW + timedelta(minutes=5))
         self.assertEqual(github.dispatched, [UPDATER, UPDATER])
 
+    def test_overnight_pending_retries_and_stops_when_consolidated(self):
+        close = dt("2026-12-16T17:00:00")
+        now = dt("2026-12-16T23:00:00")
+        value = snapshot(close)
+        value.update(close_consolidated=False, fresh_factors=4)
+        bvl = next(t for t in value["tickers"] if t["ticker"] == "SPBLSCUP")
+        bvl.update(fresh=False, close_confirmed=False, quote_timestamp=None, timestamp="2026-12-15")
+        github = FakeGitHub(value)
+        supervisor = Supervisor(github)
+        self.assertEqual(supervisor.tick(now)["state"], "recuperacion_solicitada")
+        self.assertEqual(supervisor.tick(now + timedelta(minutes=5))["state"], "esperando_recuperacion")
+        self.assertEqual(github.dispatched, [UPDATER])
+        github.public = snapshot(dt("2026-12-17T07:00:00"))
+        github.repo = copy.deepcopy(github.public)
+        self.assertEqual(supervisor.tick(dt("2026-12-17T08:00:00"))["state"], "publicacion_verificada")
+        self.assertEqual(github.dispatched, [UPDATER])
+
+    def test_overnight_throttle_survives_handoff(self):
+        value = snapshot(dt("2026-12-16T22:00:00"))
+        value.update(close_consolidated=False, fresh_factors=4)
+        github = FakeGitHub(value)
+        self.assertEqual(Supervisor(github).tick(dt("2026-12-16T22:05:00"))["state"], "esperando_recuperacion_nocturna")
+        self.assertEqual(github.dispatched, [])
+        self.assertEqual(Supervisor(github).tick(dt("2026-12-16T22:16:00"))["state"], "recuperacion_solicitada")
+
     def test_existing_publisher_is_not_duplicated(self):
         github = FakeGitHub(snapshot(dt("2026-09-03T16:30:00")))
         github.in_progress = True
@@ -181,7 +207,7 @@ class RecoveryTests(unittest.TestCase):
         def sleep(seconds):
             elapsed[0] += seconds
         with redirect_stdout(io.StringIO()):
-            run_lease(github, 120, now=lambda: dt("2026-09-07T10:00:00"),
+            run_lease(github, 120, now=lambda: dt("2026-09-06T10:00:00"),
                       monotonic=lambda: elapsed[0], sleeper=sleep)
         self.assertEqual(elapsed[0], 120)
         self.assertEqual(github.dispatched, [HEARTBEAT])

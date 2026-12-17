@@ -104,6 +104,18 @@ class ModelTests(unittest.TestCase):
         self.assertFalse(snap["close_consolidated"])
         self.assertEqual(snap["tickers"][-1]["timestamp"], "2026-09-02")
 
+    def test_night_retry_keeps_four_confirmed_factors(self):
+        base, _ = fixture()
+        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", side_effect=ValueError("missing")):
+            partial = build_snapshot(base, NOW)
+        from datetime import timedelta
+        with patch("build_fixed_models_intraday.liquid_snapshot", side_effect=AssertionError("already confirmed")) as liquid, patch("build_fixed_models_intraday.google_finance_snapshot", provider):
+            recovered = build_snapshot(base, NOW + timedelta(hours=10), partial)
+        liquid.assert_not_called()
+        self.assertTrue(recovered["close_consolidated"])
+        self.assertEqual(recovered["signal_date"], partial["signal_date"])
+        self.assertEqual(recovered["fresh_factors"], 5)
+
     def test_bvl_rendered_fallback_confirms_same_session(self):
         base, _ = fixture()
         with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", provider):

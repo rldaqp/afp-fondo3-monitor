@@ -116,6 +116,12 @@ def build_snapshot(base, now, previous_snapshot=None):
                 "provider_previous_close": None, "source": "FERIADO BVL · ÚLTIMO CIERRE VÁLIDO",
             }
             continue
+        old = previous_map.get(ticker, {})
+        if not ctx["market_open"] and ticker in LIQUID and old.get("close_confirmed") and old.get("timestamp") == target and old.get("quote_timestamp"):
+            stamp = datetime.fromisoformat(old["quote_timestamp"])
+            if ctx["close"] <= stamp <= now:
+                fmap[ticker] = quote_record(ticker, float(old["price_current"]), stamp, True, baseline[ticker], now, "CACHE CIERRE VERIFICADO")
+                continue
         providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot, google_browser_snapshot]
         for provider in providers:
             try:

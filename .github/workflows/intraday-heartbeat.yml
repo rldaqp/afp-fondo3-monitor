@@ -18,7 +18,7 @@ on:
       - completed
   schedule:
     # Rescate adicional al relevo: también cubre noches y fines de semana.
-    # El supervisor no consulta cotizaciones fuera de sesión ni en feriados.
+    # Fuera de sesión, recupera únicamente cierres pendientes entre semana.
     - cron: "7-59/10 * * * 1-5"
 
 permissions:

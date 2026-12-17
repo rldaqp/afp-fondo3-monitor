@@ -1,7 +1,7 @@
 """Supervise publication, not equations; the only writes are workflow dispatches.
 
 A bounded lease hands off through workflow_dispatch, without waiting for cron.
-Outside the NYSE session/close window it only waits and hands off.
+Outside the regular session, retry incomplete dated closes until the next opening.
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ SNAPSHOT_PATH = "public/data/fixed_models_intraday.json"
 UTC = timezone.utc
 NY = ZoneInfo("America/New_York")
 REFRESH_SECONDS = 300
+CLOSE_RETRY_SECONDS = 900
 QUOTE_MAX_SECONDS = 900
 
 
@@ -69,7 +70,11 @@ def market_context(now):
             "open": opening, "close": closing, "next_open": following,
             "market_open": opening <= now < closing,
             # SPBLSCUP can confirm later than the US ETF closing print.
-            "monitor": opening <= now <= closing + timedelta(minutes=90)}
+            "monitor": opening <= now <= closing + timedelta(minutes=90),
+            # Weekday overnight/preopen recovery, without treating the market as open.
+            "recover_close": now >= closing and local.weekday() < 5,
+            "bvl_close": datetime.combine(session.date(), datetime.min.time(), tzinfo=ZoneInfo("America/Lima"))
+                         + timedelta(hours=14 if opening.astimezone(NY).dst() else 15, minutes=59)}
 
 
 def snapshot_problems(snapshot, ctx, now):
@@ -118,7 +123,7 @@ def snapshot_problems(snapshot, ctx, now):
             problems.append(f"{name}: hora de cotización inválida")
         elif ctx["market_open"] and (now - quote).total_seconds() > QUOTE_MAX_SECONDS:
             problems.append(f"{name}: cotización con más de 15 minutos")
-        elif not ctx["market_open"] and (quote < ctx["close"] or ticker.get("close_confirmed") is not True):
+        elif not ctx["market_open"] and (quote < (ctx.get("bvl_close", ctx["close"]) if name == "SPBLSCUP" else ctx["close"]) or ticker.get("close_confirmed") is not True):
             problems.append(f"{name}: cierre no confirmado")
     if not ctx["market_open"] and snapshot.get("close_consolidated") is not True:
         problems.append("cierre no consolidado")
@@ -191,7 +196,8 @@ class Supervisor:
 
     def tick(self, now):
         ctx = self.context(now)
-        if not ctx["monitor"]:
+        recovery = ctx.get("recover_close", False) and not ctx["monitor"]
+        if not ctx["monitor"] and not recovery:
             until_open = max(1, (ctx["next_open"] - now).total_seconds())
             return {"state": "fuera_de_sesion", "next_open": ctx["next_open"].isoformat(),
                     "sleep": min(900, until_open)}
@@ -205,13 +211,23 @@ class Supervisor:
         repository_snapshot = self.github.repository_snapshot()
         if published != repository_snapshot:
             problems.append("publicación distinta al repositorio")
+        until_open = max(1, (ctx["next_open"] - now).total_seconds())
         if not problems:
             return {"state": "publicacion_verificada", "signal_date": ctx["date"],
-                    "cut": published["generated_at_lima"], "fresh_factors": 5, "sleep": 60}
+                    "cut": published["generated_at_lima"], "fresh_factors": 5,
+                    "sleep": min(CLOSE_RETRY_SECONDS, until_open) if recovery else 60}
         if self.github.publisher_active():
             return {"state": "actualizacion_en_curso", "problems": problems, "sleep": 60}
-        if self.last_dispatch and (now - self.last_dispatch).total_seconds() < REFRESH_SECONDS:
-            return {"state": "esperando_recuperacion", "problems": problems, "sleep": 60}
+        interval = CLOSE_RETRY_SECONDS if recovery else REFRESH_SECONDS
+        if self.last_dispatch and (now - self.last_dispatch).total_seconds() < interval:
+            return {"state": "esperando_recuperacion", "problems": problems, "sleep": min(60, until_open)}
+        # The persisted generation also throttles across supervisor handoffs.
+        if recovery and published == repository_snapshot and isinstance(published, dict) and published.get("signal_date") == ctx["date"] and published.get("close_consolidated") is False:
+            generated = stamp(published.get("generated_at_lima"))
+            if generated and 0 <= (now - generated).total_seconds() < interval:
+                remaining = interval - (now - generated).total_seconds()
+                return {"state": "esperando_recuperacion_nocturna", "problems": problems,
+                        "sleep": min(remaining, until_open, 60)}
         self.github.dispatch(UPDATER)
         self.last_dispatch = now
         return {"state": "recuperacion_solicitada", "problems": problems, "sleep": 60}
