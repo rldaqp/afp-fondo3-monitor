@@ -1,10 +1,13 @@
 {
-  "generated_at_lima": "2026-12-16T17:28:30.245895-05:00",
-  "generated_at_ny": "2026-12-16T17:28:30.245895-05:00",
+  "generated_at_lima": "2026-12-16T20:24:07.582659-05:00",
+  "generated_at_ny": "2026-12-16T20:24:07.582659-05:00",
   "signal_date": "2026-12-16",
   "market_open": false,
   "session_open_ny": "2026-12-16T09:30:00-05:00",
   "session_close_ny": "2026-12-16T16:00:00-05:00",
+  "bvl_market_open": false,
+  "bvl_phase": "CERRADA",
+  "bvl_session_close_lima": "2026-12-16T15:59:00-05:00",
   "next_session_open_ny": "2026-12-17T09:30:00-05:00",
   "next_session_close_ny": "2026-12-17T16:00:00-05:00",
   "mode": "CIERRE / ÚLTIMO SNAPSHOT",
@@ -13,6 +16,7 @@
   "total_factors": 5,
   "problems": [
     "SPBLSCUP google_finance_snapshot: ValueError: Google: SPBLSCUP sin precio principal",
+    "SPBLSCUP google_browser_snapshot: TimeoutException: Message:",
     "SPBLSCUP: falta cierre confirmado de 2026-12-16; dato 2026-12-15"
   ],
   "base_revision": "cd6f42543092c20282e62115277ccdeeb1d5cb555404ccc74ce1a83d2a9d8915",
