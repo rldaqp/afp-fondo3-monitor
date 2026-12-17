@@ -25,6 +25,18 @@ jobs:
           sed -i 's#https://cdn.plot.ly/plotly-2.35.2.min.js#plotly-local-test.js#' public/index.html
           python -m http.server 8765 --directory public >/tmp/ret-server.log 2>&1 &
           node scripts/test_return_mobile_browser.js
+      - name: Verificar versión pública y toque móvil en producción
+        run: |
+          url='https://rldaqp.github.io/afp-fondo3-monitor/'
+          for i in $(seq 1 18); do
+            if curl -fsSL "$url?probe=$(date +%s)" -o /tmp/return-live.html && grep -q 'returns-touch-20261216-v2' /tmp/return-live.html; then
+              break
+            fi
+            sleep 5
+          done
+          grep -q 'id="retTouchLayer"' /tmp/return-live.html
+          grep -q 'id="retDateSelect"' /tmp/return-live.html
+          TEST_URL="$url?mobileverify=$(date +%s)" node scripts/test_return_mobile_browser.js
       - uses: actions/upload-artifact@v4
         if: success()
         with:
