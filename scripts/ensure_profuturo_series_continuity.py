@@ -93,6 +93,10 @@ def main() -> None:
         cache = pd.concat([cache, pd.DataFrame(additions)], ignore_index=True)
     persist_cache(cache)
 
+    # The fixed publisher must use the approved fixed calibration even when
+    # the preceding builder emitted a rolling model (coefficients=null).
+    from reconcile_fixed_history import synchronize_calibration
+    synchronize_calibration(payload)
     level_coeff = payload["models"]["niveles"]["coefficients"]
     return_coeff = payload["models"]["retornos"]["coefficients"]
 
