@@ -1,27 +1,27 @@
 {
-  "generated_at_lima": "2026-12-17T13:16:36.998571-05:00",
+  "generated_at_lima": "2026-12-17T17:16:01.203037-05:00",
   "signal_date": "2026-12-17",
-  "mode": "INTRADÍA PROVISIONAL",
-  "market_open": true,
+  "mode": "CIERRE DIARIO",
+  "market_open": false,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": 0.023256349053934373,
+    "return_estimated": 0.02381919000151301,
     "signal": "SUBE",
-    "vc_estimated": 73.07519231684401
+    "vc_estimated": 73.11538724016516
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": 0.026312086714592557,
+    "return_estimated": 0.027082050966013488,
     "signal": "SUBE",
-    "vc_estimated": 61.124112441479696,
+    "vc_estimated": 61.16996923503109,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -11.951079875364314,
-    "return_difference_pp": 0.3055737660658184
+    "vc_difference": -11.945418005134073,
+    "return_difference_pp": 0.3262860964500479
   },
   "cycle": {
     "train_window": 60,
@@ -44,32 +44,32 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": 0.04070806283256667,
-    "source": "INTRADIA YAHOO"
+    "return": 0.04452689156778877,
+    "source": "CIERRE DIARIO YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
     "n_blocks": 12,
     "n_predictions": 360,
     "official_current_7f": {
-      "vc_mae": 1.0085115249369043,
-      "vc_rmse": 1.7016221623425276,
-      "mean_endpoint_abs_error": 1.8840784194558584
+      "vc_mae": 1.008511524936906,
+      "vc_rmse": 1.7016221623425298,
+      "mean_endpoint_abs_error": 1.8840784194558615
     },
     "challenger_6030": {
-      "vc_mae": 0.796645212197155,
-      "vc_rmse": 1.4134383202687413,
-      "mean_endpoint_abs_error": 1.3951165414865876
+      "vc_mae": 0.7966452121971542,
+      "vc_rmse": 1.4134383202687406,
+      "mean_endpoint_abs_error": 1.395116541486584
     },
-    "mae_improvement_pct": 21.00782266747069,
+    "mae_improvement_pct": 21.007822667470908,
     "challenger_better_blocks": 9,
     "official_better_blocks": 3
   },
   "forward_sbs": {
-    "evaluated": 82,
-    "pending": 3,
-    "challenger_vc_mae": 0.7266887550800049,
-    "official_vc_mae": 4.085806141864753
+    "evaluated": 83,
+    "pending": 2,
+    "challenger_vc_mae": 0.7238162014149506,
+    "official_vc_mae": 4.179312328304899
   },
   "ledger": "data/rolling90/reduced_6030_shadow.csv"
 }
