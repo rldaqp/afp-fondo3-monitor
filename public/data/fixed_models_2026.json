@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-17T15:00:23.121375-05:00",
+  "generated_at_lima": "2026-12-17T15:05:00.011303-05:00",
   "model_version": "v3-30vc-through-20260930",
   "history_start": "2026-01-05",
   "training": {
@@ -50,14 +50,14 @@
   "metrics": {
     "validation_from_2026_08_18": {
       "niveles": {
-        "n": 52,
-        "mae_pct": 1.051453031319364,
-        "rmse_pct": 1.174806190589607
+        "n": 53,
+        "mae_pct": 1.0374263719659433,
+        "rmse_pct": 1.1644393511885325
       },
       "retornos": {
-        "n": 52,
-        "mae_pct": 0.4986772519283439,
-        "rmse_pct": 0.6867197885884367
+        "n": 53,
+        "mae_pct": 0.5002859980688993,
+        "rmse_pct": 0.6849233312398872
       }
     },
     "retrospective_before_2026_07_07": {
@@ -77,9 +77,9 @@
     "market_date": "2026-12-16",
     "vc_niveles": 60.3829799218152,
     "ret_vc_estimado": 0.013720967600875142,
-    "vc_retornos": 59.728910948036805,
-    "latest_sbs_date": "2026-12-14",
-    "latest_sbs_vc": 59.8616247
+    "vc_retornos": 60.07974106708645,
+    "latest_sbs_date": "2026-12-15",
+    "latest_sbs_vc": 59.2665467
   },
   "sources": {
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
@@ -3770,19 +3770,19 @@
     },
     {
       "fecha": "2026-12-15",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 688.5700073242188,
       "EEM": 54.790000915527344,
       "MCHI": 45.900001525878906,
       "QQQ": 626.530029296875,
       "SPBLSCUP": 346.43,
       "source": "GOOGLE FINANCE CIERRE ANTERIOR 16/12 · CORROBORADO MARKETSCREENER",
-      "vc_sbs": null,
+      "vc_sbs": 59.2665467,
       "vc_niveles": 59.44911142117977,
       "ret_vc_estimado": -0.01572225194513067,
       "vc_retornos": 58.920465154621745,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null
+      "error_niveles_pct": 0.3080400855880683,
+      "error_retornos_pct": -0.5839407973777799
     },
     {
       "fecha": "2026-12-16",
@@ -3796,10 +3796,10 @@
       "vc_sbs": null,
       "vc_niveles": 60.3829799218152,
       "ret_vc_estimado": 0.013720967600875142,
-      "vc_retornos": 59.728910948036805,
+      "vc_retornos": 60.07974106708645,
       "error_niveles_pct": null,
       "error_retornos_pct": null
     }
   ],
-  "data_revision": "dc89c702cd6025364e2e40ba302084bc06a209a6fa2d43a96b2b792e389c80b3"
+  "data_revision": "558a1bdcaf89056e3e844d82247b9fa06eb5f6328f971068475f599d51085038"
 }
