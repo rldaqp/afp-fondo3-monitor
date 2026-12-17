@@ -1,7 +1,7 @@
 {
   "descripcion": "Experimento octubre 2026: amortiguación del 20% del movimiento diario de los modelos. Reanclaje al VC SBS de la rueda anterior cuando está disponible; de lo contrario encadenamiento independiente de cada serie experimental. No es VC oficial.",
   "fuente_version": "v3-30vc-through-20260930",
-  "fuente_generado": "2026-12-16T20:59:51.708896-05:00",
+  "fuente_generado": "2026-12-16T21:01:25.690827-05:00",
   "formula_niveles": "ancla_niveles + 0.8 * (niveles_hoy - niveles_ayer)",
   "formula_retornos": "ancla_retornos * (1 + 0.8 * retorno_estimado_hoy)",
   "observaciones": [
@@ -193,12 +193,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 69.8515343,
       "anclaje_retornos": 69.8515343,
-      "vc_niveles_visor": 68.73704632297651,
-      "vc_niveles_defensivo": 69.82922759160186,
-      "vc_retornos_visor": 69.79989067036138,
-      "vc_retornos_defensivo": 69.8102193962891,
-      "error_abs_niveles_defensivo": 0.08769229160186853,
-      "error_abs_retornos_defensivo": 0.06868409628910399
+      "vc_niveles_visor": 68.73704679903902,
+      "vc_niveles_defensivo": 69.82922797245187,
+      "vc_retornos_visor": 69.79989145607946,
+      "vc_retornos_defensivo": 69.81022002486357,
+      "error_abs_niveles_defensivo": 0.08769267245187962,
+      "error_abs_retornos_defensivo": 0.06868472486357291
     },
     {
       "fecha": "2026-10-21",
@@ -208,12 +208,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 69.7415353,
       "anclaje_retornos": 69.7415353,
-      "vc_niveles_visor": 69.06929219014432,
-      "vc_niveles_defensivo": 70.00733199373424,
-      "vc_retornos_visor": 69.97495175210047,
-      "vc_retornos_defensivo": 69.92826846168037,
-      "error_abs_niveles_defensivo": 0.23307230626575404,
-      "error_abs_retornos_defensivo": 0.31213583831961955
+      "vc_niveles_visor": 69.0692915396312,
+      "vc_niveles_defensivo": 70.00733109247373,
+      "vc_retornos_visor": 69.97494989376679,
+      "vc_retornos_defensivo": 69.92826697501344,
+      "error_abs_niveles_defensivo": 0.23307320752626026,
+      "error_abs_retornos_defensivo": 0.31213732498655133
     },
     {
       "fecha": "2026-10-22",
@@ -223,12 +223,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 70.2404043,
       "anclaje_retornos": 70.2404043,
-      "vc_niveles_visor": 66.68852456353258,
-      "vc_niveles_defensivo": 68.3357901987106,
-      "vc_retornos_visor": 67.6406063756902,
-      "vc_retornos_defensivo": 68.16056596055216,
-      "error_abs_niveles_defensivo": 0.6163642987105931,
-      "error_abs_retornos_defensivo": 0.4411400605521578
+      "vc_niveles_visor": 66.6885235949583,
+      "vc_niveles_defensivo": 68.33578994426168,
+      "vc_retornos_visor": 67.64060540308589,
+      "vc_retornos_defensivo": 68.1605651824687,
+      "error_abs_niveles_defensivo": 0.6163640442616725,
+      "error_abs_retornos_defensivo": 0.44113928246869705
     },
     {
       "fecha": "2026-10-23",
@@ -238,12 +238,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 67.7194259,
       "anclaje_retornos": 67.7194259,
-      "vc_niveles_visor": 67.02450813981329,
-      "vc_niveles_defensivo": 67.98821276102457,
-      "vc_retornos_visor": 68.09677346074386,
-      "vc_retornos_defensivo": 68.02130394859509,
-      "error_abs_niveles_defensivo": 0.15241766102457177,
-      "error_abs_retornos_defensivo": 0.18550884859509154
+      "vc_niveles_visor": 67.02450880213081,
+      "vc_niveles_defensivo": 67.98821406573802,
+      "vc_retornos_visor": 68.09677733401959,
+      "vc_retornos_defensivo": 68.02130704721569,
+      "error_abs_niveles_defensivo": 0.15241896573802194,
+      "error_abs_retornos_defensivo": 0.1855119472156872
     },
     {
       "fecha": "2026-10-26",
@@ -253,12 +253,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 67.8357951,
       "anclaje_retornos": 67.8357951,
-      "vc_niveles_visor": 66.9664528037327,
-      "vc_niveles_defensivo": 67.78935083113552,
-      "vc_retornos_visor": 67.83282362320058,
-      "vc_retornos_defensivo": 67.83341791856047,
-      "error_abs_niveles_defensivo": 0.11082693113552011,
-      "error_abs_retornos_defensivo": 0.15489401856046925
+      "vc_niveles_visor": 66.96645330168619,
+      "vc_niveles_defensivo": 67.7893506996443,
+      "vc_retornos_visor": 67.83282244073416,
+      "vc_retornos_defensivo": 67.83341697258733,
+      "error_abs_niveles_defensivo": 0.11082679964430042,
+      "error_abs_retornos_defensivo": 0.15489307258732765
     },
     {
       "fecha": "2026-10-27",
@@ -268,12 +268,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 67.6785239,
       "anclaje_retornos": 67.6785239,
-      "vc_niveles_visor": 67.85321107607443,
-      "vc_niveles_defensivo": 68.38793051787339,
-      "vc_retornos_visor": 68.59237967521985,
-      "vc_retornos_defensivo": 68.40960852017588,
-      "error_abs_niveles_defensivo": 0.3536788821266157,
-      "error_abs_retornos_defensivo": 0.33200087982412185
+      "vc_niveles_visor": 67.8532121641505,
+      "vc_niveles_defensivo": 68.38793098997145,
+      "vc_retornos_visor": 68.59238068100835,
+      "vc_retornos_defensivo": 68.40960932480668,
+      "error_abs_niveles_defensivo": 0.35367841002855016,
+      "error_abs_retornos_defensivo": 0.33200007519332075
     },
     {
       "fecha": "2026-10-28",
@@ -283,12 +283,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 68.7416094,
       "anclaje_retornos": 68.7416094,
-      "vc_niveles_visor": 68.58593330637778,
-      "vc_niveles_defensivo": 69.32778718424268,
-      "vc_retornos_visor": 69.32812545400591,
-      "vc_retornos_defensivo": 69.21082224320475,
-      "error_abs_niveles_defensivo": 0.5148471157573198,
-      "error_abs_retornos_defensivo": 0.6318120567952548
+      "vc_niveles_visor": 68.58593310768737,
+      "vc_niveles_defensivo": 69.3277861548295,
+      "vc_retornos_visor": 69.32812333651731,
+      "vc_retornos_defensivo": 69.21082054921385,
+      "error_abs_niveles_defensivo": 0.5148481451705038,
+      "error_abs_retornos_defensivo": 0.6318137507861508
     },
     {
       "fecha": "2026-10-29",
@@ -298,12 +298,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 69.8426343,
       "anclaje_retornos": 69.8426343,
-      "vc_niveles_visor": 67.60516475028324,
-      "vc_niveles_defensivo": 69.05801945512437,
-      "vc_retornos_visor": 68.81845259238645,
-      "vc_retornos_defensivo": 69.02328893390916,
-      "error_abs_niveles_defensivo": 0.15520015512436203,
-      "error_abs_retornos_defensivo": 0.12046963390915266
+      "vc_niveles_visor": 67.60516723304141,
+      "vc_niveles_defensivo": 69.05802160028324,
+      "vc_retornos_visor": 68.81845592539915,
+      "vc_retornos_defensivo": 69.02329160031931,
+      "error_abs_niveles_defensivo": 0.15520230028323567,
+      "error_abs_retornos_defensivo": 0.12047230031930667
     },
     {
       "fecha": "2026-10-30",
@@ -313,12 +313,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 68.9028193,
       "anclaje_retornos": 68.9028193,
-      "vc_niveles_visor": 65.40174062540814,
-      "vc_niveles_defensivo": 67.14008000009993,
-      "vc_retornos_visor": 66.62793477319943,
-      "vc_retornos_defensivo": 67.08291167855955,
-      "error_abs_niveles_defensivo": 0.7897354000999286,
-      "error_abs_retornos_defensivo": 0.7325670785595548
+      "vc_niveles_visor": 65.40174201617421,
+      "vc_niveles_defensivo": 67.14007912650624,
+      "vc_retornos_visor": 66.62793359140767,
+      "vc_retornos_defensivo": 67.08291073312614,
+      "error_abs_niveles_defensivo": 0.789734526506237,
+      "error_abs_retornos_defensivo": 0.7325661331261415
     },
     {
       "fecha": "2026-11-02",
@@ -328,12 +328,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 66.3503446,
       "anclaje_retornos": 66.3503446,
-      "vc_niveles_visor": 65.2709515718531,
-      "vc_niveles_defensivo": 66.24571335715598,
-      "vc_retornos_visor": 66.22195990907358,
-      "vc_retornos_defensivo": 66.24763684725886,
-      "error_abs_niveles_defensivo": 0.32884205715598114,
-      "error_abs_retornos_defensivo": 0.33076554725886353
+      "vc_niveles_visor": 65.27095383123859,
+      "vc_niveles_defensivo": 66.2457140520515,
+      "vc_retornos_visor": 66.22196133753341,
+      "vc_retornos_defensivo": 66.24763799002673,
+      "error_abs_niveles_defensivo": 0.32884275205150004,
+      "error_abs_retornos_defensivo": 0.330766690026735
     },
     {
       "fecha": "2026-11-03",
@@ -343,12 +343,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 65.9168713,
       "anclaje_retornos": 65.9168713,
-      "vc_niveles_visor": 65.17943882302649,
-      "vc_niveles_defensivo": 65.8436611009387,
-      "vc_retornos_visor": 65.77262344786921,
-      "vc_retornos_defensivo": 65.80147301829537,
-      "error_abs_niveles_defensivo": 0.021185000938700682,
-      "error_abs_retornos_defensivo": 0.021003081704634496
+      "vc_niveles_visor": 65.17943943923771,
+      "vc_niveles_defensivo": 65.8436597863993,
+      "vc_retornos_visor": 65.77262226217867,
+      "vc_retornos_defensivo": 65.80147206974294,
+      "error_abs_niveles_defensivo": 0.02118368639929713,
+      "error_abs_retornos_defensivo": 0.021004030257060435
     },
     {
       "fecha": "2026-11-04",
@@ -358,12 +358,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 65.8224761,
       "anclaje_retornos": 65.8224761,
-      "vc_niveles_visor": 65.48479322695539,
-      "vc_niveles_defensivo": 66.06675962314313,
-      "vc_retornos_visor": 66.24837191457577,
-      "vc_retornos_defensivo": 66.16319275166062,
-      "error_abs_niveles_defensivo": 0.29042862314312856,
-      "error_abs_retornos_defensivo": 0.38686175166061787
+      "vc_niveles_visor": 65.48479281250883,
+      "vc_niveles_defensivo": 66.0667587986169,
+      "vc_retornos_visor": 66.2483700723025,
+      "vc_retornos_defensivo": 66.163191277842,
+      "error_abs_niveles_defensivo": 0.2904277986169035,
+      "error_abs_retornos_defensivo": 0.38686027784200405
     },
     {
       "fecha": "2026-11-05",
@@ -373,12 +373,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 65.776331,
       "anclaje_retornos": 65.776331,
-      "vc_niveles_visor": 62.065236920408324,
-      "vc_niveles_defensivo": 63.040685954762345,
-      "vc_retornos_visor": 62.79704213045956,
-      "vc_retornos_defensivo": 63.392899904367646,
-      "error_abs_niveles_defensivo": 0.5927630547623437,
-      "error_abs_retornos_defensivo": 0.9449770043676438
+      "vc_niveles_visor": 62.0652358183344,
+      "vc_niveles_defensivo": 63.04068540466046,
+      "vc_retornos_visor": 62.797040949739724,
+      "vc_retornos_defensivo": 63.392898959791786,
+      "error_abs_niveles_defensivo": 0.5927625046604561,
+      "error_abs_retornos_defensivo": 0.9449760597917845
     },
     {
       "fecha": "2026-11-06",
@@ -388,12 +388,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.4479229,
       "anclaje_retornos": 62.4479229,
-      "vc_niveles_visor": 63.18150144371261,
-      "vc_niveles_defensivo": 63.34093451864343,
-      "vc_retornos_visor": 63.442831164401106,
-      "vc_retornos_defensivo": 63.24384951152088,
-      "error_abs_niveles_defensivo": 0.18889841864343282,
-      "error_abs_retornos_defensivo": 0.09181341152088152
+      "vc_niveles_visor": 63.18150276230406,
+      "vc_niveles_defensivo": 63.34093645517573,
+      "vc_retornos_visor": 63.4428332997748,
+      "vc_retornos_defensivo": 63.24385121981984,
+      "error_abs_niveles_defensivo": 0.18890035517573267,
+      "error_abs_retornos_defensivo": 0.09181511981984158
     },
     {
       "fecha": "2026-11-09",
@@ -403,12 +403,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 63.1520361,
       "anclaje_retornos": 63.1520361,
-      "vc_niveles_visor": 65.06139425506892,
-      "vc_niveles_defensivo": 64.65595034908505,
-      "vc_retornos_visor": 64.90526699930065,
-      "vc_retornos_defensivo": 64.55462081944052,
-      "error_abs_niveles_defensivo": 0.10252645091495083,
-      "error_abs_retornos_defensivo": 0.2038559805594815
+      "vc_niveles_visor": 65.06139233808805,
+      "vc_niveles_defensivo": 64.65594776062719,
+      "vc_retornos_visor": 64.9052638470636,
+      "vc_retornos_defensivo": 64.55461829765089,
+      "error_abs_niveles_defensivo": 0.10252903937281133,
+      "error_abs_retornos_defensivo": 0.20385850234910663
     },
     {
       "fecha": "2026-11-10",
@@ -418,12 +418,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 64.7584768,
       "anclaje_retornos": 64.7584768,
-      "vc_niveles_visor": 64.54481355679201,
-      "vc_niveles_defensivo": 64.34521224137846,
-      "vc_retornos_visor": 64.2123206751656,
-      "vc_retornos_defensivo": 64.32155190013248,
-      "error_abs_niveles_defensivo": 0.3394782413784583,
-      "error_abs_retornos_defensivo": 0.3158179001324726
+      "vc_niveles_visor": 64.54481444512274,
+      "vc_niveles_defensivo": 64.34521448562775,
+      "vc_retornos_visor": 64.21232404006345,
+      "vc_retornos_defensivo": 64.32155459205076,
+      "error_abs_niveles_defensivo": 0.339480485627746,
+      "error_abs_retornos_defensivo": 0.3158205920507555
     },
     {
       "fecha": "2026-11-11",
@@ -433,12 +433,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 64.005734,
       "anclaje_retornos": 64.005734,
-      "vc_niveles_visor": 65.8837891392909,
-      "vc_niveles_defensivo": 65.07691446599911,
-      "vc_retornos_visor": 65.13256021047317,
-      "vc_retornos_defensivo": 64.90719496837855,
-      "error_abs_niveles_defensivo": 0.3614848659991168,
-      "error_abs_retornos_defensivo": 0.1917653683785545
+      "vc_niveles_visor": 65.88379022615379,
+      "vc_niveles_defensivo": 65.07691462482485,
+      "vc_retornos_visor": 65.1325598668311,
+      "vc_retornos_defensivo": 64.90719469346487,
+      "error_abs_niveles_defensivo": 0.36148502482485867,
+      "error_abs_retornos_defensivo": 0.19176509346488047
     },
     {
       "fecha": "2026-11-12",
@@ -448,12 +448,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 64.7154296,
       "anclaje_retornos": 64.7154296,
-      "vc_niveles_visor": 65.14151671176745,
-      "vc_niveles_defensivo": 64.12161165798123,
-      "vc_retornos_visor": 63.99279836813628,
-      "vc_retornos_defensivo": 64.13732461450903,
-      "error_abs_niveles_defensivo": 0.04504305798123198,
-      "error_abs_retornos_defensivo": 0.06075601450902468
+      "vc_niveles_visor": 65.14151581691561,
+      "vc_niveles_defensivo": 64.12161007260946,
+      "vc_retornos_visor": 63.992796497908145,
+      "vc_retornos_defensivo": 64.13732311832652,
+      "error_abs_niveles_defensivo": 0.04504147260945501,
+      "error_abs_retornos_defensivo": 0.06075451832651879
     },
     {
       "fecha": "2026-11-13",
@@ -463,12 +463,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 64.0765686,
       "anclaje_retornos": 64.0765686,
-      "vc_niveles_visor": 64.6992937027214,
-      "vc_niveles_defensivo": 63.72279019276316,
-      "vc_retornos_visor": 63.55855860147865,
-      "vc_retornos_defensivo": 63.66216060118292,
-      "error_abs_niveles_defensivo": 0.19347530723683803,
-      "error_abs_retornos_defensivo": 0.25410489881708287
+      "vc_niveles_visor": 64.69929307532044,
+      "vc_niveles_defensivo": 63.72279040672386,
+      "vc_retornos_visor": 63.558559474421656,
+      "vc_retornos_defensivo": 63.662161299537324,
+      "error_abs_niveles_defensivo": 0.19347509327614176,
+      "error_abs_retornos_defensivo": 0.25410420046267745
     },
     {
       "fecha": "2026-11-16",
@@ -478,12 +478,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 63.9162655,
       "anclaje_retornos": 63.9162655,
-      "vc_niveles_visor": 62.62967231440481,
-      "vc_niveles_defensivo": 62.26056838934672,
-      "vc_retornos_visor": 61.95608340988328,
-      "vc_retornos_defensivo": 62.34811982790662,
-      "error_abs_niveles_defensivo": 0.5227992106532753,
-      "error_abs_retornos_defensivo": 0.4352477720933763
+      "vc_niveles_visor": 62.62967151409593,
+      "vc_niveles_defensivo": 62.260568251020395,
+      "vc_retornos_visor": 61.956082464031766,
+      "vc_retornos_defensivo": 62.348119071225405,
+      "error_abs_niveles_defensivo": 0.5227993489796035,
+      "error_abs_retornos_defensivo": 0.4352485287745935
     },
     {
       "fecha": "2026-11-17",
@@ -493,12 +493,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.7833676,
       "anclaje_retornos": 62.7833676,
-      "vc_niveles_visor": 62.24563433229199,
-      "vc_niveles_defensivo": 62.476137214309745,
-      "vc_retornos_visor": 62.474000860651955,
-      "vc_retornos_defensivo": 62.53587420852156,
-      "error_abs_niveles_defensivo": 0.10562031430974628,
-      "error_abs_retornos_defensivo": 0.16535730852156405
+      "vc_niveles_visor": 62.2456350407229,
+      "vc_niveles_defensivo": 62.47613842130158,
+      "vc_retornos_visor": 62.474002615604526,
+      "vc_retornos_defensivo": 62.535875612483615,
+      "error_abs_niveles_defensivo": 0.10562152130157898,
+      "error_abs_retornos_defensivo": 0.16535871248361644
     },
     {
       "fecha": "2026-11-18",
@@ -508,12 +508,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.3705169,
       "anclaje_retornos": 62.3705169,
-      "vc_niveles_visor": 61.73188896773116,
-      "vc_niveles_defensivo": 61.95952060835133,
-      "vc_retornos_visor": 61.763564488604445,
-      "vc_retornos_defensivo": 61.88495497088355,
-      "error_abs_niveles_defensivo": 0.3314971083513356,
-      "error_abs_retornos_defensivo": 0.2569314708835506
+      "vc_niveles_visor": 61.73188958364849,
+      "vc_niveles_defensivo": 61.95952053434047,
+      "vc_retornos_visor": 61.76356418334509,
+      "vc_retornos_defensivo": 61.88495472667607,
+      "error_abs_niveles_defensivo": 0.3314970343404724,
+      "error_abs_retornos_defensivo": 0.25693122667607327
     },
     {
       "fecha": "2026-11-19",
@@ -523,12 +523,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 61.6280235,
       "anclaje_retornos": 61.6280235,
-      "vc_niveles_visor": 60.65153796649575,
-      "vc_niveles_defensivo": 60.76374269901167,
-      "vc_retornos_visor": 60.575223932299224,
-      "vc_retornos_defensivo": 60.78578384583938,
-      "error_abs_niveles_defensivo": 0.04831590098832805,
-      "error_abs_retornos_defensivo": 0.02627475416061742
+      "vc_niveles_visor": 60.65153729997054,
+      "vc_niveles_defensivo": 60.76374167305764,
+      "vc_retornos_visor": 60.57522263588091,
+      "vc_retornos_defensivo": 60.78578280870473,
+      "error_abs_niveles_defensivo": 0.04831692694236267,
+      "error_abs_retornos_defensivo": 0.026275791295269357
     },
     {
       "fecha": "2026-11-20",
@@ -538,12 +538,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 60.8120586,
       "anclaje_retornos": 60.8120586,
-      "vc_niveles_visor": 57.871252416761834,
-      "vc_niveles_defensivo": 58.58783016021287,
-      "vc_retornos_visor": 58.17038761812209,
-      "vc_retornos_defensivo": 58.698721814497674,
-      "error_abs_niveles_defensivo": 0.48715993978713357,
-      "error_abs_retornos_defensivo": 0.37626828550232716
+      "vc_niveles_visor": 57.87125300535689,
+      "vc_niveles_defensivo": 58.58783116430908,
+      "vc_retornos_visor": 58.17038925505645,
+      "vc_retornos_defensivo": 58.69872312404516,
+      "error_abs_niveles_defensivo": 0.48715893569092117,
+      "error_abs_retornos_defensivo": 0.3762669759548416
     },
     {
       "fecha": "2026-11-23",
@@ -553,12 +553,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 59.0749901,
       "anclaje_retornos": 59.0749901,
-      "vc_niveles_visor": 61.52519184291017,
-      "vc_niveles_defensivo": 61.99814164091867,
-      "vc_retornos_visor": 62.56353068959946,
-      "vc_retornos_defensivo": 61.86582257167957,
-      "error_abs_niveles_defensivo": 0.8309115409186703,
-      "error_abs_retornos_defensivo": 0.6985924716795751
+      "vc_niveles_visor": 61.52519487901497,
+      "vc_niveles_defensivo": 61.99814359892646,
+      "vc_retornos_visor": 62.563533582912854,
+      "vc_retornos_defensivo": 61.86582488633029,
+      "error_abs_niveles_defensivo": 0.8309134989264635,
+      "error_abs_retornos_defensivo": 0.6985947863302897
     },
     {
       "fecha": "2026-11-24",
@@ -568,12 +568,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 61.1672301,
       "anclaje_retornos": 61.1672301,
-      "vc_niveles_visor": 60.04951507711246,
-      "vc_niveles_defensivo": 59.986688687361834,
-      "vc_retornos_visor": 59.56020378486926,
-      "vc_retornos_defensivo": 59.88160904789541,
-      "error_abs_niveles_defensivo": 0.6834320126381641,
-      "error_abs_retornos_defensivo": 0.7885116521045887
+      "vc_niveles_visor": 60.04951208648015,
+      "vc_niveles_defensivo": 59.98668386597214,
+      "vc_retornos_visor": 59.56019652872915,
+      "vc_retornos_defensivo": 59.881603242983324,
+      "error_abs_niveles_defensivo": 0.6834368340278587,
+      "error_abs_retornos_defensivo": 0.788517457016674
     },
     {
       "fecha": "2026-11-25",
@@ -583,12 +583,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 60.6701207,
       "anclaje_retornos": 60.6701207,
-      "vc_niveles_visor": 59.97845538767163,
-      "vc_niveles_defensivo": 60.61327294844733,
-      "vc_retornos_visor": 60.70295538026786,
-      "vc_retornos_defensivo": 60.69638844421429,
-      "error_abs_niveles_defensivo": 0.010355551552670761,
-      "error_abs_retornos_defensivo": 0.07275994421429033
+      "vc_niveles_visor": 59.97845579435266,
+      "vc_niveles_defensivo": 60.61327566629801,
+      "vc_retornos_visor": 60.7029588694678,
+      "vc_retornos_defensivo": 60.69639123557425,
+      "error_abs_niveles_defensivo": 0.010352833701993802,
+      "error_abs_retornos_defensivo": 0.07276273557424418
     },
     {
       "fecha": "2026-11-27",
@@ -598,12 +598,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 60.6236285,
       "anclaje_retornos": 60.6236285,
-      "vc_niveles_visor": 61.761437596736286,
-      "vc_niveles_defensivo": 62.050014267251726,
-      "vc_retornos_visor": 62.57558182948681,
-      "vc_retornos_defensivo": 62.185191163589444,
-      "error_abs_niveles_defensivo": 0.00380726725172309,
-      "error_abs_retornos_defensivo": 0.13898416358944132
+      "vc_niveles_visor": 61.76090159133277,
+      "vc_niveles_defensivo": 62.04958513758409,
+      "vc_retornos_visor": 62.575496531015524,
+      "vc_retornos_defensivo": 62.18512292481242,
+      "error_abs_niveles_defensivo": 0.003378137584086005,
+      "error_abs_retornos_defensivo": 0.13891592481241588
     },
     {
       "fecha": "2026-11-30",
@@ -613,12 +613,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.046207,
       "anclaje_retornos": 62.046207,
-      "vc_niveles_visor": 63.09505314810963,
-      "vc_niveles_defensivo": 63.113099441098676,
-      "vc_retornos_visor": 63.13292455120266,
-      "vc_retornos_defensivo": 62.91558104096214,
-      "error_abs_niveles_defensivo": 0.8988660410986782,
-      "error_abs_retornos_defensivo": 0.7013476409621404
+      "vc_niveles_visor": 63.0950533812469,
+      "vc_niveles_defensivo": 63.11352843193131,
+      "vc_retornos_visor": 63.13300994465757,
+      "vc_retornos_defensivo": 62.915649355726046,
+      "error_abs_niveles_defensivo": 0.8992950319313096,
+      "error_abs_retornos_defensivo": 0.7014159557260484
     },
     {
       "fecha": "2026-12-01",
@@ -628,12 +628,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.2142334,
       "anclaje_retornos": 62.2142334,
-      "vc_niveles_visor": 63.84689278017814,
-      "vc_niveles_defensivo": 62.81570510565481,
-      "vc_retornos_visor": 62.94468415584447,
-      "vc_retornos_defensivo": 62.79859400467557,
-      "error_abs_niveles_defensivo": 0.3210275056548042,
-      "error_abs_retornos_defensivo": 0.3039164046755687
+      "vc_niveles_visor": 63.846892300081336,
+      "vc_niveles_defensivo": 62.815704535067546,
+      "vc_retornos_visor": 62.94468305881366,
+      "vc_retornos_defensivo": 62.79859312705092,
+      "error_abs_niveles_defensivo": 0.3210269350675432,
+      "error_abs_retornos_defensivo": 0.3039155270509184
     },
     {
       "fecha": "2026-12-02",
@@ -643,12 +643,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.4946776,
       "anclaje_retornos": 62.4946776,
-      "vc_niveles_visor": 63.36947230811577,
-      "vc_niveles_defensivo": 62.11274122235011,
-      "vc_retornos_visor": 62.03437302572686,
-      "vc_retornos_defensivo": 62.126433940581485,
-      "error_abs_niveles_defensivo": 0.4919729776498869,
-      "error_abs_retornos_defensivo": 0.4782802594185114
+      "vc_niveles_visor": 63.354640887465756,
+      "vc_niveles_defensivo": 62.10087646990754,
+      "vc_retornos_visor": 62.02291231684133,
+      "vc_retornos_defensivo": 62.11726537347306,
+      "error_abs_niveles_defensivo": 0.5038377300924566,
+      "error_abs_retornos_defensivo": 0.48744882652693633
     },
     {
       "fecha": "2026-12-03",
@@ -658,12 +658,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.6047142,
       "anclaje_retornos": 62.6047142,
-      "vc_niveles_visor": 64.15890384797598,
-      "vc_niveles_defensivo": 63.236259431888165,
-      "vc_retornos_visor": 63.37709160699685,
-      "vc_retornos_defensivo": 63.22261612559748,
-      "error_abs_niveles_defensivo": 0.3259471318881637,
-      "error_abs_retornos_defensivo": 0.31230382559748193
+      "vc_niveles_visor": 64.15890260760219,
+      "vc_niveles_defensivo": 63.248123576109144,
+      "vc_retornos_visor": 63.38876901658954,
+      "vc_retornos_defensivo": 63.231958053271626,
+      "error_abs_niveles_defensivo": 0.33781127610914297,
+      "error_abs_retornos_defensivo": 0.3216457532716248
     },
     {
       "fecha": "2026-12-04",
@@ -673,12 +673,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.9103123,
       "anclaje_retornos": 62.9103123,
-      "vc_niveles_visor": 62.90918217281485,
-      "vc_niveles_defensivo": 61.9105349598711,
-      "vc_retornos_visor": 61.80878719430716,
-      "vc_retornos_defensivo": 62.02909221544572,
-      "error_abs_niveles_defensivo": 0.34585154012889774,
-      "error_abs_retornos_defensivo": 0.2272942845542758
+      "vc_niveles_visor": 62.90918120376557,
+      "vc_niveles_defensivo": 61.91053517693071,
+      "vc_retornos_visor": 61.808786862190544,
+      "vc_retornos_defensivo": 62.029091949752434,
+      "error_abs_niveles_defensivo": 0.3458513230692901,
+      "error_abs_retornos_defensivo": 0.22729455024756362
     },
     {
       "fecha": "2026-12-07",
@@ -688,12 +688,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.2563865,
       "anclaje_retornos": 62.2563865,
-      "vc_niveles_visor": 61.80059330551584,
-      "vc_niveles_defensivo": 61.36951540616079,
-      "vc_retornos_visor": 61.28762637106825,
-      "vc_retornos_defensivo": 61.4813783968546,
-      "error_abs_niveles_defensivo": 0.0843034938392151,
-      "error_abs_retornos_defensivo": 0.02755949685460024
+      "vc_niveles_visor": 61.800590741262575,
+      "vc_niveles_defensivo": 61.369514129997604,
+      "vc_retornos_visor": 61.287625151695714,
+      "vc_retornos_defensivo": 61.48137742135658,
+      "error_abs_niveles_defensivo": 0.08430477000239733,
+      "error_abs_retornos_defensivo": 0.027558521356574772
     },
     {
       "fecha": "2026-12-08",
@@ -703,12 +703,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 61.4538189,
       "anclaje_retornos": 61.4538189,
-      "vc_niveles_visor": 62.14784332550659,
-      "vc_niveles_defensivo": 61.731618915992605,
-      "vc_retornos_visor": 61.79724811578249,
-      "vc_retornos_defensivo": 61.72856227262599,
-      "error_abs_niveles_defensivo": 0.007351815992606703,
-      "error_abs_retornos_defensivo": 0.004295172625994326
+      "vc_niveles_visor": 62.14784196034061,
+      "vc_niveles_defensivo": 61.731619875262425,
+      "vc_retornos_visor": 61.79724978311134,
+      "vc_retornos_defensivo": 61.728563606489075,
+      "error_abs_niveles_defensivo": 0.007352775262425837,
+      "error_abs_retornos_defensivo": 0.004296506489076535
     },
     {
       "fecha": "2026-12-09",
@@ -718,12 +718,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 61.7242671,
       "anclaje_retornos": 61.7242671,
-      "vc_niveles_visor": 62.71397525953811,
-      "vc_niveles_defensivo": 62.17717264722521,
-      "vc_retornos_visor": 62.2527563046664,
-      "vc_retornos_defensivo": 62.147058463733124,
-      "error_abs_niveles_defensivo": 0.13786835277478815,
-      "error_abs_retornos_defensivo": 0.16798253626687654
+      "vc_niveles_visor": 62.713975493929304,
+      "vc_niveles_defensivo": 62.17717392687096,
+      "vc_retornos_visor": 62.25275772225111,
+      "vc_retornos_defensivo": 62.14705959780088,
+      "error_abs_niveles_defensivo": 0.13786707312904412,
+      "error_abs_retornos_defensivo": 0.16798140219911772
     },
     {
       "fecha": "2026-12-10",
@@ -733,12 +733,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 62.315041,
       "anclaje_retornos": 62.315041,
-      "vc_niveles_visor": 61.14776895989745,
-      "vc_niveles_defensivo": 61.06207596028747,
-      "vc_retornos_visor": 61.046818162869094,
-      "vc_retornos_defensivo": 61.30046273029527,
-      "error_abs_niveles_defensivo": 0.40070186028746946,
-      "error_abs_retornos_defensivo": 0.6390886302952694
+      "vc_niveles_visor": 61.147768099196185,
+      "vc_niveles_defensivo": 61.062075084213504,
+      "vc_retornos_visor": 61.046816771426286,
+      "vc_retornos_defensivo": 61.300461617141025,
+      "error_abs_niveles_defensivo": 0.40070098421350053,
+      "error_abs_retornos_defensivo": 0.6390875171410215
     },
     {
       "fecha": "2026-12-11",
@@ -748,12 +748,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 60.6613741,
       "anclaje_retornos": 60.6613741,
-      "vc_niveles_visor": 61.447500018981316,
-      "vc_niveles_defensivo": 60.9011589472671,
-      "vc_retornos_visor": 61.05378931693392,
-      "vc_retornos_defensivo": 60.97530627354713,
-      "error_abs_niveles_defensivo": 0.1912684472670989,
-      "error_abs_retornos_defensivo": 0.26541577354713297
+      "vc_niveles_visor": 61.44750068441434,
+      "vc_niveles_defensivo": 60.90116016817453,
+      "vc_retornos_visor": 61.053791739691555,
+      "vc_retornos_defensivo": 60.975308211753244,
+      "error_abs_niveles_defensivo": 0.1912696681745274,
+      "error_abs_retornos_defensivo": 0.26541771175324413
     },
     {
       "fecha": "2026-12-14",
@@ -763,12 +763,12 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 60.7098905,
       "anclaje_retornos": 60.7098905,
-      "vc_niveles_visor": 60.6019250516043,
-      "vc_niveles_defensivo": 60.033430526098385,
-      "vc_retornos_visor": 59.86097881540045,
-      "vc_retornos_defensivo": 60.03076115232036,
-      "error_abs_niveles_defensivo": 0.17180582609838524,
-      "error_abs_retornos_defensivo": 0.1691364523203589
+      "vc_niveles_visor": 60.60192422427471,
+      "vc_niveles_defensivo": 60.0334293318883,
+      "vc_retornos_visor": 59.860976924047606,
+      "vc_retornos_defensivo": 60.03075963923808,
+      "error_abs_niveles_defensivo": 0.17180463188829975,
+      "error_abs_retornos_defensivo": 0.1691349392380772
     },
     {
       "fecha": "2026-12-15",
@@ -778,10 +778,10 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 59.8616247,
       "anclaje_retornos": 59.8616247,
-      "vc_niveles_visor": 59.449110110342154,
-      "vc_niveles_defensivo": 58.93937274699029,
-      "vc_retornos_visor": 58.92046280517099,
-      "vc_retornos_defensivo": 59.108695184136785,
+      "vc_niveles_visor": 59.44911142117977,
+      "vc_niveles_defensivo": 58.939374457524046,
+      "vc_retornos_visor": 58.920465154621745,
+      "vc_retornos_defensivo": 59.10869706369739,
       "error_abs_niveles_defensivo": null,
       "error_abs_retornos_defensivo": null
     },
@@ -791,12 +791,12 @@
       "vc_sbs_origen": "pendiente",
       "vc_sbs_anterior": null,
       "anclaje_tipo": "encadenado desde proyección 20% de rueda anterior",
-      "anclaje_niveles": 58.93937274699029,
-      "anclaje_retornos": 59.108695184136785,
+      "anclaje_niveles": 58.939374457524046,
+      "anclaje_retornos": 59.10869706369739,
       "vc_niveles_visor": 60.38298193812812,
-      "vc_niveles_defensivo": 59.68647020921906,
-      "vc_retornos_visor": 59.72891232720274,
-      "vc_retornos_defensivo": 59.75752099567257,
+      "vc_niveles_defensivo": 59.686470871082726,
+      "vc_retornos_visor": 59.728913068088744,
+      "vc_retornos_defensivo": 59.757521579030005,
       "error_abs_niveles_defensivo": null,
       "error_abs_retornos_defensivo": null
     }
