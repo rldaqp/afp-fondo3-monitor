@@ -29,7 +29,7 @@ jobs:
         run: |
           url='https://rldaqp.github.io/afp-fondo3-monitor/'
           for i in $(seq 1 18); do
-            if curl -fsSL "$url?probe=$(date +%s)" -o /tmp/return-live.html && grep -q 'returns-touch-20261216-v2' /tmp/return-live.html; then
+            if curl -fsSL "$url?probe=$(date +%s)" -o /tmp/return-live.html && grep -q 'returns-touch-20261216-v3' /tmp/return-live.html; then
               break
             fi
             sleep 5

@@ -11,6 +11,7 @@ const plots = new Map();
 const timers = [];
 let base = JSON.parse(fs.readFileSync('public/data/fixed_models_2026.json', 'utf8'));
 let live = JSON.parse(fs.readFileSync('public/data/fixed_models_intraday.json', 'utf8'));
+const compare=JSON.parse(fs.readFileSync('public/data/experimento_defensivo_octubre_2026.json','utf8'));
 base.data_revision = 'initial';
 live.base_revision = 'initial';
 const script = [...fs.readFileSync('public/index.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)]
@@ -19,7 +20,7 @@ vm.runInNewContext(script, {
   document: {getElementById: node, querySelector: node, querySelectorAll: () => [], createElement: element},
   Plotly: {react: (id, traces) => plots.set(id, traces)},
   setInterval: fn => timers.push(fn),
-  fetch: async url => ({ok: true, json: async () => structuredClone(String(url).startsWith('data/fixed_models_intraday.json') ? live : base)}),
+  fetch: async url => ({ok: true, json: async () => structuredClone(String(url).startsWith('data/fixed_models_intraday.json') ? live : String(url).startsWith('data/experimento_defensivo_octubre_2026.json') ? compare : base)}),
   console,
 });
 
@@ -27,9 +28,12 @@ vm.runInNewContext(script, {
   for(let i=0; i<5; i++) await new Promise(resolve => setImmediate(resolve));
   assert.equal(node('loadError').style.display, 'none');
   const chart=node('chartRet'), traces=plots.get('chartRet');
+  assert.equal(traces.length,5);
   const i=traces[0].x.findIndex((date,i)=>traces.every(t=>t.y[i]!==null));
   assert(i>=0);
   const date=traces[0].x[i], dateLabel=date.split('-').reverse().join('/');
+  const exp=compare.observaciones.find(o=>o.fecha===date);
+  if(exp.anclaje_niveles){assert(Math.abs(traces[3].y[i]-(exp.vc_niveles_defensivo/exp.anclaje_niveles-1)*100)<1e-8);assert(Math.abs(traces[4].y[i]-(exp.vc_retornos_defensivo/exp.anclaje_retornos-1)*100)<1e-8);}
   chart.handlers.plotly_click({points:[{x:date,curveNumber:0}]});
   assert.equal(node('retTapValues').style.display,'block');
   assert.match(node('retTapValues').innerHTML,new RegExp(dateLabel));
@@ -51,7 +55,7 @@ vm.runInNewContext(script, {
   assert(node('retPointPanel').innerHTML.includes(nextDate));
   chart.handlers.plotly_click({points:[{x:traces[0].x.at(-1),curveNumber:1}]});
   if(traces[2].y.at(-1)===null)assert(node('retTapValues').innerHTML.includes('Pendiente'));
-  console.log('OK: retorno diario responde a clic/tap y muestra las tres series, sin convertir SBS pendiente en cero');
+  console.log('OK: retorno diario responde a clic/tap y muestra cinco series, sin convertir SBS pendiente en cero');
   const old = node('returnsVc').textContent;
   base.latest.latest_sbs_date = '2026-09-02';
   base.latest.latest_sbs_vc = 71.2; // Synthetic publication used only by this test.

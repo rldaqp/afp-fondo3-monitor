@@ -13,12 +13,14 @@ const assert=require('node:assert/strict');
    const info=await page.evaluate(()=>{
     const g=document.querySelector('#chartRet'),a=g._fullLayout.xaxis,b=g._fullLayout.yaxis;
     const i=Math.floor(g.data[0].x.length/2);
-    return {i,date:g.data[0].x[i],x:a._offset+a.l2p(i),y:b._offset+b._length/2,values:g.data.slice(0,3).map(t=>t.y[i]),range:a.range.slice(),count:g.data[0].x.length};
+    return {i,date:g.data[0].x[i],x:a._offset+a.l2p(i),y:b._offset+b._length/2,values:g.data.slice(0,5).map(t=>t.y[i]),range:a.range.slice(),count:g.data[0].x.length};
    });
    await page.locator('#retTouchLayer').tap({position:{x:info.x,y:info.y}});
    const label=info.date.split('-').reverse().join('/');
    const text=await page.locator('#retPointPanel').innerText();
    assert(text.includes(label),text+' expected '+label);
+   assert.equal(info.values.length,5);
+   assert(text.includes('Niveles 20%')&&text.includes('Retornos 20%'));
    for(const v of info.values)if(v!==null)assert(text.includes((v>=0?'+':'')+v.toFixed(3)+'%'),text);
    assert.equal(await page.locator('#retTapValues').isVisible(),true);
    const after=await page.evaluate(()=>document.querySelector('#chartRet')._fullLayout.xaxis.range.slice());
@@ -26,6 +28,9 @@ const assert=require('node:assert/strict');
    console.log('MOBILE TAP PASS',n,label,text.replace(/\n/g,' | '));
   }
   const selector=page.locator('#retDateSelect');
+  await selector.selectOption(await selector.locator('option').last().getAttribute('value'));
+  const latest=await page.evaluate(()=>document.querySelector('#chartRet').data.slice(3,5).map(t=>t.y.at(-1)));
+  assert(latest.every(Number.isFinite),'Última rueda sin modelos 20%');
   const first=await selector.locator('option').first().getAttribute('value');
   await selector.selectOption(first);
   assert((await page.locator('#retPointPanel').innerText()).includes(first.split('-').reverse().join('/')));
