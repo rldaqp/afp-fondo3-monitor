@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 NY = ZoneInfo("America/New_York")
 LIMA = ZoneInfo("America/Lima")
+SPBLSCUP_LABEL = r"S&P(?:\s*/\s*BVL)?\s+Per[uú]\s+Select\s+20%\s+Capped(?:\s+Index)?\s*\(USD\)"
 
 
 def session_context(now):
@@ -100,7 +101,7 @@ def visible_google_stamp(text, now):
     )
     if not match:
         spanish = re.search(
-            r"\b(\d{1,2})\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic)\.?,?\s+"
+            r"\b(\d{1,2})\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic)\.?\s*,?\s+"
             r"(?:(\d{4}),?\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*"
             r"(?:GMT|UTC)\s*([+−-]\d{1,2})(?::(\d{2}))?", text, re.I)
         if not spanish:
@@ -135,6 +136,33 @@ def google_number(value):
     return float(value)
 
 
+def google_beta_spblscup_quote(main, now):
+    """Read Google beta's regular quote and time from its own instrument header."""
+    for heading in main.select('h1, [role="heading"]'):
+        title = re.sub(r"\s+", " ", heading.get_text(" ", strip=True))
+        if not re.fullmatch(SPBLSCUP_LABEL, title, re.I):
+            continue
+        saw_price = False
+        for panel in list(heading.parents)[:5]:
+            if panel is main or panel.name in ("body", "html", "[document]"):
+                break
+            prices = panel.select('[jsname="Pdsbrc"]') or panel.select(".N6SYTe")
+            dates = panel.select(".jZZ2de")
+            if len(prices) > 1 or len(dates) > 1:
+                break
+            if prices:
+                saw_price = True
+            if len(prices) == len(dates) == 1:
+                price = google_number(prices[0].get_text(" ", strip=True))
+                stamp = visible_google_stamp(dates[0].get_text(" ", strip=True), now)
+                if not positive(price) or stamp is None:
+                    raise ValueError("Google beta: SPBLSCUP sin precio y hora propios verificables")
+                return price, stamp
+        if saw_price:
+            raise ValueError("Google beta: SPBLSCUP sin hora propia en cabecera")
+    return None
+
+
 def google_html_quote(html, ticker, exchange, now):
     soup = BeautifulSoup(html, "lxml")
     # Canonical URL identifies the page; sidebar instruments must never be used.
@@ -142,8 +170,11 @@ def google_html_quote(html, ticker, exchange, now):
     if canonical and f"/quote/{ticker}:{exchange}" not in canonical.get("content", ""):
         raise ValueError("Google Finance devolvió otro instrumento")
     main = soup.select_one('main') or soup.select_one('[role="main"]') or soup
+    beta = google_beta_spblscup_quote(main, now) if ticker == "SPBLSCUP" else None
     price_node = main.select_one('.YMlKec.fxKbKc')
-    if price_node:
+    if beta is not None:
+        price, stamp = beta
+    elif price_node:
         price_text = price_node.get_text(" ", strip=True)
         price = google_number(price_text)
         owner = price_node.find_parent(attrs={"data-last-price": True})
@@ -165,7 +196,7 @@ def google_html_quote(html, ticker, exchange, now):
         # Google also serves a text-first layout without the legacy data attrs.
         text = re.sub(r"\s+", " ", main.get_text(" ", strip=True))
         if ticker == "SPBLSCUP":
-            label = r"S&P(?:\s*/\s*BVL)?\s+Per[uú]\s+Select\s+20%\s+Capped(?:\s+Index)?\s*\(USD\)"
+            label = SPBLSCUP_LABEL
         else:
             title = soup.title.get_text(" ", strip=True) if soup.title else ""
             marker = f" ({ticker})"
@@ -174,7 +205,7 @@ def google_html_quote(html, ticker, exchange, now):
             label = re.escape(title.split(marker)[0])
         # The FIRST price next to the instrument name is the regular quote;
         # the second may be after-hours and must not replace it.
-        match = re.search(label + r"\s+(?:(?:Seguir|Following|Follow|Añadir a la lista de seguimiento)\s+)*\$?([\d.,]+)", text, re.I)
+        match = re.search(label + r"\s+(?:(?:Seguir|Following|Follow|Añadir a la lista(?: de seguimiento)?)\s+)*\$?([\d.,]+)", text, re.I)
         if not match:
             raise ValueError(f"Google: {ticker} sin precio principal")
         price = google_number(match.group(1))

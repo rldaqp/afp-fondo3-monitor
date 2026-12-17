@@ -225,6 +225,38 @@ class QuoteTests(unittest.TestCase):
         self.assertEqual(stamp.isoformat(), "2026-12-16T20:49:33-05:00")
         self.assertTrue(confirmed)
 
+
+    def test_google_beta_spblscup_own_header(self):
+        now = datetime(2026, 12, 17, 16, 21, tzinfo=NY)
+        # Structure observed directly on Google Finance on December 17, 2026.
+        html = """<meta property="og:url" content="https://www.google.com/finance/quote/SPBLSCUP:INDEXSP?hl=es">
+        <aside><span jsname="Pdsbrc">1.026,27</span><div class="jZZ2de">16 dic, 16:00 UTC-5</div></aside>
+        <main>SPBLSCUP:INDEXSP Añadir a la lista
+        <div class="KycIzb"><div class="YTGvuc"><h1>S&amp;P Peru Select 20% Capped Index (USD)</h1></div>
+        <div class="LhDNu"><div class="zhtAvb"><div class="ujg0He"><div class="N6SYTe">
+        <span jsname="Pdsbrc"><span>352,71</span></span></div><div class="DAicsd">+2,18% (+7,51) Hoy</div>
+        </div><div class="jZZ2de">17 dic , 16:19:18 UTC-5</div></div></div></div>
+        </main>"""
+        price, stamp, confirmed = google_html_quote(html, "SPBLSCUP", "INDEXSP", now)
+        self.assertEqual(price, 352.71)
+        self.assertEqual(stamp.isoformat(), "2026-12-17T16:19:18-05:00")
+        self.assertTrue(confirmed)
+        stale = html.replace("17 dic , 16:19:18", "16 dic , 16:19:18")
+        self.assertFalse(google_html_quote(stale, "SPBLSCUP", "INDEXSP", now)[2])
+        missing = html.replace('<div class="jZZ2de">17 dic , 16:19:18 UTC-5</div>', '')
+        with self.assertRaises(ValueError):
+            google_html_quote(missing, "SPBLSCUP", "INDEXSP", now)
+        wrong = html.replace("SPBLSCUP:INDEXSP", "SPBLSCUT:INDEXSP", 1)
+        with self.assertRaises(ValueError):
+            google_html_quote(wrong, "SPBLSCUP", "INDEXSP", now)
+
+    def test_google_beta_text_fallback(self):
+        now = datetime(2026, 12, 17, 16, 21, tzinfo=NY)
+        html = "<main>SPBLSCUP:INDEXSP S&amp;P Peru Select 20% Capped Index (USD) Añadir a la lista 352,71 +2,18% (+7,51) Hoy 17 dic , 16:19:18 UTC-5</main>"
+        price, stamp, confirmed = google_html_quote(html, "SPBLSCUP", "INDEXSP", now)
+        self.assertEqual(price, 352.71)
+        self.assertTrue(confirmed)
+
     def test_google_spanish_legacy_price_node(self):
         now = datetime(2026, 12, 16, 21, 0, tzinfo=NY)
         html = '<main><div class="YMlKec fxKbKc">345,42</div>16 dic, 20:49:33 UTC-5</main>'

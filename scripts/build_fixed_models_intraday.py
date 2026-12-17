@@ -92,13 +92,21 @@ def google_browser_snapshot(ticker, now_ny, baseline=None):
     # The static response sometimes lacks the quote; render the same instrument.
     from selenium import webdriver
     from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.common.exceptions import TimeoutException
     options = webdriver.ChromeOptions()
+    # The quote is available before chart/news resources finish loading.
+    options.page_load_strategy = "eager"
     for arg in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--lang=es-PE"):
         options.add_argument(arg)
     driver = webdriver.Chrome(options=options)
     try:
         driver.set_page_load_timeout(25)
-        driver.get(f"https://www.google.com/finance/quote/{ticker}:{GOOGLE_EXCHANGES[ticker]}?hl=es&gl=pe")
+        url = f"https://www.google.com/finance/quote/{ticker}:{GOOGLE_EXCHANGES[ticker]}?hl=es&gl=pe"
+        try:
+            driver.get(url)
+        except TimeoutException:
+            # A slow auxiliary resource does not invalidate a loaded quote.
+            pass
         def parsed(d):
             try:
                 return google_html_quote(d.page_source, ticker, GOOGLE_EXCHANGES[ticker], now_ny)
@@ -106,17 +114,19 @@ def google_browser_snapshot(ticker, now_ny, baseline=None):
                 from selenium.webdriver.common.by import By
                 from html import escape
                 try:
+                    if f"/quote/{ticker}:{GOOGLE_EXCHANGES[ticker]}" not in d.current_url:
+                        return False
                     return google_html_quote("<main>" + escape(d.find_element(By.TAG_NAME, "body").text) + "</main>", ticker, GOOGLE_EXCHANGES[ticker], now_ny)
                 except ValueError:
                     return False
-        price, stamp, confirmed = WebDriverWait(driver, 20).until(parsed)
+        price, stamp, confirmed = WebDriverWait(driver, 25).until(parsed)
         return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE RENDERIZADO")
     finally:
         driver.quit()
 
 
 def observed_google_snapshot(ticker, now, baseline=None):
-    # Explicit dated evidence supplied by the user; never reuse for another session.
+    # Explicit dated evidence verified on Google Finance; never reuse for another session.
     if ticker != "SPBLSCUP":
         raise ValueError("Observación manual solo para SPBLSCUP")
     path = ROOT / "data/fixed_models/spblscup_manual_observations.json"
@@ -127,7 +137,8 @@ def observed_google_snapshot(ticker, now, baseline=None):
     stamp = datetime.fromisoformat(item["timestamp"])
     if not ctx["bvl_close"] <= stamp <= now or stamp.date().isoformat() != ctx["date"]:
         raise ValueError("Observación manual fuera de fecha/hora")
-    return quote_record(ticker, float(item["price"]), stamp, True, baseline, now, "GOOGLE FINANCE · CAPTURA APORTADA POR USUARIO")
+    provider = "GOOGLE FINANCE · OBSERVACIÓN VERIFICADA" if item.get("verification") == "direct_browser" else "GOOGLE FINANCE · CAPTURA APORTADA POR USUARIO"
+    return quote_record(ticker, float(item["price"]), stamp, True, baseline, now, provider)
 
 
 def build_snapshot(base, now, previous_snapshot=None):
