@@ -1,0 +1,32 @@
+name: Verificar retorno diario táctil
+on:
+  push:
+    branches: [migracion-github-actions]
+    paths:
+      - 'public/index.html'
+      - 'scripts/test_return_mobile_browser.js'
+      - '.github/workflows/verify-return-mobile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Chromium y Plotly
+        run: |
+          npm install --no-save playwright@1.55.0 plotly.js-dist-min@2.35.2
+          npx playwright install chromium
+      - name: Probar toque real en navegador móvil
+        run: |
+          cp node_modules/plotly.js-dist-min/plotly.min.js public/plotly-local-test.js
+          sed -i 's#https://cdn.plot.ly/plotly-2.35.2.min.js#plotly-local-test.js#' public/index.html
+          python -m http.server 8765 --directory public >/tmp/ret-server.log 2>&1 &
+          node scripts/test_return_mobile_browser.js
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: return-mobile-panel
+          path: return-mobile-panel.png

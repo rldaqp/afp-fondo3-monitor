@@ -39,6 +39,12 @@ vm.runInNewContext(script, {
   chart.native.pointerdown({clientX:120,clientY:150});
   chart.native.pointerup({clientX:120,clientY:150});
   const nextDate=traces[0].x[i+1].split('-').reverse().join('/');
+  node('retTouchLayer').native.click({clientX:120,clientY:150});
+  assert(node('retPointPanel').innerHTML.includes(nextDate));
+  node('retDateSelect').value=date;
+  node('retDateSelect').onchange();
+  assert(node('retPointPanel').innerHTML.includes(dateLabel));
+  node('retTouchLayer').native.click({clientX:120,clientY:150});
   assert(node('retPointPanel').innerHTML.includes(nextDate));
   chart.native.pointerdown({clientX:120,clientY:150});
   chart.native.pointerup({clientX:120,clientY:210});
