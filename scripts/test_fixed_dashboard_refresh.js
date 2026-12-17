@@ -3,7 +3,7 @@ const fs = require('fs');
 const vm = require('vm');
 
 function element() {
-  return {textContent: '', innerHTML: '', style: {}, className: '', classList: {toggle() {}}, appendChild() {}, setAttribute() {}, addEventListener() {}, on() {}, dataset: {}};
+  return {textContent: '', innerHTML: '', style: {}, className: '', classList: {toggle() {}}, appendChild() {}, setAttribute() {}, handlers: {}, native: {}, addEventListener(n,f) {this.native[n]=f}, on(n,f) {this.handlers[n]=f}, removeListener(n) {delete this.handlers[n]}, dataset: {}};
 }
 const nodes = new Map();
 const node = id => {if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id);};
@@ -26,6 +26,26 @@ vm.runInNewContext(script, {
 (async () => {
   for(let i=0; i<5; i++) await new Promise(resolve => setImmediate(resolve));
   assert.equal(node('loadError').style.display, 'none');
+  const chart=node('chartRet'), traces=plots.get('chartRet');
+  const i=traces[0].x.findIndex((date,i)=>traces.every(t=>t.y[i]!==null));
+  assert(i>=0);
+  const date=traces[0].x[i], dateLabel=date.split('-').reverse().join('/');
+  chart.handlers.plotly_click({points:[{x:date,curveNumber:0}]});
+  assert.equal(node('retTapValues').style.display,'block');
+  assert.match(node('retTapValues').innerHTML,new RegExp(dateLabel));
+  for(const trace of traces) assert(node('retTapValues').innerHTML.includes((trace.y[i]>=0?'+':'')+trace.y[i].toFixed(3)+'%'));
+  chart._fullLayout={xaxis:{_offset:52,_length:300,p2l:()=>i+1},yaxis:{_offset:15,_length:300}};
+  chart.getBoundingClientRect=()=>({left:10,top:20});
+  chart.native.pointerdown({clientX:120,clientY:150});
+  chart.native.pointerup({clientX:120,clientY:150});
+  const nextDate=traces[0].x[i+1].split('-').reverse().join('/');
+  assert(node('retPointPanel').innerHTML.includes(nextDate));
+  chart.native.pointerdown({clientX:120,clientY:150});
+  chart.native.pointerup({clientX:120,clientY:210});
+  assert(node('retPointPanel').innerHTML.includes(nextDate));
+  chart.handlers.plotly_click({points:[{x:traces[0].x.at(-1),curveNumber:1}]});
+  if(traces[2].y.at(-1)===null)assert(node('retTapValues').innerHTML.includes('Pendiente'));
+  console.log('OK: retorno diario responde a clic/tap y muestra las tres series, sin convertir SBS pendiente en cero');
   const old = node('returnsVc').textContent;
   base.latest.latest_sbs_date = '2026-09-02';
   base.latest.latest_sbs_vc = 71.2; // Synthetic publication used only by this test.
