@@ -10,7 +10,7 @@
   "performance": {
     "window_n": 90,
     "classification_accuracy": 0.8555555555555555,
-    "mae_return_pp": 0.31637442306159186,
+    "mae_return_pp": 0.31637442306159236,
     "sube_n": 37,
     "sube_accuracy": 0.972972972972973,
     "baja_n": 43,
@@ -19,70 +19,70 @@
     "neutro_accuracy": 0.5
   },
   "uncertainty": {
-    "relative_q80": 0.004755283397758128,
+    "relative_q80": 0.004755283397758127,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
-    "zero_change_mae_pp": 0.9868514941849369,
-    "ols_mae_pp": 0.31637442306159186,
-    "ols_mae_improvement_vs_zero": 0.6794103014224113
+    "zero_change_mae_pp": 0.9868514941849378,
+    "ols_mae_pp": 0.31637442306159236,
+    "ols_mae_improvement_vs_zero": 0.6794103014224112
   },
   "contributions": [
     {
       "feature": "ret_EEM",
       "label": "EEM",
       "value": 0.030080579249330386,
-      "coefficient": 0.538616884062072,
-      "contribution_pp": 1.620190786605655
+      "coefficient": 0.5386168840620705,
+      "contribution_pp": 1.6201907866056509
     },
     {
       "feature": "ret_USD_PEN",
       "label": "USD/PEN",
       "value": 0.03098893968223604,
-      "coefficient": 0.14472393874243047,
-      "contribution_pp": 0.44848414082648014
+      "coefficient": 0.1447239387424306,
+      "contribution_pp": 0.4484841408264805
     },
     {
       "feature": "ret_SPY",
       "label": "SPY",
-      "value": 0.03289515560698386,
-      "coefficient": 0.09938713642061399,
-      "contribution_pp": 0.32693553178886303
+      "value": 0.03302447666180175,
+      "coefficient": 0.09938713642061761,
+      "contribution_pp": 0.3282208167205993
     },
     {
       "feature": "ret_EPU",
       "label": "EPU",
       "value": 0.023430967596672625,
-      "coefficient": 0.12968733404080468,
-      "contribution_pp": 0.30386997216089534
+      "coefficient": 0.12968733404080315,
+      "contribution_pp": 0.30386997216089173
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
       "value": 0.04946998623822796,
-      "coefficient": 0.023927368667203994,
-      "contribution_pp": 0.11836865986835883
+      "coefficient": 0.023927368667203977,
+      "contribution_pp": 0.11836865986835875
     },
     {
       "feature": "ret_MCHI",
       "label": "MCHI",
       "value": 0.008282415967118428,
-      "coefficient": -0.1351367020975022,
-      "contribution_pp": -0.11192583791960785
+      "coefficient": -0.13513670209750128,
+      "contribution_pp": -0.1119258379196071
     },
     {
       "feature": "intercept",
       "label": "Base",
       "value": 1.0,
-      "coefficient": -0.0006421475593085637,
-      "contribution_pp": -0.06421475593085636
+      "coefficient": -0.0006421475593085624,
+      "contribution_pp": -0.06421475593085624
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
       "value": 0.01798559656954657,
-      "coefficient": 0.02960602749728053,
-      "contribution_pp": 0.053248206659299004
+      "coefficient": 0.029606027497280918,
+      "contribution_pp": 0.05324820665929971
     }
   ],
   "quality": {
