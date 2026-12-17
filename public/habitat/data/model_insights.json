@@ -1,5 +1,5 @@
 {
-  "generated_for": "2026-12-16",
+  "generated_for": "2026-12-17",
   "current_signal": "SUBE",
   "confidence": {
     "historical_accuracy": 0.972972972972973,
@@ -9,80 +9,80 @@
   },
   "performance": {
     "window_n": 90,
-    "classification_accuracy": 0.8444444444444444,
-    "mae_return_pp": 0.30944573193339314,
+    "classification_accuracy": 0.8555555555555555,
+    "mae_return_pp": 0.31637442306159186,
     "sube_n": 37,
     "sube_accuracy": 0.972972972972973,
-    "baja_n": 42,
-    "baja_accuracy": 0.8333333333333334,
-    "neutro_n": 11,
-    "neutro_accuracy": 0.45454545454545453
+    "baja_n": 43,
+    "baja_accuracy": 0.8372093023255814,
+    "neutro_n": 10,
+    "neutro_accuracy": 0.5
   },
   "uncertainty": {
-    "relative_q80": 0.004650138817490026,
+    "relative_q80": 0.004755283397758128,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
-    "zero_change_mae_pp": 0.9778575335399611,
-    "ols_mae_pp": 0.30944573193339314,
-    "ols_mae_improvement_vs_zero": 0.6835472230671858
+    "zero_change_mae_pp": 0.9868514941849369,
+    "ols_mae_pp": 0.31637442306159186,
+    "ols_mae_improvement_vs_zero": 0.6794103014224113
   },
   "contributions": [
     {
       "feature": "ret_EEM",
       "label": "EEM",
-      "value": 0.01934655121156137,
-      "coefficient": 0.5552403347849757,
-      "contribution_pp": 1.0741985571642012
+      "value": 0.030080579249330386,
+      "coefficient": 0.538616884062072,
+      "contribution_pp": 1.620190786605655
     },
     {
       "feature": "ret_USD_PEN",
       "label": "USD/PEN",
-      "value": -0.03268194412303005,
-      "coefficient": 0.1533990366961104,
-      "contribution_pp": -0.5013378745828917
+      "value": 0.03098893968223604,
+      "coefficient": 0.14472393874243047,
+      "contribution_pp": 0.44848414082648014
     },
     {
       "feature": "ret_SPY",
       "label": "SPY",
-      "value": 0.011008346296260685,
-      "coefficient": 0.08703237717000481,
-      "contribution_pp": 0.09580825468741855
+      "value": 0.03289515560698386,
+      "coefficient": 0.09938713642061399,
+      "contribution_pp": 0.32693553178886303
     },
     {
       "feature": "ret_EPU",
       "label": "EPU",
-      "value": -0.00609928534972215,
-      "coefficient": 0.13698217118668432,
-      "contribution_pp": -0.08354933498920752
+      "value": 0.023430967596672625,
+      "coefficient": 0.12968733404080468,
+      "contribution_pp": 0.30386997216089534
+    },
+    {
+      "feature": "ret_FCX",
+      "label": "FCX",
+      "value": 0.04946998623822796,
+      "coefficient": 0.023927368667203994,
+      "contribution_pp": 0.11836865986835883
+    },
+    {
+      "feature": "ret_MCHI",
+      "label": "MCHI",
+      "value": 0.008282415967118428,
+      "coefficient": -0.1351367020975022,
+      "contribution_pp": -0.11192583791960785
     },
     {
       "feature": "intercept",
       "label": "Base",
       "value": 1.0,
-      "coefficient": -0.0007012841112089558,
-      "contribution_pp": -0.07012841112089559
-    },
-    {
-      "feature": "ret_FCX",
-      "label": "FCX",
-      "value": 0.00669595498417852,
-      "coefficient": 0.018584011793923716,
-      "contribution_pp": 0.01244377063975559
-    },
-    {
-      "feature": "ret_MCHI",
-      "label": "MCHI",
-      "value": -0.00043573980607380935,
-      "coefficient": -0.12449001549696062,
-      "contribution_pp": 0.005424525521077114
+      "coefficient": -0.0006421475593085637,
+      "contribution_pp": -0.06421475593085636
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
-      "value": -0.0018437887994124935,
-      "coefficient": 0.02538621381258177,
-      "contribution_pp": -0.0046806816687129
+      "value": 0.01798559656954657,
+      "coefficient": 0.02960602749728053,
+      "contribution_pp": 0.053248206659299004
     }
   ],
   "quality": {
@@ -90,7 +90,7 @@
     "warnings": [],
     "critical": [],
     "training_n": 90,
-    "latest_sbs_date": "2026-12-14",
+    "latest_sbs_date": "2026-12-15",
     "fx_provisional": true
   },
   "challenger_huber": {
