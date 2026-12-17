@@ -67,13 +67,25 @@ def liquid_snapshot(ticker, now_ny, baseline=None):
 
 def google_finance_snapshot(ticker, now_ny, baseline=None):
     exchange = GOOGLE_EXCHANGES[ticker]
-    response = requests.get(
-        f"https://www.google.com/finance/quote/{ticker}:{exchange}?hl=en&gl=us",
-        headers=HEADERS, timeout=20,
-    )
-    response.raise_for_status()
-    price, stamp, confirmed = google_html_quote(response.text, ticker, exchange, now_ny)
-    return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE")
+    locales = [("es", "pe", "es-PE,es;q=0.9"), ("en", "us", HEADERS["Accept-Language"])] if ticker == "SPBLSCUP" else [("en", "us", HEADERS["Accept-Language"])]
+    failures, best = [], None
+    for lang, country, accept in locales:
+        try:
+            response = requests.get(
+                f"https://www.google.com/finance/quote/{ticker}:{exchange}?hl={lang}&gl={country}",
+                headers={**HEADERS, "Accept-Language": accept}, timeout=20)
+            response.raise_for_status()
+            price, stamp, confirmed = google_html_quote(response.text, ticker, exchange, now_ny)
+            record = quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE")
+            if record["fresh"]:
+                return record
+            if best is None or record["quote_timestamp"] > best["quote_timestamp"]:
+                best = record
+        except (ValueError, requests.RequestException) as exc:
+            failures.append(short_error(exc))
+    if best is not None:
+        return best
+    raise ValueError("; ".join(failures))
 
 
 def google_browser_snapshot(ticker, now_ny, baseline=None):
@@ -81,21 +93,41 @@ def google_browser_snapshot(ticker, now_ny, baseline=None):
     from selenium import webdriver
     from selenium.webdriver.support.ui import WebDriverWait
     options = webdriver.ChromeOptions()
-    for arg in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--lang=en-US"):
+    for arg in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--lang=es-PE"):
         options.add_argument(arg)
     driver = webdriver.Chrome(options=options)
     try:
         driver.set_page_load_timeout(25)
-        driver.get(f"https://www.google.com/finance/quote/{ticker}:{GOOGLE_EXCHANGES[ticker]}?hl=en&gl=us")
+        driver.get(f"https://www.google.com/finance/quote/{ticker}:{GOOGLE_EXCHANGES[ticker]}?hl=es&gl=pe")
         def parsed(d):
             try:
                 return google_html_quote(d.page_source, ticker, GOOGLE_EXCHANGES[ticker], now_ny)
             except ValueError:
-                return False
+                from selenium.webdriver.common.by import By
+                from html import escape
+                try:
+                    return google_html_quote("<main>" + escape(d.find_element(By.TAG_NAME, "body").text) + "</main>", ticker, GOOGLE_EXCHANGES[ticker], now_ny)
+                except ValueError:
+                    return False
         price, stamp, confirmed = WebDriverWait(driver, 20).until(parsed)
         return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE RENDERIZADO")
     finally:
         driver.quit()
+
+
+def observed_google_snapshot(ticker, now, baseline=None):
+    # Explicit dated evidence supplied by the user; never reuse for another session.
+    if ticker != "SPBLSCUP":
+        raise ValueError("Observación manual solo para SPBLSCUP")
+    path = ROOT / "data/fixed_models/spblscup_manual_observations.json"
+    ctx = session_context(now)
+    item = json.loads(path.read_text(encoding="utf-8")).get(ctx["date"])
+    if not item or ctx["market_open"]:
+        raise ValueError("Sin observación manual para la sesión cerrada")
+    stamp = datetime.fromisoformat(item["timestamp"])
+    if not ctx["bvl_close"] <= stamp <= now or stamp.date().isoformat() != ctx["date"]:
+        raise ValueError("Observación manual fuera de fecha/hora")
+    return quote_record(ticker, float(item["price"]), stamp, True, baseline, now, "GOOGLE FINANCE · CAPTURA APORTADA POR USUARIO")
 
 
 def build_snapshot(base, now, previous_snapshot=None):
@@ -122,7 +154,7 @@ def build_snapshot(base, now, previous_snapshot=None):
             if ctx["close"] <= stamp <= now:
                 fmap[ticker] = quote_record(ticker, float(old["price_current"]), stamp, True, baseline[ticker], now, "CACHE CIERRE VERIFICADO")
                 continue
-        providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot, google_browser_snapshot]
+        providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot, google_browser_snapshot, observed_google_snapshot]
         for provider in providers:
             try:
                 quote = provider(ticker, now, baseline.get(ticker))

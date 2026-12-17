@@ -217,6 +217,19 @@ class QuoteTests(unittest.TestCase):
         html = "<main>S&amp;P Peru Select 20% Capped Index (USD) 455.91 Sep 3, 3:55 PM GMT-4</main>"
         self.assertFalse(google_html_quote(html, "SPBLSCUP", "INDEXSP", NOW)[2])
 
+    def test_google_spanish_mobile_header(self):
+        now = datetime(2026, 12, 16, 21, 0, tzinfo=NY)
+        html = "<main>SPBLSCUP:INDEXSP S&amp;P Peru Select 20% Capped Index (USD) Seguir 345,42 ↓ -0,29% (-1,01) 1 d 16 dic, 20:49:33 UTC-5 Precio: 344,96 Cierre ant 346,43</main>"
+        price, stamp, confirmed = google_html_quote(html, "SPBLSCUP", "INDEXSP", now)
+        self.assertEqual(price, 345.42)
+        self.assertEqual(stamp.isoformat(), "2026-12-16T20:49:33-05:00")
+        self.assertTrue(confirmed)
+
+    def test_google_spanish_legacy_price_node(self):
+        now = datetime(2026, 12, 16, 21, 0, tzinfo=NY)
+        html = '<main><div class="YMlKec fxKbKc">345,42</div>16 dic, 20:49:33 UTC-5</main>'
+        self.assertEqual(google_html_quote(html, "SPBLSCUP", "INDEXSP", now)[0], 345.42)
+
     def test_google_scopes_timestamp_to_main_quote(self):
         stamp = int(datetime(2026, 9, 2, 16, 0, tzinfo=NY).timestamp())
         html = f'<main><div data-exchange="INDEXSP" data-last-price="455.91" data-last-normal-market-timestamp="{stamp}"><div class="YMlKec fxKbKc">455.91</div></div></main><aside data-last-normal-market-timestamp="1788469069">other</aside>'

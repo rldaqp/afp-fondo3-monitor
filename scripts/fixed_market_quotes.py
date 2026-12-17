@@ -99,8 +99,22 @@ def visible_google_stamp(text, now):
         r"(?:GMT|UTC)\s*([+−-]\d{1,2})(?::(\d{2}))?", text, re.I,
     )
     if not match:
-        return None
-    month, day, year, hour, minute, second, ampm, offset, offminute = match.groups()
+        spanish = re.search(
+            r"\b(\d{1,2})\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic)\.?,?\s+"
+            r"(?:(\d{4}),?\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*"
+            r"(?:GMT|UTC)\s*([+−-]\d{1,2})(?::(\d{2}))?", text, re.I)
+        if not spanish:
+            return None
+        day, month, year, hour, minute, second, offset, offminute = spanish.groups()
+        months_es = {"ene":"Jan","feb":"Feb","mar":"Mar","abr":"Apr","may":"May","jun":"Jun","jul":"Jul","ago":"Aug","sep":"Sep","sept":"Sep","oct":"Oct","nov":"Nov","dic":"Dec"}
+        month = months_es[month.lower()]
+        h = int(hour)
+        if h > 23:
+            return None
+        ampm = "PM" if h >= 12 else "AM"
+        hour = str(h % 12 or 12)
+    else:
+        month, day, year, hour, minute, second, ampm, offset, offminute = match.groups()
     months = "jan feb mar apr may jun jul aug sep oct nov dec".split()
     hours = int(offset.replace("−", "-"))
     tz = timezone(timedelta(minutes=hours * 60 + (1 if hours >= 0 else -1) * int(offminute or 0)))
@@ -110,6 +124,15 @@ def visible_google_stamp(text, now):
                            int(minute), int(second or 0), tzinfo=tz).astimezone(NY) for y in years]
     stamp = min(candidates, key=lambda d: abs((now - d).total_seconds()))
     return stamp if stamp <= now + timedelta(minutes=1) else None
+
+
+def google_number(value):
+    value = re.sub(r"[^\d.,+-]", "", value)
+    if "," in value and ("." not in value and len(value.rsplit(",", 1)[1]) <= 2 or "." in value and value.rfind(",") > value.rfind(".")):
+        value = value.replace(".", "").replace(",", ".")
+    else:
+        value = value.replace(",", "")
+    return float(value)
 
 
 def google_html_quote(html, ticker, exchange, now):
@@ -122,7 +145,7 @@ def google_html_quote(html, ticker, exchange, now):
     price_node = main.select_one('.YMlKec.fxKbKc')
     if price_node:
         price_text = price_node.get_text(" ", strip=True)
-        price = float(re.sub(r"[^\d.+-]", "", price_text))
+        price = google_number(price_text)
         owner = price_node.find_parent(attrs={"data-last-price": True})
         if owner and owner.get("data-exchange") not in (None, exchange):
             raise ValueError("Google: precio principal de otra bolsa")
@@ -151,10 +174,10 @@ def google_html_quote(html, ticker, exchange, now):
             label = re.escape(title.split(marker)[0])
         # The FIRST price next to the instrument name is the regular quote;
         # the second may be after-hours and must not replace it.
-        match = re.search(label + r"\s+\$?([\d,]+(?:\.\d+)?)", text, re.I)
+        match = re.search(label + r"\s+(?:(?:Seguir|Following|Follow|Añadir a la lista de seguimiento)\s+)*\$?([\d.,]+)", text, re.I)
         if not match:
             raise ValueError(f"Google: {ticker} sin precio principal")
-        price = float(match.group(1).replace(",", ""))
+        price = google_number(match.group(1))
         stamp = visible_google_stamp(text[match.end():match.end() + 700], now)
     if not positive(price) or stamp is None or stamp > now + timedelta(minutes=1):
         raise ValueError(f"Google: {ticker} sin precio y hora propios verificables")

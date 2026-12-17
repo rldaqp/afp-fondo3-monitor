@@ -42,6 +42,7 @@ def cache_close(root, snap):
         rows[snap["signal_date"]] = {"fecha": snap["signal_date"], **{f: prices[f] for f in factors},
                                     "source": ("FERIADO BVL · ARRASTRE CIERRE 2026-12-07; NO COTIZACIÓN NUEVA"
                                                if factors == ["SPBLSCUP"] and snap["signal_date"] in BVL_HOLIDAYS
+                                               else next((t["source"] for t in snap["tickers"] if t["ticker"] == "SPBLSCUP" and "CAPTURA APORTADA" in t["source"]), "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO") if factors == ["SPBLSCUP"]
                                                else "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO")}
         write_rows(path, [rows[k] for k in sorted(rows)])
 
@@ -78,6 +79,20 @@ def main(sbs_only=False, root=ROOT):
     official = read_official(root)
     if root == ROOT:
         synchronize_calibration(base)
+    # Google Finance displayed a revised previous close, corroborated by MarketScreener.
+    # Apply the dated correction only to the known old value; preserve later revisions.
+    if root == ROOT and sbs_only:
+        row = next((r for r in base["rows"] if r["fecha"] == "2026-12-15"), None)
+        if row and abs(row["SPBLSCUP"] - 346.37) < 1e-8:
+            row["SPBLSCUP"] = 346.43
+            row["source"] += " · SPBLSCUP: CIERRE ANTERIOR GOOGLE FINANCE 16/12 Y MARKETSCREENER"
+            path = root / "data/fixed_models/spblscup_levels_2026.csv"
+            with path.open(encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            for saved in rows:
+                if saved["fecha"] == "2026-12-15" and abs(float(saved["SPBLSCUP"]) - 346.37) < 1e-8:
+                    saved.update(SPBLSCUP=346.43, source="GOOGLE FINANCE CIERRE ANTERIOR 16/12 · CORROBORADO MARKETSCREENER")
+            write_rows(path, rows)
     recalculate(base, official)
     if sbs_only and snap_path.exists():
         old = json.loads(snap_path.read_text(encoding="utf-8"))
