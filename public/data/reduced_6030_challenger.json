@@ -1,33 +1,33 @@
 {
-  "generated_at_lima": "2026-12-16T16:36:19.920443-05:00",
-  "signal_date": "2026-12-15",
+  "generated_at_lima": "2026-12-16T20:55:22.785335-05:00",
+  "signal_date": "2026-12-16",
   "mode": "CIERRE DIARIO",
   "market_open": false,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": -0.017308154524118574,
-    "signal": "BAJA",
-    "vc_estimated": 70.1783044519955
+    "return_estimated": 0.006693077832907074,
+    "signal": "SUBE",
+    "vc_estimated": 71.89233698348431
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": -0.017749344770527246,
-    "signal": "BAJA",
-    "vc_estimated": 58.7782798991195,
+    "return_estimated": 0.013249153942290719,
+    "signal": "SUBE",
+    "vc_estimated": 59.557042377965985,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -11.400024552876005,
-    "return_difference_pp": -0.04411902464086723
+    "vc_difference": -12.335294605518328,
+    "return_difference_pp": 0.6556076109383645
   },
   "cycle": {
     "train_window": 60,
     "freeze_horizon": 30,
     "cycle_start": "2026-11-16",
-    "cycle_day": 21,
+    "cycle_day": 22,
     "anchor_date": "2026-11-13",
     "anchor_vc": 63.9162655,
     "train_start": "2026-08-20",
@@ -44,8 +44,8 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": -0.008341181699770162,
-    "source": "CIERRE DIARIO YAHOO"
+    "return": 0.01966377621658233,
+    "source": "ULTIMO CORTE YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
@@ -67,7 +67,7 @@
   },
   "forward_sbs": {
     "evaluated": 82,
-    "pending": 1,
+    "pending": 2,
     "challenger_vc_mae": 0.7266887550800049,
     "official_vc_mae": 4.085806141864753
   },
