@@ -93,62 +93,18 @@ def main() -> None:
         cache = pd.concat([cache, pd.DataFrame(additions)], ignore_index=True)
     persist_cache(cache)
 
-    # The fixed publisher must use the approved fixed calibration even when
-    # the preceding builder emitted a rolling model (coefficients=null).
-    from reconcile_fixed_history import synchronize_calibration
+    # Restore prices first, then use the same dated equations as intraday.
+    from reconcile_fixed_history import synchronize_calibration, read_official, write_rows
+    from fixed_model_contract import recalculate
+    official = read_official()
+    rows["fecha"] = rows["fecha"].dt.strftime("%Y-%m-%d")
+    payload["rows"] = rows.astype(object).where(rows.notna(), None).to_dict(orient="records")
+    for row in payload["rows"]:
+        row["vc_sbs"] = official.get(row["fecha"])
     synchronize_calibration(payload)
-    level_coeff = payload["models"]["niveles"]["coefficients"]
-    return_coeff = payload["models"]["retornos"]["coefficients"]
-
-    # Recalcula ambos modelos desde los mismos factores ya restaurados.
-    for col in FACTORS:
-        rows[col] = pd.to_numeric(rows[col], errors="coerce")
-        rows[f"ret_{col}"] = rows[col].pct_change(fill_method=None)
-
-    rows["vc_niveles"] = float(level_coeff["intercept"])
-    valid_levels = pd.Series(True, index=rows.index)
-    for col in FACTORS:
-        valid_levels &= rows[col].notna()
-        rows["vc_niveles"] += float(level_coeff[col]) * rows[col]
-    rows.loc[~valid_levels, "vc_niveles"] = np.nan
-
-    rows["ret_vc_estimado"] = float(return_coeff["intercept"])
-    valid_returns = pd.Series(True, index=rows.index)
-    for col in FACTORS:
-        valid_returns &= rows[f"ret_{col}"].notna()
-        rows["ret_vc_estimado"] += float(return_coeff[col]) * rows[f"ret_{col}"]
-    rows.loc[~valid_returns, "ret_vc_estimado"] = np.nan
-
-    estimates = []
-    prev_est = np.nan
-    for i, row in rows.iterrows():
-        if i == 0 or not finite(row["ret_vc_estimado"]):
-            estimates.append(np.nan)
-            continue
-        prev_actual = rows.iloc[i - 1]["vc_sbs"]
-        if finite(prev_actual):
-            base = float(prev_actual)
-        elif finite(prev_est):
-            base = float(prev_est)
-        else:
-            base = np.nan
-        value = base * (1.0 + float(row["ret_vc_estimado"])) if finite(base) else np.nan
-        estimates.append(value)
-        if finite(value):
-            prev_est = value
-    rows["vc_retornos"] = estimates
-
-    rows["error_niveles_pct"] = np.where(
-        rows["vc_sbs"].notna() & rows["vc_niveles"].notna(),
-        (rows["vc_niveles"] / rows["vc_sbs"] - 1.0) * 100.0,
-        np.nan,
-    )
-    rows["error_retornos_pct"] = np.where(
-        rows["vc_sbs"].notna() & rows["vc_retornos"].notna(),
-        (rows["vc_retornos"] / rows["vc_sbs"] - 1.0) * 100.0,
-        np.nan,
-    )
-
+    recalculate(payload, official)
+    rows = pd.DataFrame(payload["rows"])
+    rows["fecha"] = pd.to_datetime(rows["fecha"])
     # Fechas críticas que ya fueron auditadas. Si alguna vuelve a quedar vacía,
     # el flujo debe fallar antes de publicar un gráfico cortado.
     critical = ["2026-08-27", "2026-08-28", "2026-08-31"]
@@ -162,37 +118,8 @@ def main() -> None:
         if missing:
             raise RuntimeError(f"Rueda {ds} incompleta: {missing}")
 
-    last_complete = rows.loc[rows[FACTORS].notna().all(axis=1)].tail(1)
-    if last_complete.empty:
-        raise RuntimeError("No hay última rueda completa")
-    last = last_complete.iloc[0]
-    payload["latest"]["market_date"] = pd.Timestamp(last["fecha"]).strftime("%Y-%m-%d")
-    payload["latest"]["vc_niveles"] = float(last["vc_niveles"]) if finite(last["vc_niveles"]) else None
-    payload["latest"]["ret_vc_estimado"] = float(last["ret_vc_estimado"]) if finite(last["ret_vc_estimado"]) else None
-    payload["latest"]["vc_retornos"] = float(last["vc_retornos"]) if finite(last["vc_retornos"]) else None
-
-    output_cols = [
-        "fecha", "fase", "SPY", "EEM", "MCHI", "QQQ", "SPBLSCUP", "source",
-        "vc_sbs", "vc_niveles", "ret_vc_estimado", "vc_retornos",
-        "error_niveles_pct", "error_retornos_pct",
-    ]
-    out = rows[output_cols].copy()
-    out["fecha"] = out["fecha"].dt.strftime("%Y-%m-%d")
-    out.to_csv(OUT_CSV, index=False)
-
-    def clean(v):
-        if v is None:
-            return None
-        if isinstance(v, (float, np.floating)):
-            return None if not np.isfinite(v) else float(v)
-        if isinstance(v, (int, np.integer)):
-            return int(v)
-        if pd.isna(v):
-            return None
-        return v
-
-    payload["rows"] = [{k: clean(v) for k, v in r.items()} for r in out.to_dict(orient="records")]
-    payload.setdefault("sources", {})["YAHOO_CACHE"] = "data/fixed_models/yahoo_levels_2026.csv · respaldo persistente contra huecos de descarga"
+    write_rows(OUT_CSV, payload["rows"])
+    payload.setdefault("sources", {})["YAHOO_CACHE"] = "data/fixed_models/yahoo_levels_2026.csv"
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     check = rows.loc[rows["fecha"].isin(pd.to_datetime(critical)), ["fecha", "vc_niveles", "ret_vc_estimado", "vc_retornos"]]

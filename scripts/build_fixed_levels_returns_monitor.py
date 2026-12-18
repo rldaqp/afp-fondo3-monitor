@@ -54,7 +54,8 @@ RETURN_COEFF = {
 }
 LEVEL_ROLLING_WINDOW = 15
 LEVEL_DECAY_SESSIONS = 12.0
-LEVEL_ROLLING_START = pd.Timestamp("2026-10-12")
+from rolling_levels import START as WLS_START
+LEVEL_ROLLING_START = pd.Timestamp(WLS_START)
 TRAIN_R2_LEVEL = 0.9732119078135525
 TRAIN_R2_RETURN = 0.9297303916047586
 TRAIN_ADJ_R2_LEVEL = 0.9676310552747093
@@ -398,7 +399,7 @@ def main() -> None:
     rows = [{k: clean(v) for k, v in r.items()} for r in out.to_dict(orient="records")]
     payload = {
         "generated_at_lima": datetime.now(LIMA).isoformat(),
-        "model_version": "v4-rolling-wls15-from-20261012",
+        "model_version": "v5-wls15-preparation",
         "history_start": HISTORY_START.date().isoformat(),
         "training": {
             "start": TRAIN_START.date().isoformat(),
@@ -413,9 +414,9 @@ def main() -> None:
             "sbs_corrections": TRAIN_SBS_CORRECTIONS,
         },
         "methodology": {
-            "calibration_note": "Niveles: regresión lineal ponderada exponencial de 15 sesiones previas con VC SBS disponible (decaimiento 12), recalculada por fecha desde el 12/10/2026. Sin anclaje al VC SBS. Retornos conserva su calibración anterior.",
+            "calibration_note": "Niveles: regresión lineal ponderada exponencial de 15 sesiones previas con VC SBS disponible (decaimiento 12), recalculada por fecha desde el 18/12/2026. Sin anclaje al VC SBS. Retornos conserva su calibración anterior.",
             "before_training": "RETROSPECTIVO: coeficientes calibrados en agosto-septiembre; fechas anteriores no son validación fuera de muestra.",
-            "after_training": "Niveles: coeficientes móviles WLS-15 desde el 12/10/2026; antes se conserva la serie histórica OLS. Retornos no cambia.",
+            "after_training": "Niveles: coeficientes móviles WLS-15 desde el 18/12/2026; antes se conserva la serie histórica OLS. Retornos no cambia.",
             "returns_base": "Usa VC SBS real del día anterior cuando existe; si no, encadena desde el VC estimado anterior.",
         },
         "models": {
@@ -451,6 +452,8 @@ def main() -> None:
         },
         "rows": rows,
     }
+    if OUT_JSON.exists():
+        payload["level_fits"] = json.loads(OUT_JSON.read_text(encoding="utf-8")).get("level_fits", {})
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"rows": len(rows), "last": payload["latest"], "validation": validation}, ensure_ascii=False, indent=2))
 

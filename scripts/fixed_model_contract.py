@@ -1,6 +1,7 @@
 """Shared invariants, not frozen predicted outputs: new official SBS may re-anchor returns."""
 from __future__ import annotations
 
+from rolling_levels import coefficients, VERSION
 import hashlib
 import json
 import math
@@ -38,6 +39,8 @@ def close(a, b, label, tolerance=1e-8):
 def history_revision(base):
     fields = ["fecha", *FACTORS, "vc_sbs", "vc_niveles", "ret_vc_estimado", "vc_retornos"]
     data = {"models": base["models"], "rows": [{k: r.get(k) for k in fields} for r in base["rows"]]}
+    if base.get("model_version") == VERSION:
+        data["level_fits"] = base["level_fits"]
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
@@ -57,6 +60,9 @@ def validate_history(base, official=None):
         if not complete:
             assert row.get("vc_niveles") is None, (row["fecha"], "Niveles con factores incompletos")
             continue
+        lc = coefficients(base, row["fecha"])
+        if i and base.get("model_version") == VERSION and all(finite(rows[i-1].get(f)) for f in FACTORS):
+            close(row["level_previous"], lc["intercept"] + sum(lc[f]*rows[i-1][f] for f in FACTORS), "previo comparable")
         expected_level = lc["intercept"] + sum(lc[f]*row[f] for f in FACTORS)
         close(row["vc_niveles"], expected_level, (row["fecha"], "niveles"))
         if i and all(finite(rows[i-1].get(f)) and rows[i-1][f] > 0 for f in FACTORS):
@@ -97,6 +103,8 @@ def validate_snapshot(base, snap):
     assert snap.get("bvl_market_open") == ctx["bvl_market_open"]
     assert snap.get("bvl_phase") == ctx["bvl_phase"]
     lc, rc = (base["models"][k]["coefficients"] for k in ("niveles", "retornos"))
+    if base.get("model_version") == VERSION:
+        assert base["models"]["niveles"]["target"] == target
     level, ret = lc["intercept"], rc["intercept"]
     for t in tickers:
         f = t["ticker"]
@@ -150,6 +158,10 @@ def recalculate(base, official):
     lc, rc = (base["models"][k]["coefficients"] for k in ("niveles", "retornos"))
     for i, row in enumerate(rows):
         row["vc_sbs"] = official.get(row["fecha"])
+        lc = coefficients(base, row["fecha"])
+        if base.get("model_version") == VERSION:
+            row["level_previous"] = (lc["intercept"] + sum(lc[f]*rows[i-1][f] for f in FACTORS)
+                                     if i and all(finite(rows[i-1].get(f)) for f in FACTORS) else None)
         row["vc_niveles"] = (lc["intercept"] + sum(lc[f]*row[f] for f in FACTORS)
                              if all(finite(row.get(f)) and row[f] > 0 for f in FACTORS) else None)
         row["ret_vc_estimado"] = row["vc_retornos"] = None

@@ -11,7 +11,7 @@ SOURCE = ROOT / "public" / "data" / "fixed_models_2026.json"
 OUT = ROOT / "public" / "data" / "model_health.json"
 
 TRAIN_START = pd.Timestamp("2026-07-07")
-VALIDATION_START = pd.Timestamp("2026-08-18")
+VALIDATION_START = pd.Timestamp("2026-10-01")
 FACTORS = ["SPY", "EEM", "MCHI", "QQQ", "SPBLSCUP"]
 WINDOW = 30
 SIGNAL_THRESHOLD = 0.01
@@ -193,7 +193,7 @@ def rolling_level(df, base_coeff):
             prev_actual = float(df.iloc[prev_idx]["vc_sbs"])
             actual_ret = actual / prev_actual - 1.0
         if prev_idx >= 0 and finite(df.iloc[prev_idx]["vc_niveles"]):
-            base_ret = base_pred / float(df.iloc[prev_idx]["vc_niveles"]) - 1.0
+            base_ret = base_pred / float(row.get("level_previous", df.iloc[prev_idx]["vc_niveles"])) - 1.0
         chall_ret = pred / previous_challenger_pred - 1.0 if finite(previous_challenger_pred) else None
         eval_rows.append({
             "date": d.date().isoformat(),
@@ -309,7 +309,7 @@ def rolling_returns(df, base_coeff):
 
 def signal_stats(df):
     d = df.copy()
-    d["level_return"] = d["vc_niveles"].pct_change(fill_method=None)
+    d["level_return"] = d["vc_niveles"] / d.get("level_previous", d["vc_niveles"].shift()) - 1
     d["actual_return"] = d["vc_sbs"].pct_change(fill_method=None)
     d = d.loc[(d["fecha"] >= VALIDATION_START) & d["vc_sbs"].notna()].copy()
     sig = d.loc[d["level_return"] >= SIGNAL_THRESHOLD]

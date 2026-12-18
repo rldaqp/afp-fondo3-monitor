@@ -17,7 +17,16 @@ def main():
     official = read_official()
     validate_history(base, official)
     validate_snapshot(base, snap)
-    assert base["models"]["niveles"]["coefficients"] == LEVEL_COEFF
+    from rolling_levels import fit, VERSION
+    levels = base["models"]["niveles"]
+    assert base["model_version"] == VERSION
+    assert levels["historical_ols_coefficients"] == LEVEL_COEFF
+    target = snap["signal_date"]
+    assert levels["end"] < target and levels["n"] == 15
+    expected = base["level_fits"].get(target) or fit(base["rows"], target)
+    for key, value in expected["coefficients"].items():
+        close(levels["coefficients"][key], value, key)
+    assert levels["coefficients"] != LEVEL_COEFF
     assert base["models"]["retornos"]["coefficients"] == RETURN_COEFF
     assert len(base["rows"]) >= 100
     assert base["training"]["n"] == 30
@@ -25,7 +34,7 @@ def main():
     close(base["training"]["levels_r2"], 0.9732119078135525, "R2 niveles", 1e-12)
     close(base["training"]["returns_r2"], 0.9297303916047586, "R2 retornos", 1e-12)
     assert base["training"]["sbs_corrections"] == {"2026-08-14": 70.8740985, "2026-08-17": 71.5395979}
-    assert base["model_version"] == "v3-30vc-through-20260930"
+
     by = {r["fecha"]: r for r in base["rows"]}
     for d, value in {"2026-08-28": 454.70, "2026-08-31": 450.67, "2026-09-01": 446.70, "2026-09-02": 455.17}.items():
         close(by[d]["SPBLSCUP"], value, (d, "SPBLSCUP auditado"), 0.005)

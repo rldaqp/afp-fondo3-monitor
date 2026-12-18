@@ -47,8 +47,10 @@ def cache_close(root, snap):
         write_rows(path, [rows[k] for k in sorted(rows)])
 
 
-def synchronize_calibration(base):
-    """Persist the approved 30-SBS-session OLS coefficients before each snapshot."""
+def synchronize_calibration(base, target=None):
+    from fixed_market_quotes import session_context
+    from rolling_levels import START, activate
+    # Keep the original OLS reference for historical closes and returns.
     base["model_version"] = "v3-30vc-through-20260930"
     base["training"].update({
         "start": "2026-08-19", "end": "2026-09-30", "n": 30,
@@ -72,13 +74,20 @@ def synchronize_calibration(base):
         "after_training": "VALIDACIÓN/PROYECCIÓN: coeficientes congelados desde el 01/10/2026.",
     })
 
+    target = target or session_context(datetime.now(ZoneInfo("America/Lima")))["date"]
+    if target >= START:
+        activate(base, target, LEVEL_COEFF)
+
 
 def main(sbs_only=False, root=ROOT):
     base_path, snap_path = (root / "public/data" / n for n in ("fixed_models_2026.json", "fixed_models_intraday.json"))
     base = json.loads(base_path.read_text(encoding="utf-8"))
     official = read_official(root)
     if root == ROOT:
-        synchronize_calibration(base)
+        for row in base["rows"]:
+            row["vc_sbs"] = official.get(row["fecha"])
+        target_date = None if sbs_only else json.loads(snap_path.read_text(encoding="utf-8"))["signal_date"]
+        synchronize_calibration(base, target_date)
     # Google Finance displayed a revised previous close, corroborated by MarketScreener.
     # Apply the dated correction only to the known old value; preserve later revisions.
     if root == ROOT and sbs_only:
@@ -129,6 +138,8 @@ def main(sbs_only=False, root=ROOT):
             row.update({t["ticker"]: t["price_current"] for t in snap["tickers"]})
             row["source"] = ("CIERRE NY VERIFICADO · FERIADO BVL · SPBLSCUP 2026-12-07" if target in BVL_HOLIDAYS else "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA")
             cache_close(root, snap)
+            if root == ROOT:
+                synchronize_calibration(base, target)
             recalculate(base, official)
         snap["base_revision"] = base["data_revision"]
         validate_snapshot(base, snap)

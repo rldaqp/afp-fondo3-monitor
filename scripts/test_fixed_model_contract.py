@@ -23,7 +23,8 @@ def fixture():
     # Historical contract fixtures use the original fixed OLS coefficients.
     # The published base may instead describe a rolling levels model with
     # coefficients=null; never mutate the published calibration in this test.
-    if base["models"]["niveles"].get("coefficients") is None:
+    base["model_version"] = "historical-fixture"
+    if "historical_ols_coefficients" in base["models"]["niveles"]:
         base["models"]["niveles"]["coefficients"] = base["models"]["niveles"]["historical_ols_coefficients"]
     base["rows"] = [r for r in base["rows"] if r["fecha"] <= "2026-09-02"]
     official = {r["fecha"]: r["vc_sbs"] for r in base["rows"] if r.get("vc_sbs") is not None and r["fecha"] < "2026-09-01"}
@@ -37,6 +38,34 @@ def provider(ticker, now, baseline):
 
 
 class ModelTests(unittest.TestCase):
+    def test_rolling_levels_survive_reconciliation(self):
+        from reconcile_fixed_history import synchronize_calibration
+        from rolling_levels import fit, START
+        base = json.loads((ROOT / "public/data/fixed_models_2026.json").read_text())
+        base["rows"] = [r for r in base["rows"] if r["fecha"] < START]
+        base["level_fits"] = {}
+        vals = {r["fecha"]: r["vc_sbs"] for r in base["rows"] if r.get("vc_sbs")}
+        returns = base["models"]["retornos"]["coefficients"]
+        for _ in range(2):
+            synchronize_calibration(base, START)
+            recalculate(base, vals)
+            model = base["models"]["niveles"]
+            self.assertEqual(model["coefficients"], fit(base["rows"], START)["coefficients"])
+            self.assertNotEqual(model["coefficients"], model["historical_ols_coefficients"])
+            self.assertEqual(returns, base["models"]["retornos"]["coefficients"])
+        point = dict(base["rows"][-1], fecha=START, vc_sbs=900)
+        base["rows"].append(point)
+        self.assertEqual(fit(base["rows"], START)["coefficients"], model["coefficients"])
+        synchronize_calibration(base, START)
+        recalculate(base, vals)
+        locked = point["vc_niveles"]
+        vals[START] = 62
+        recalculate(base, vals)
+        synchronize_calibration(base, "2026-12-21")
+        recalculate(base, vals)
+        self.assertEqual(point["vc_niveles"], locked)
+        self.assertEqual(base["models"]["niveles"]["end"], START)
+
     def test_new_sbs_reanchors_without_freezing_prediction(self):
         base, official = fixture()
         old = base["rows"][-1]["vc_retornos"]
