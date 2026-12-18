@@ -88,20 +88,28 @@ def google_finance_snapshot(ticker, now_ny, baseline=None):
     raise ValueError("; ".join(failures))
 
 
+def yahoo_peru_snapshot(now, baseline):
+    response = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/%5ESPBLSCUP",
+                            params={"interval": "1m", "range": "1d"}, headers=HEADERS, timeout=6)
+    response.raise_for_status()
+    payload = response.json()
+    meta = payload["chart"]["result"][0]["meta"]
+    if meta.get("instrumentType") != "INDEX" or meta.get("currency") != "USD":
+        raise ValueError("Yahoo: se requiere el índice en USD")
+    price, stamp, confirmed = yahoo_chart_quote(payload, "^SPBLSCUP", now)
+    ctx = session_context(now)
+    if not ctx["market_open"] and stamp < ctx["bvl_close"]:
+        raise ValueError("Yahoo: precio anterior al cierre BVL")
+    return quote_record("SPBLSCUP", price, stamp, confirmed, baseline, now, "YAHOO INDEX")
+
+
 def google_browser_snapshot(ticker, now_ny, baseline=None):
+    # Try the exact USD price index before starting a browser.
     if ticker == "SPBLSCUP":
-        # Only accept the exact USD price index with its own trading time.
         try:
-            response = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/%5ESPBLSCUP",
-                                    params={"interval": "1m", "range": "1d"}, headers=HEADERS, timeout=6)
-            response.raise_for_status()
-            payload = response.json()
-            meta = payload["chart"]["result"][0]["meta"]
-            if meta.get("instrumentType") == "INDEX" and meta.get("currency") == "USD":
-                price, stamp, confirmed = yahoo_chart_quote(payload, "^SPBLSCUP", now_ny)
-                record = quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "YAHOO INDEX")
-                if record["fresh"]:
-                    return record
+            record = yahoo_peru_snapshot(now_ny, baseline)
+            if record["fresh"]:
+                return record
         except (requests.RequestException, KeyError, IndexError, TypeError, ValueError) as exc:
             print("SPBLSCUP Yahoo:", short_error(exc))
     # The static response sometimes lacks the quote; render the same instrument.
