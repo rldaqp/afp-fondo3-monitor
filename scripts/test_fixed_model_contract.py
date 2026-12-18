@@ -24,6 +24,8 @@ def fixture():
     # The published base may instead describe a rolling levels model with
     # coefficients=null; never mutate the published calibration in this test.
     base["model_version"] = "historical-fixture"
+    ret = base["models"]["retornos"]
+    ret["coefficients"] = ret.get("historical_ols_coefficients", ret["coefficients"])
     if "historical_ols_coefficients" in base["models"]["niveles"]:
         base["models"]["niveles"]["coefficients"] = base["models"]["niveles"]["historical_ols_coefficients"]
     base["rows"] = [r for r in base["rows"] if r["fecha"] <= "2026-09-02"]
@@ -38,6 +40,19 @@ def provider(ticker, now, baseline):
 
 
 class ModelTests(unittest.TestCase):
+    def test_ols60_uses_only_past_paired_vc(self):
+        from rolling_levels import fit_returns
+        rows = json.loads((ROOT / "public/data/fixed_models_2026.json").read_text())["rows"]
+        sample = [r for r in rows if r["fecha"] <= "2026-12-16"]
+        expected = fit_returns(sample, "2026-12-17")
+        self.assertEqual(expected["n"], 60)
+        self.assertEqual(expected["end"], "2026-12-16")
+        self.assertEqual(expected, fit_returns(sample+[dict(sample[-1], fecha="2026-12-17", vc_sbs=500)], "2026-12-17"))
+        sample[-2]["vc_sbs"] = None
+        self.assertEqual(fit_returns(sample,"2026-12-17")["end"], sample[-3]["fecha"])
+        with self.assertRaises(ValueError):
+            fit_returns(sample[-60:], "2026-12-17")
+
     def test_rolling_levels_survive_reconciliation(self):
         from reconcile_fixed_history import synchronize_calibration
         from rolling_levels import fit, START
@@ -45,7 +60,9 @@ class ModelTests(unittest.TestCase):
         base["rows"] = [r for r in base["rows"] if r["fecha"] < START]
         base["level_fits"] = {}
         vals = {r["fecha"]: r["vc_sbs"] for r in base["rows"] if r.get("vc_sbs")}
-        returns = base["models"]["retornos"]["coefficients"]
+        from rolling_levels import fit_returns
+        base["return_fits"] = {}
+        returns = fit_returns(base["rows"], START)["coefficients"]
         for _ in range(2):
             synchronize_calibration(base, START)
             recalculate(base, vals)
@@ -59,11 +76,15 @@ class ModelTests(unittest.TestCase):
         synchronize_calibration(base, START)
         recalculate(base, vals)
         locked = point["vc_niveles"]
+        locked_rate = point["ret_vc_estimado"]
+        self.assertAlmostEqual(locked_rate, returns["intercept"])
         vals[START] = 62
         recalculate(base, vals)
         synchronize_calibration(base, "2026-12-21")
         recalculate(base, vals)
         self.assertEqual(point["vc_niveles"], locked)
+        self.assertEqual(point["ret_vc_estimado"], locked_rate)
+        self.assertEqual(base["return_fits"][START]["coefficients"], returns)
         self.assertEqual(base["models"]["niveles"]["end"], START)
 
     def test_new_sbs_reanchors_without_freezing_prediction(self):

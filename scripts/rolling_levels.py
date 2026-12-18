@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 START = "2026-12-18"
-VERSION = "v5-wls15-levels-fixed-returns"
+VERSION = "v6-wls15-ols60"
 WINDOW, DECAY = 15, 12
 KEYS = ("SPY", "EEM", "MCHI", "QQQ", "SPBLSCUP")
 
@@ -31,7 +31,36 @@ def fit(rows, target):
             "n": WINDOW, "r2": float(1 - w @ (y - design @ b)**2 / total) if total else None}
 
 
-def activate(base, target, historical):
+RETURN_WINDOW = 60
+
+
+def fit_returns(rows, target):
+    """OLS using paired consecutive rows, both with official VC, strictly before target."""
+    sample = []
+    for prev, row in zip(rows, rows[1:]):
+        if row["fecha"] >= target:
+            break
+        if not all(isinstance(r.get(k), (float, int)) and math.isfinite(r[k]) and r[k] > 0
+                   for r in (prev, row) for k in (*KEYS, "vc_sbs")):
+            continue
+        sample.append((row["fecha"], [row[k] / prev[k] - 1 for k in (*KEYS, "vc_sbs")]))
+    sample = sample[-RETURN_WINDOW:]
+    if len(sample) != RETURN_WINDOW:
+        raise ValueError("Faltan 60 retornos válidos anteriores a " + target)
+    values = np.array([point for _, point in sample])
+    x = np.c_[np.ones(RETURN_WINDOW), values[:, :-1]]
+    y = values[:, -1]
+    beta, _, rank, _ = np.linalg.lstsq(x, y, rcond=None)
+    if rank != len(KEYS) + 1 or not np.isfinite(beta).all():
+        raise ValueError("Regresión de retornos sin rango completo")
+    total = np.sum((y - y.mean()) ** 2)
+    return {"coefficients": dict(zip(("intercept", *KEYS), map(float, beta))),
+            "start": sample[0][0], "end": sample[-1][0], "n": RETURN_WINDOW,
+            "r2": float(1 - np.sum((y - x @ beta) ** 2) / total) if total else None}
+
+
+def activate(base, target, historical, historical_returns):
+    ret_archive = base.setdefault("return_fits", {})
     archive = base.setdefault("level_fits", {})
     rows = base["rows"]
     # Lock only completed sessions. An intraday estimate may receive new SBS data.
@@ -39,16 +68,33 @@ def activate(base, target, historical):
         date = row["fecha"]
         if START <= date <= target and date not in archive:
             archive[date] = fit(rows, date)
+        if START <= date <= target and date not in ret_archive:
+            ret_archive[date] = fit_returns(rows, date)
     active = archive.get(target) or fit(rows, target)
     c = active["coefficients"]
     equation = f"VC = {c['intercept']:.10f}" + "".join(f" {c[k]:+.10f}·{k}" for k in KEYS)
     base["models"]["niveles"] = {**active, "equation": equation, "target": target,
         "historical_ols_coefficients": historical, "effective_from": START,
         "rolling_window": WINDOW, "decay_sessions": DECAY}
+    active_returns = ret_archive.get(target) or fit_returns(rows, target)
+    rc = active_returns["coefficients"]
+    equation = f"RVC = {rc['intercept']:.10f}" + "".join(f" {rc[k]:+.10f}·R{k}" for k in KEYS)
+    base["models"]["retornos"] = {**active_returns, "equation": equation, "target": target,
+        "historical_ols_coefficients": historical_returns, "effective_from": START,
+        "rolling_window": RETURN_WINDOW}
     base["model_version"] = VERSION
     base["methodology"].update(
         calibration_note="Niveles WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
-        after_training="Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos conserva la regresión del 19/08 al 30/09/2026.")
+        after_training="Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos usa los últimos 60 retornos diarios con VC SBS disponible desde el 18/12/2026.")
+
+
+def return_coefficients(base, date):
+    model = base["models"]["retornos"]
+    if base.get("model_version") != VERSION:
+        return model["coefficients"]
+    if date < START:
+        return model["historical_ols_coefficients"]
+    return base["return_fits"][date]["coefficients"]
 
 
 def coefficients(base, date):

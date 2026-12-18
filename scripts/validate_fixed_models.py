@@ -27,7 +27,21 @@ def main():
     for key, value in expected["coefficients"].items():
         close(levels["coefficients"][key], value, key)
     assert levels["coefficients"] != LEVEL_COEFF
-    assert base["models"]["retornos"]["coefficients"] == RETURN_COEFF
+    from rolling_levels import fit_returns, RETURN_WINDOW
+    returns = base["models"]["retornos"]
+    assert returns["historical_ols_coefficients"] == RETURN_COEFF
+    assert returns["end"] < target and returns["n"] == RETURN_WINDOW
+    expected = base["return_fits"].get(target) or fit_returns(base["rows"], target)
+    assert returns["coefficients"] != RETURN_COEFF
+    for key, value in expected["coefficients"].items():
+        close(returns["coefficients"][key], value, key)
+    exp = json.loads((data / "experimento_defensivo_octubre_2026.json").read_text())
+    assert exp["fuente_version"] == base["model_version"]
+    by_date = {r["fecha"]: r for r in base["rows"]}
+    for item in exp["observaciones"]:
+        if item["fecha"] >= returns["effective_from"]:
+            rate = by_date[item["fecha"]]["ret_vc_estimado"]
+            close(item["vc_retornos_defensivo"], item["anclaje_retornos"]*(1+.8*rate), "Retornos 20%")
     assert len(base["rows"]) >= 100
     assert base["training"]["n"] == 30
     assert (base["training"]["start"], base["training"]["end"]) == ("2026-08-19", "2026-09-30")

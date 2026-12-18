@@ -1,7 +1,7 @@
 """Shared invariants, not frozen predicted outputs: new official SBS may re-anchor returns."""
 from __future__ import annotations
 
-from rolling_levels import coefficients, VERSION
+from rolling_levels import coefficients, return_coefficients, VERSION
 import hashlib
 import json
 import math
@@ -41,6 +41,7 @@ def history_revision(base):
     data = {"models": base["models"], "rows": [{k: r.get(k) for k in fields} for r in base["rows"]]}
     if base.get("model_version") == VERSION:
         data["level_fits"] = base["level_fits"]
+        data["return_fits"] = base["return_fits"]
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
@@ -61,6 +62,7 @@ def validate_history(base, official=None):
             assert row.get("vc_niveles") is None, (row["fecha"], "Niveles con factores incompletos")
             continue
         lc = coefficients(base, row["fecha"])
+        rc = return_coefficients(base, row["fecha"])
         if i and base.get("model_version") == VERSION and all(finite(rows[i-1].get(f)) for f in FACTORS):
             close(row["level_previous"], lc["intercept"] + sum(lc[f]*rows[i-1][f] for f in FACTORS), "previo comparable")
         expected_level = lc["intercept"] + sum(lc[f]*row[f] for f in FACTORS)
@@ -105,6 +107,7 @@ def validate_snapshot(base, snap):
     lc, rc = (base["models"][k]["coefficients"] for k in ("niveles", "retornos"))
     if base.get("model_version") == VERSION:
         assert base["models"]["niveles"]["target"] == target
+        assert base["models"]["retornos"]["target"] == target
     level, ret = lc["intercept"], rc["intercept"]
     for t in tickers:
         f = t["ticker"]
@@ -113,6 +116,8 @@ def validate_snapshot(base, snap):
         assert t["previous_close_date"] == factor_date(prior, f) < target
         close(t["return"], t["price_current"]/t["price_previous"]-1, (f, "retorno"))
         close(t["level_contribution"], lc[f]*t["price_current"], (f, "aporte niveles"))
+        if base.get("model_version") == VERSION:
+            close(t["return_coefficient"], rc[f], (f, "coeficiente retornos"))
         close(t["return_contribution"], rc[f]*t["return"], (f, "aporte retornos"))
         level += t["level_contribution"]
         ret += t["return_contribution"]
@@ -159,6 +164,7 @@ def recalculate(base, official):
     for i, row in enumerate(rows):
         row["vc_sbs"] = official.get(row["fecha"])
         lc = coefficients(base, row["fecha"])
+        rc = return_coefficients(base, row["fecha"])
         if base.get("model_version") == VERSION:
             row["level_previous"] = (lc["intercept"] + sum(lc[f]*rows[i-1][f] for f in FACTORS)
                                      if i and all(finite(rows[i-1].get(f)) for f in FACTORS) else None)

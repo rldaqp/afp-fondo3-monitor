@@ -414,9 +414,9 @@ def main() -> None:
             "sbs_corrections": TRAIN_SBS_CORRECTIONS,
         },
         "methodology": {
-            "calibration_note": "Niveles: regresión lineal ponderada exponencial de 15 sesiones previas con VC SBS disponible (decaimiento 12), recalculada por fecha desde el 18/12/2026. Sin anclaje al VC SBS. Retornos conserva su calibración anterior.",
+            "calibration_note": "Niveles: regresión lineal ponderada exponencial de 15 sesiones previas con VC SBS disponible (decaimiento 12), recalculada por fecha desde el 18/12/2026. Sin anclaje al VC SBS. Retornos se recalibra sobre 60 retornos diarios al reconciliar.",
             "before_training": "RETROSPECTIVO: coeficientes calibrados en agosto-septiembre; fechas anteriores no son validación fuera de muestra.",
-            "after_training": "Niveles: coeficientes móviles WLS-15 desde el 18/12/2026; antes se conserva la serie histórica OLS. Retornos no cambia.",
+            "after_training": "Niveles: coeficientes móviles WLS-15 desde el 18/12/2026; antes se conserva la serie histórica OLS. Retornos móvil de 60 sesiones desde el 18/12/2026.",
             "returns_base": "Usa VC SBS real del día anterior cuando existe; si no, encadena desde el VC estimado anterior.",
         },
         "models": {
@@ -453,7 +453,9 @@ def main() -> None:
         "rows": rows,
     }
     if OUT_JSON.exists():
-        payload["level_fits"] = json.loads(OUT_JSON.read_text(encoding="utf-8")).get("level_fits", {})
+        previous = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        for archive in ("level_fits", "return_fits"):
+            payload[archive] = previous.get(archive, {})
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"rows": len(rows), "last": payload["latest"], "validation": validation}, ensure_ascii=False, indent=2))
 

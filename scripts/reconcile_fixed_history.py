@@ -76,7 +76,7 @@ def synchronize_calibration(base, target=None):
 
     target = target or session_context(datetime.now(ZoneInfo("America/Lima")))["date"]
     if target >= START:
-        activate(base, target, LEVEL_COEFF)
+        activate(base, target, LEVEL_COEFF, RETURN_COEFF)
 
 
 def main(sbs_only=False, root=ROOT):
