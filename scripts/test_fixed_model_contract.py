@@ -197,6 +197,26 @@ class QuoteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             yahoo_chart_quote(self.chart(), "EEM", NOW)
 
+    def test_spblscup_intraday_observation_expires_and_never_closes(self):
+        from build_fixed_models_intraday import observed_google_snapshot
+        item = dict(price=354.35, timestamp="2026-12-18T12:46:33-05:00",
+                    kind="intraday", verification="direct_browser",
+                    url="https://www.google.com/finance/quote/SPBLSCUP:INDEXSP?hl=es&gl=pe")
+        def read_at(clock):
+            now = datetime.fromisoformat("2026-12-18T" + clock + "-05:00")
+            with patch.object(Path, "read_text", return_value=json.dumps({"2026-12-18": item})):
+                return observed_google_snapshot("SPBLSCUP", now, {"price":352.71, "date":"2026-12-17"})
+        quote = read_at("12:58:33")
+        self.assertTrue(quote["fresh"])
+        self.assertFalse(quote["close_confirmed"])
+        self.assertAlmostEqual(quote["retorno"], 354.35 / 352.71 - 1)
+        for clock in ("12:46:32", "12:58:34", "16:01:00"):
+            with self.assertRaises(ValueError):
+                read_at(clock)
+        item["url"] = item["url"].replace("SPBLSCUP", "SPBLSCUT")
+        with self.assertRaises(ValueError):
+            read_at("12:47:00")
+
     def test_google_visible_price_date_without_attributes(self):
         html = '<main>S&amp;P Peru Select 20% Capped Index (USD) 455.91 +0.16% 1D Sep 3, 4:57:49 PM GMT-4</main>'
         price, stamp, confirmed = google_html_quote(html, "SPBLSCUP", "INDEXSP", NOW)
