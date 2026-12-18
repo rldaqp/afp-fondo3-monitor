@@ -335,5 +335,29 @@ class QuoteTests(unittest.TestCase):
         self.assertEqual(after["bvl_phase"], "CERRADA")
 
 
+class PeruQuoteTests(unittest.TestCase):
+    @patch("build_fixed_models_intraday.requests.get")
+    def test_peru_identity_and_freshness(self, get):
+        from build_fixed_models_intraday import yahoo_peru_snapshot
+        now = datetime(2026, 12, 18, 13, 8, tzinfo=NY)
+        baseline = {"price": 352.71, "date": "2026-12-17"}
+        meta = {"symbol": "^SPBLSCUP", "instrumentType": "INDEX", "currency": "USD"}
+        item = {"meta": meta, "timestamp": [int(now.timestamp()) - 60],
+                "indicators": {"quote": [{"close": [353.98]}]}}
+        get.return_value.json.return_value = {"chart": {"result": [item]}}
+        quote = yahoo_peru_snapshot(now, baseline)
+        self.assertTrue(quote["fresh"])
+        self.assertFalse(quote["close_confirmed"])
+        self.assertAlmostEqual(quote["retorno"], 353.98 / 352.71 - 1)
+        for key, wrong in (("symbol", "^SPBLSCUT"), ("currency", "PEN"), ("instrumentType", "ETF")):
+            with patch.dict(meta, {key: wrong}), self.assertRaises(ValueError):
+                yahoo_peru_snapshot(now, baseline)
+        item["timestamp"] = [int(now.timestamp()) - 721]
+        self.assertFalse(yahoo_peru_snapshot(now, baseline)["fresh"])
+        item["timestamp"] = [int(now.timestamp()) - 86400]
+        with self.assertRaises(ValueError):
+            yahoo_peru_snapshot(now, baseline)
+
+
 if __name__ == "__main__":
     unittest.main()
