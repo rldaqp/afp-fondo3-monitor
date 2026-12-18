@@ -89,6 +89,21 @@ def google_finance_snapshot(ticker, now_ny, baseline=None):
 
 
 def google_browser_snapshot(ticker, now_ny, baseline=None):
+    if ticker == "SPBLSCUP":
+        # Only accept the exact USD price index with its own trading time.
+        try:
+            response = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/%5ESPBLSCUP",
+                                    params={"interval": "1m", "range": "1d"}, headers=HEADERS, timeout=6)
+            response.raise_for_status()
+            payload = response.json()
+            meta = payload["chart"]["result"][0]["meta"]
+            if meta.get("instrumentType") == "INDEX" and meta.get("currency") == "USD":
+                price, stamp, confirmed = yahoo_chart_quote(payload, "^SPBLSCUP", now_ny)
+                record = quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "YAHOO INDEX")
+                if record["fresh"]:
+                    return record
+        except (requests.RequestException, KeyError, IndexError, TypeError, ValueError) as exc:
+            print("SPBLSCUP Yahoo:", short_error(exc))
     # The static response sometimes lacks the quote; render the same instrument.
     from selenium import webdriver
     from selenium.webdriver.support.ui import WebDriverWait
@@ -123,8 +138,11 @@ def google_browser_snapshot(ticker, now_ny, baseline=None):
             price, stamp, confirmed = WebDriverWait(driver, 25).until(parsed)
         except TimeoutException as exc:
             from selenium.webdriver.common.by import By
-            panels = driver.find_elements(By.TAG_NAME, "main")
-            header = " ".join(panels[0].text.split())[:180] if panels else "sin main"
+            panels = driver.find_elements(By.CSS_SELECTOR, 'main, [role="main"]') or driver.find_elements(By.TAG_NAME, "body")
+            body = " ".join(panels[0].text.split()) if panels else ""
+            pos = re.search(r"SPBLSCUP|Per[uú] Select", body, re.I)
+            start = max(0, pos.start()-45) if pos else 0
+            header = (driver.title[:100], body[start:start+350] if pos else "sin instrumento en página")
             print("Diagnóstico cabecera pública SPBLSCUP:", repr(header))
             raise ValueError("Google sin cotización verificable; revisar cabecera en el registro") from exc
         return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE RENDERIZADO")
