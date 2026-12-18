@@ -3,17 +3,23 @@ import math
 import numpy as np
 
 START = "2026-12-18"
-VERSION = "v6-wls15-ols60"
+VERSION = "v7-wls15-both"
 WINDOW, DECAY = 15, 12
 KEYS = ("SPY", "EEM", "MCHI", "QQQ", "SPBLSCUP")
 
 
-def fit(rows, target):
-    sample = [r for r in rows if r["fecha"] < target and all(
+def paired_rows(rows, target):
+    """Both regressions train on the same dated sessions with valid prior observations."""
+    pairs = [(a,b) for a,b in zip(rows, rows[1:]) if b["fecha"] < target and all(
         isinstance(r.get(k), (int, float)) and math.isfinite(r[k]) and r[k] > 0
-        for k in (*KEYS, "vc_sbs"))][-WINDOW:]
-    if len(sample) != WINDOW:
-        raise ValueError("Faltan 15 sesiones completas anteriores a " + target)
+        for r in (a,b) for k in (*KEYS, "vc_sbs"))][-WINDOW:]
+    if len(pairs) != WINDOW:
+        raise ValueError("Faltan 15 pares completos anteriores a " + target)
+    return pairs
+
+
+def fit(rows, target):
+    sample = [b for _,b in paired_rows(rows, target)]
     x = np.array([[r[k] for k in KEYS] for r in sample], dtype=float)
     y = np.array([r["vc_sbs"] for r in sample], dtype=float)
     mu, sd = x.mean(0), x.std(0)
@@ -31,36 +37,29 @@ def fit(rows, target):
             "n": WINDOW, "r2": float(1 - w @ (y - design @ b)**2 / total) if total else None}
 
 
-RETURN_WINDOW = 60
+RETURN_WINDOW = WINDOW
 
 
 def fit_returns(rows, target):
-    """OLS using paired consecutive rows, both with official VC, strictly before target."""
-    sample = []
-    for prev, row in zip(rows, rows[1:]):
-        if row["fecha"] >= target:
-            break
-        if not all(isinstance(r.get(k), (float, int)) and math.isfinite(r[k]) and r[k] > 0
-                   for r in (prev, row) for k in (*KEYS, "vc_sbs")):
-            continue
-        sample.append((row["fecha"], [row[k] / prev[k] - 1 for k in (*KEYS, "vc_sbs")]))
-    sample = sample[-RETURN_WINDOW:]
-    if len(sample) != RETURN_WINDOW:
-        raise ValueError("Faltan 60 retornos válidos anteriores a " + target)
-    values = np.array([point for _, point in sample])
-    x = np.c_[np.ones(RETURN_WINDOW), values[:, :-1]]
+    pairs = paired_rows(rows, target)
+    values = np.array([[b[k]/a[k]-1 for k in (*KEYS, "vc_sbs")] for a,b in pairs])
+    x = np.c_[np.ones(WINDOW), values[:, :-1]]
     y = values[:, -1]
-    beta, _, rank, _ = np.linalg.lstsq(x, y, rcond=None)
-    if rank != len(KEYS) + 1 or not np.isfinite(beta).all():
+    w = np.exp(-np.arange(WINDOW-1, -1, -1) / DECAY)
+    beta, _, rank, _ = np.linalg.lstsq(x * np.sqrt(w[:,None]), y * np.sqrt(w), rcond=None)
+    if rank != len(KEYS)+1 or not np.isfinite(beta).all():
         raise ValueError("Regresión de retornos sin rango completo")
-    total = np.sum((y - y.mean()) ** 2)
+    total = w @ (y - np.average(y, weights=w))**2
     return {"coefficients": dict(zip(("intercept", *KEYS), map(float, beta))),
-            "start": sample[0][0], "end": sample[-1][0], "n": RETURN_WINDOW,
-            "r2": float(1 - np.sum((y - x @ beta) ** 2) / total) if total else None}
+            "start": pairs[0][1]["fecha"], "end": pairs[-1][1]["fecha"], "n": WINDOW,
+            "decay_sessions": DECAY,
+            "r2": float(1 - w @ (y - x @ beta)**2 / total) if total else None}
 
 
 def activate(base, target, historical, historical_returns):
     ret_archive = base.setdefault("return_fits", {})
+    if target in ret_archive and ret_archive[target].get("n") != WINDOW:
+        del ret_archive[target]
     archive = base.setdefault("level_fits", {})
     rows = base["rows"]
     # Lock only completed sessions. An intraday estimate may receive new SBS data.
@@ -84,8 +83,8 @@ def activate(base, target, historical, historical_returns):
         "rolling_window": RETURN_WINDOW}
     base["model_version"] = VERSION
     base["methodology"].update(
-        calibration_note="Niveles WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
-        after_training="Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos usa los últimos 60 retornos diarios con VC SBS disponible desde el 18/12/2026.")
+        calibration_note="Niveles y Retornos WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
+        after_training="Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos usa las mismas 15 sesiones y ponderaciones que Niveles.")
 
 
 def return_coefficients(base, date):
@@ -104,38 +103,3 @@ def coefficients(base, date):
     if date < START:
         return model["historical_ols_coefficients"]
     return base["level_fits"][date]["coefficients"]
-
-
-def experimental_returns15(rows, target, ticks):
-    # Match the exact 15 training dates and exponential weights of Levels.
-    # Reconstruct missing VC from the latest prior SBS, never from the OLS60 estimate.
-    past = [r for r in rows if r["fecha"] < target]
-    def valid(row, keys):
-        return all(isinstance(row.get(k), (float, int)) and math.isfinite(row[k])
-                   and row[k] > 0 for k in keys)
-    ix = [i for i, r in enumerate(past) if valid(r, (*KEYS, "vc_sbs"))][-WINDOW:]
-    if len(ix) != WINDOW or ix[0] == 0 or any(not valid(past[i-1], (*KEYS, "vc_sbs")) for i in ix):
-        return None
-    def changes(a, b):
-        return [b[k] / a[k] - 1 for k in KEYS]
-    x = np.array([changes(past[i-1], past[i]) for i in ix])
-    y = np.array([past[i]["vc_sbs"] / past[i-1]["vc_sbs"] - 1 for i in ix])
-    w = np.exp(-np.arange(WINDOW-1, -1, -1) / DECAY)
-    design = np.c_[np.ones(WINDOW), x]
-    beta, _, rank, _ = np.linalg.lstsq(design * np.sqrt(w[:, None]), y * np.sqrt(w), rcond=None)
-    if rank != len(KEYS)+1 or not np.isfinite(beta).all():
-        return None
-    anchor = past[ix[-1]]
-    vc = anchor["vc_sbs"]
-    for i in range(ix[-1]+1, len(past)):
-        if not valid(past[i], KEYS) or valid(past[i], ("vc_sbs",)):
-            return None
-        vc *= 1 + float(np.r_[1., changes(past[i-1], past[i])] @ beta)
-    current = {t["ticker"]: t["price_current"] for t in ticks}
-    if not valid(current, KEYS):
-        return None
-    rate = float(np.r_[1., changes(past[-1], current)] @ beta)
-    return {"start": past[ix[0]]["fecha"], "end": anchor["fecha"], "n": WINDOW,
-            "decay_sessions": DECAY, "base_date": past[-1]["fecha"], "base_vc": vc,
-            "vc_intraday": vc*(1+rate), "return_intraday": rate,
-            "coefficients": dict(zip(("intercept", *KEYS), map(float, beta)))}

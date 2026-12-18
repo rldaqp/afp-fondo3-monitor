@@ -414,9 +414,9 @@ def main() -> None:
             "sbs_corrections": TRAIN_SBS_CORRECTIONS,
         },
         "methodology": {
-            "calibration_note": "Niveles: regresión lineal ponderada exponencial de 15 sesiones previas con VC SBS disponible (decaimiento 12), recalculada por fecha desde el 18/12/2026. Sin anclaje al VC SBS. Retornos se recalibra sobre 60 retornos diarios al reconciliar.",
+            "calibration_note": "Niveles: regresión lineal ponderada exponencial de 15 sesiones previas con VC SBS disponible (decaimiento 12), recalculada por fecha desde el 18/12/2026. Sin anclaje al VC SBS. Retornos se recalibra sobre 15 retornos ponderados diarios al reconciliar.",
             "before_training": "RETROSPECTIVO: coeficientes calibrados en agosto-septiembre; fechas anteriores no son validación fuera de muestra.",
-            "after_training": "Niveles: coeficientes móviles WLS-15 desde el 18/12/2026; antes se conserva la serie histórica OLS. Retornos móvil de 60 sesiones desde el 18/12/2026.",
+            "after_training": "Niveles: coeficientes móviles WLS-15 desde el 18/12/2026; antes se conserva la serie histórica OLS. Retornos móvil de 15 sesiones ponderadas desde el 18/12/2026.",
             "returns_base": "Usa VC SBS real del día anterior cuando existe; si no, encadena desde el VC estimado anterior.",
         },
         "models": {

@@ -40,45 +40,46 @@ def provider(ticker, now, baseline):
 
 
 class ModelTests(unittest.TestCase):
-    def test_experimental_returns_matches_levels_dates(self):
-        from rolling_levels import experimental_returns15, fit
+    def test_returns_matches_levels_dates(self):
+        from rolling_levels import fit_returns, fit
         import numpy as np
         rows = json.loads((ROOT / "public/data/fixed_models_2026.json").read_text())["rows"]
         history = [dict(r) for r in rows if r["fecha"] <= "2026-12-16"]
         target = history[-1]["fecha"]
-        ticks = [{"ticker": k, "price_current": history[-1][k]} for k in FACTORS]
-        model = experimental_returns15(history, target, ticks)
+        model = fit_returns(history, target)
         levels = fit(history, target)
         for key in ("start", "end", "n"):
             self.assertEqual(model[key], levels[key])
-        self.assertEqual(model["base_vc"], history[-2]["vc_sbs"])
+        self.assertEqual(model["decay_sessions"], 12)
         data = np.array([[row[k] for k in [*FACTORS, "vc_sbs"]] for row in history[-17:]])
         changes = data[1:]/data[:-1]-1
         design = np.c_[np.ones(16), changes[:,:5]]
         w = np.exp(np.arange(-14,1)/12)
         x = design[:-1]
         beta = np.linalg.solve(x.T @ (w[:,None]*x), x.T @ (w*changes[:-1,5]))
-        self.assertAlmostEqual(model["return_intraday"], float(design[-1] @ beta))
+        coeff = model["coefficients"]
+        predicted = coeff["intercept"] + sum(coeff[k]*changes[-1,j] for j,k in enumerate(FACTORS))
+        self.assertAlmostEqual(predicted, float(design[-1] @ beta))
         history[-1]["vc_sbs"] = 999
         history[-2]["vc_retornos"] = 888
-        self.assertEqual(model, experimental_returns15(history, target, ticks))
+        self.assertEqual(model, fit_returns(history, target))
         history[-2]["vc_sbs"] = None
-        chained = experimental_returns15(history, target, ticks)
-        self.assertNotEqual(chained["base_vc"], 888)
+        chained = fit_returns(history, target)
+        self.assertEqual(chained["end"], fit(history, target)["end"])
         self.assertEqual(chained["end"], history[-3]["fecha"])
 
-    def test_ols60_uses_only_past_paired_vc(self):
+    def test_wls15_uses_only_past_paired_vc(self):
         from rolling_levels import fit_returns
         rows = json.loads((ROOT / "public/data/fixed_models_2026.json").read_text())["rows"]
         sample = [r for r in rows if r["fecha"] <= "2026-12-16"]
         expected = fit_returns(sample, "2026-12-17")
-        self.assertEqual(expected["n"], 60)
+        self.assertEqual(expected["n"], 15)
         self.assertEqual(expected["end"], "2026-12-16")
         self.assertEqual(expected, fit_returns(sample+[dict(sample[-1], fecha="2026-12-17", vc_sbs=500)], "2026-12-17"))
         sample[-2]["vc_sbs"] = None
         self.assertEqual(fit_returns(sample,"2026-12-17")["end"], sample[-3]["fecha"])
         with self.assertRaises(ValueError):
-            fit_returns(sample[-60:], "2026-12-17")
+            fit_returns(sample[-15:], "2026-12-17")
 
     def test_rolling_levels_survive_reconciliation(self):
         from reconcile_fixed_history import synchronize_calibration
@@ -112,7 +113,7 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(point["vc_niveles"], locked)
         self.assertEqual(point["ret_vc_estimado"], locked_rate)
         self.assertEqual(base["return_fits"][START]["coefficients"], returns)
-        self.assertEqual(base["models"]["niveles"]["end"], START)
+        self.assertEqual(base["models"]["niveles"]["end"], base["models"]["retornos"]["end"])
 
     def test_new_sbs_reanchors_without_freezing_prediction(self):
         base, official = fixture()

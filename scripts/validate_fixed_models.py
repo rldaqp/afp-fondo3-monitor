@@ -29,6 +29,8 @@ def main():
     assert levels["coefficients"] != LEVEL_COEFF
     from rolling_levels import fit_returns, RETURN_WINDOW
     returns = base["models"]["retornos"]
+    assert "experimental_returns15" not in snap
+    assert all(returns[k] == levels[k] for k in ("start","end","n","decay_sessions"))
     assert returns["historical_ols_coefficients"] == RETURN_COEFF
     assert returns["end"] < target and returns["n"] == RETURN_WINDOW
     expected = base["return_fits"].get(target) or fit_returns(base["rows"], target)
