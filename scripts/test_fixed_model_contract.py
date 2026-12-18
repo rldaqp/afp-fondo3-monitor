@@ -40,6 +40,33 @@ def provider(ticker, now, baseline):
 
 
 class ModelTests(unittest.TestCase):
+    def test_experimental_returns_matches_levels_dates(self):
+        from rolling_levels import experimental_returns15, fit
+        import numpy as np
+        rows = json.loads((ROOT / "public/data/fixed_models_2026.json").read_text())["rows"]
+        history = [dict(r) for r in rows if r["fecha"] <= "2026-12-16"]
+        target = history[-1]["fecha"]
+        ticks = [{"ticker": k, "price_current": history[-1][k]} for k in FACTORS]
+        model = experimental_returns15(history, target, ticks)
+        levels = fit(history, target)
+        for key in ("start", "end", "n"):
+            self.assertEqual(model[key], levels[key])
+        self.assertEqual(model["base_vc"], history[-2]["vc_sbs"])
+        data = np.array([[row[k] for k in [*FACTORS, "vc_sbs"]] for row in history[-17:]])
+        changes = data[1:]/data[:-1]-1
+        design = np.c_[np.ones(16), changes[:,:5]]
+        w = np.exp(np.arange(-14,1)/12)
+        x = design[:-1]
+        beta = np.linalg.solve(x.T @ (w[:,None]*x), x.T @ (w*changes[:-1,5]))
+        self.assertAlmostEqual(model["return_intraday"], float(design[-1] @ beta))
+        history[-1]["vc_sbs"] = 999
+        history[-2]["vc_retornos"] = 888
+        self.assertEqual(model, experimental_returns15(history, target, ticks))
+        history[-2]["vc_sbs"] = None
+        chained = experimental_returns15(history, target, ticks)
+        self.assertNotEqual(chained["base_vc"], 888)
+        self.assertEqual(chained["end"], history[-3]["fecha"])
+
     def test_ols60_uses_only_past_paired_vc(self):
         from rolling_levels import fit_returns
         rows = json.loads((ROOT / "public/data/fixed_models_2026.json").read_text())["rows"]

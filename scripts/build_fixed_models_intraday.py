@@ -292,6 +292,9 @@ def build_snapshot(base, now, previous_snapshot=None):
     }
     payload["close_consolidated"] = confirmed_close(payload)
     validate_snapshot(base, payload)
+    from rolling_levels import experimental_returns15, VERSION
+    if base.get("model_version") == VERSION:
+        payload["experimental_returns15"] = experimental_returns15(rows, target, tickers)
     return payload
 
 

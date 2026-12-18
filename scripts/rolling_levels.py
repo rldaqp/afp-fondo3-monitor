@@ -104,3 +104,38 @@ def coefficients(base, date):
     if date < START:
         return model["historical_ols_coefficients"]
     return base["level_fits"][date]["coefficients"]
+
+
+def experimental_returns15(rows, target, ticks):
+    # Match the exact 15 training dates and exponential weights of Levels.
+    # Reconstruct missing VC from the latest prior SBS, never from the OLS60 estimate.
+    past = [r for r in rows if r["fecha"] < target]
+    def valid(row, keys):
+        return all(isinstance(row.get(k), (float, int)) and math.isfinite(row[k])
+                   and row[k] > 0 for k in keys)
+    ix = [i for i, r in enumerate(past) if valid(r, (*KEYS, "vc_sbs"))][-WINDOW:]
+    if len(ix) != WINDOW or ix[0] == 0 or any(not valid(past[i-1], (*KEYS, "vc_sbs")) for i in ix):
+        return None
+    def changes(a, b):
+        return [b[k] / a[k] - 1 for k in KEYS]
+    x = np.array([changes(past[i-1], past[i]) for i in ix])
+    y = np.array([past[i]["vc_sbs"] / past[i-1]["vc_sbs"] - 1 for i in ix])
+    w = np.exp(-np.arange(WINDOW-1, -1, -1) / DECAY)
+    design = np.c_[np.ones(WINDOW), x]
+    beta, _, rank, _ = np.linalg.lstsq(design * np.sqrt(w[:, None]), y * np.sqrt(w), rcond=None)
+    if rank != len(KEYS)+1 or not np.isfinite(beta).all():
+        return None
+    anchor = past[ix[-1]]
+    vc = anchor["vc_sbs"]
+    for i in range(ix[-1]+1, len(past)):
+        if not valid(past[i], KEYS) or valid(past[i], ("vc_sbs",)):
+            return None
+        vc *= 1 + float(np.r_[1., changes(past[i-1], past[i])] @ beta)
+    current = {t["ticker"]: t["price_current"] for t in ticks}
+    if not valid(current, KEYS):
+        return None
+    rate = float(np.r_[1., changes(past[-1], current)] @ beta)
+    return {"start": past[ix[0]]["fecha"], "end": anchor["fecha"], "n": WINDOW,
+            "decay_sessions": DECAY, "base_date": past[-1]["fecha"], "base_vc": vc,
+            "vc_intraday": vc*(1+rate), "return_intraday": rate,
+            "coefficients": dict(zip(("intercept", *KEYS), map(float, beta)))}
