@@ -361,7 +361,7 @@ def main():
         "generated_from": data.get("generated_at_lima"),
         "validation_start": VALIDATION_START.date().isoformat(),
         "policy": {
-            "champion": "Coeficientes fijos calibrados 07/07/2026–17/08/2026.",
+            "champion": "Niveles WLS de 15 sesiones desde el 18/12/2026. Niveles anterior y Retornos con OLS del 19/08 al 30/09/2026.",
             "challenger": "Rolling-30 OLS recalibrado en sombra usando únicamente observaciones anteriores a cada predicción.",
             "minimum_watch_n": 10,
             "minimum_recalibrate_n": 15,
