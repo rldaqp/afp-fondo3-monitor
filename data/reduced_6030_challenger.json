@@ -1,33 +1,33 @@
 {
-  "generated_at_lima": "2026-12-17T20:33:17.391425-05:00",
-  "signal_date": "2026-12-17",
-  "mode": "CIERRE DIARIO",
-  "market_open": false,
+  "generated_at_lima": "2026-12-18T13:01:11.912600-05:00",
+  "signal_date": "2026-12-18",
+  "mode": "INTRADÍA PROVISIONAL",
+  "market_open": true,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": 0.02381919000151301,
-    "signal": "SUBE",
-    "vc_estimated": 73.11538724016516
+    "return_estimated": 0.00022287827134390777,
+    "signal": "NEUTRO",
+    "vc_estimated": 71.43027185412866
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": 0.02720706960814105,
-    "signal": "SUBE",
-    "vc_estimated": 61.17741497559832,
+    "return_estimated": -0.0008780548822950063,
+    "signal": "NEUTRO",
+    "vc_estimated": 61.12369784769281,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -11.937972264566845,
-    "return_difference_pp": 0.3387879606628039
+    "vc_difference": -10.306574006435852,
+    "return_difference_pp": -0.11009331536389141
   },
   "cycle": {
     "train_window": 60,
     "freeze_horizon": 30,
     "cycle_start": "2026-11-16",
-    "cycle_day": 23,
+    "cycle_day": 24,
     "anchor_date": "2026-11-13",
     "anchor_vc": 63.9162655,
     "train_start": "2026-08-20",
@@ -44,30 +44,30 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": 0.04478356897758795,
-    "source": "ULTIMO CORTE YAHOO"
+    "return": 0.011013014016712841,
+    "source": "INTRADIA YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
     "n_blocks": 12,
     "n_predictions": 360,
     "official_current_7f": {
-      "vc_mae": 1.0085115249369043,
-      "vc_rmse": 1.7016221623425276,
-      "mean_endpoint_abs_error": 1.8840784194558584
+      "vc_mae": 1.008511524936906,
+      "vc_rmse": 1.7016221623425298,
+      "mean_endpoint_abs_error": 1.8840784194558615
     },
     "challenger_6030": {
-      "vc_mae": 0.796645212197155,
-      "vc_rmse": 1.4134383202687413,
-      "mean_endpoint_abs_error": 1.3951165414865876
+      "vc_mae": 0.7966452121971542,
+      "vc_rmse": 1.4134383202687406,
+      "mean_endpoint_abs_error": 1.395116541486584
     },
-    "mae_improvement_pct": 21.00782266747069,
+    "mae_improvement_pct": 21.007822667470908,
     "challenger_better_blocks": 9,
     "official_better_blocks": 3
   },
   "forward_sbs": {
     "evaluated": 83,
-    "pending": 2,
+    "pending": 3,
     "challenger_vc_mae": 0.7238162014149506,
     "official_vc_mae": 4.179312328304899
   },
