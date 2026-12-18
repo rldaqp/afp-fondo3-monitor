@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 NY = ZoneInfo("America/New_York")
 LIMA = ZoneInfo("America/Lima")
-SPBLSCUP_LABEL = r"S&P(?:\s*/\s*BVL)?\s+Per[uú]\s+Select\s+20%\s+Capped(?:\s+Index)?\s*\(USD\)"
+SPBLSCUP_LABEL = r"S&P(?:\s*/\s*BVL)?\s+Per[uú]\s+Select\s+20\s*%\s+Capped(?:\s+Index)?\s*\(USD\)"
 
 
 def session_context(now):
@@ -171,6 +171,20 @@ def google_html_quote(html, ticker, exchange, now):
         raise ValueError("Google Finance devolvió otro instrumento")
     main = soup.select_one('main') or soup.select_one('[role="main"]') or soup
     beta = google_beta_spblscup_quote(main, now) if ticker == "SPBLSCUP" else None
+    # Structured quote metadata is independent of Google visual layout.
+    if beta is None and ticker == "SPBLSCUP":
+        for owner in main.select('[data-last-price][data-last-normal-market-timestamp]'):
+            if owner.get("data-symbol") != ticker or owner.get("data-exchange") != exchange:
+                continue
+            try:
+                candidate = float(owner["data-last-price"])
+                sec = int(owner["data-last-normal-market-timestamp"])
+                dated = datetime.fromtimestamp(sec / 1000 if sec > 10_000_000_000 else sec, tz=NY)
+                if positive(candidate) and dated.date().isoformat() == session_context(now)["date"] and dated <= now + timedelta(minutes=1):
+                    beta = (candidate, dated)
+                    break
+            except (ValueError, TypeError, OverflowError, OSError):
+                continue
     price_node = main.select_one('.YMlKec.fxKbKc')
     if beta is not None:
         price, stamp = beta
