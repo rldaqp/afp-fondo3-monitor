@@ -1,6 +1,6 @@
 {
-  "generated_at_lima": "2026-12-18T15:33:01.289626-05:00",
-  "model_version": "v5-wls15-levels-fixed-returns",
+  "generated_at_lima": "2026-12-18T15:36:36.382148-05:00",
+  "model_version": "v6-wls15-ols60",
   "history_start": "2026-01-05",
   "training": {
     "start": "2026-08-19",
@@ -20,7 +20,7 @@
   "methodology": {
     "calibration_note": "Niveles WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
     "before_training": "RETROSPECTIVO: fechas anteriores al 19/08/2026; no son validación fuera de muestra.",
-    "after_training": "Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos conserva la regresión del 19/08 al 30/09/2026.",
+    "after_training": "Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos usa los últimos 60 retornos diarios con VC SBS disponible desde el 18/12/2026.",
     "returns_base": "Usa VC SBS real del día anterior cuando existe; si no, encadena desde el VC estimado anterior."
   },
   "models": {
@@ -53,6 +53,20 @@
     },
     "retornos": {
       "coefficients": {
+        "intercept": -0.0010065439375172077,
+        "SPY": -0.15478032005429615,
+        "EEM": 0.32720355762358483,
+        "MCHI": -0.15969964049209656,
+        "QQQ": 0.33789976549313266,
+        "SPBLSCUP": 0.2595082260854444
+      },
+      "start": "2026-09-23",
+      "end": "2026-12-16",
+      "n": 60,
+      "r2": 0.8933728488762697,
+      "equation": "RVC = -0.0010065439 -0.1547803201·RSPY +0.3272035576·REEM -0.1596996405·RMCHI +0.3378997655·RQQQ +0.2595082261·RSPBLSCUP",
+      "target": "2026-12-18",
+      "historical_ols_coefficients": {
         "intercept": 0.00010815547793719166,
         "SPY": -0.6302663993238228,
         "EEM": 0.5540424204898641,
@@ -60,7 +74,8 @@
         "QQQ": 0.5371307116230812,
         "SPBLSCUP": 0.27871670470934645
       },
-      "equation": "RVC = 0.0001081555 - 0.63026640·RSPY + 0.55404242·REEM - 0.01280332·RMCHI + 0.53713071·RQQQ + 0.27871670·RSPBLSCUP"
+      "effective_from": "2026-12-18",
+      "rolling_window": 60
     }
   },
   "metrics": {
@@ -4067,5 +4082,6 @@
     }
   ],
   "level_fits": {},
-  "data_revision": "078afff7563cd289cd8802bb781895d6be55fecb4288d48bb83f4aef45f2df83"
+  "return_fits": {},
+  "data_revision": "0166d410f9a95e402dcb744d572b93d87546b7771c40eb48782caf7fc6db6f18"
 }
