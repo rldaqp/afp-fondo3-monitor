@@ -1,6 +1,6 @@
 {
-  "generated_from": "2026-12-18T15:01:50.599243-05:00",
-  "validation_start": "2026-08-18",
+  "generated_from": "2026-12-18T15:05:57.852552-05:00",
+  "validation_start": "2026-10-01",
   "policy": {
     "champion": "Coeficientes fijos calibrados 07/07/2026–17/08/2026.",
     "challenger": "Rolling-30 OLS recalibrado en sombra usando únicamente observaciones anteriores a cada predicción.",
@@ -20,291 +20,12 @@
     "niveles": {
       "evaluation": [
         {
-          "date": "2026-08-18",
-          "base_error_pct": 0.4220711393223775,
-          "challenger_error_pct": -0.3954174854110981,
-          "actual_return": -0.026653564682672215,
-          "base_pred_return": -0.026639673218043836,
-          "challenger_pred_return": null,
-          "challenger_prediction": 69.35747228339605
-        },
-        {
-          "date": "2026-08-19",
-          "base_error_pct": 0.22035377683329305,
-          "challenger_error_pct": -0.42327167760884965,
-          "actual_return": 0.00997810334032101,
-          "base_pred_return": 0.00794936486812925,
-          "challenger_pred_return": 0.009695665288820488,
-          "challenger_prediction": 70.0299391199345
-        },
-        {
-          "date": "2026-08-20",
-          "base_error_pct": -0.11217629131521356,
-          "challenger_error_pct": -0.5592128854085221,
-          "actual_return": 0.01016803128944388,
-          "base_pred_return": 0.0068163045031455205,
-          "challenger_pred_return": 0.008788959446377476,
-          "challenger_prediction": 70.64542941489188
-        },
-        {
-          "date": "2026-08-21",
-          "base_error_pct": -0.07025876306233636,
-          "challenger_error_pct": -0.06177507930444914,
-          "actual_return": 0.010741942508177837,
-          "base_pred_return": 0.011166096347538845,
-          "challenger_pred_return": 0.015798029341433262,
-          "challenger_prediction": 71.76148798162649
-        },
-        {
-          "date": "2026-08-24",
-          "base_error_pct": -0.1569076327979313,
-          "challenger_error_pct": 0.013468980643582817,
-          "actual_return": -0.011513122467057602,
-          "base_pred_return": -0.012370237372255066,
-          "challenger_pred_return": -0.010768885055096877,
-          "challenger_prediction": 70.98869676616964
-        },
-        {
-          "date": "2026-08-25",
-          "base_error_pct": 0.25754195069394026,
-          "challenger_error_pct": 0.6833667500678597,
-          "actual_return": 0.010778406679012642,
-          "base_pred_return": 0.01497415702807059,
-          "challenger_pred_return": 0.017548676792806583,
-          "challenger_prediction": 72.2344544616617
-        },
-        {
-          "date": "2026-08-26",
-          "base_error_pct": -0.15557613017154193,
-          "challenger_error_pct": -0.0158642100117512,
-          "actual_return": 0.0026986008311480347,
-          "base_pred_return": -0.0014330875546053612,
-          "challenger_pred_return": -0.004264991348581715,
-          "challenger_prediction": 71.92637513831319
-        },
-        {
-          "date": "2026-08-27",
-          "base_error_pct": -0.02177744689436656,
-          "challenger_error_pct": 0.026406061499506528,
-          "actual_return": 0.00548502273579099,
-          "base_pred_return": 0.006832444723746445,
-          "challenger_pred_return": 0.00591011142186848,
-          "challenger_prediction": 72.35146802955173
-        },
-        {
-          "date": "2026-08-28",
-          "base_error_pct": 0.012577166575478138,
-          "challenger_error_pct": -0.06934981400668061,
-          "actual_return": -0.010178244144002369,
-          "base_pred_return": -0.009838120635521141,
-          "challenger_pred_return": -0.011125806418396111,
-          "challenger_prediction": 71.54649960216815
-        },
-        {
-          "date": "2026-08-31",
-          "base_error_pct": -0.4495852825489144,
-          "challenger_error_pct": -0.4839318228875067,
-          "actual_return": 0.0035765344224913953,
-          "base_pred_return": -0.0010610361928520273,
-          "challenger_pred_return": -0.0005870007384642939,
-          "challenger_prediction": 71.50450175406715
-        },
-        {
-          "date": "2026-09-01",
-          "base_error_pct": 0.3420187139803632,
-          "challenger_error_pct": 0.6034286951670742,
-          "actual_return": -0.013808606533263768,
-          "base_pred_return": -0.00596661963017775,
-          "challenger_pred_return": -0.003033004119064042,
-          "challenger_prediction": 71.28762830571544
-        },
-        {
-          "date": "2026-09-02",
-          "base_error_pct": 0.04211806111298344,
-          "challenger_error_pct": 0.26090118739383605,
-          "actual_return": 0.009889674276708282,
-          "base_pred_return": 0.006871331846276307,
-          "challenger_pred_return": 0.006451272646242234,
-          "challenger_prediction": 71.74752423221959
-        },
-        {
-          "date": "2026-09-03",
-          "base_error_pct": -0.11157927199965112,
-          "challenger_error_pct": -0.032495580659708256,
-          "actual_return": 0.005753863540067794,
-          "base_pred_return": 0.004208697468119915,
-          "challenger_pred_return": 0.002810692976814133,
-          "challenger_prediction": 71.9491844946829
-        },
-        {
-          "date": "2026-09-04",
-          "base_error_pct": -0.18069484212563935,
-          "challenger_error_pct": 0.08124726856670872,
-          "actual_return": 0.013794810535353363,
-          "base_pred_return": 0.013093337773943725,
-          "challenger_pred_return": 0.014948304472718554,
-          "challenger_prediction": 73.02470281107321
-        },
-        {
-          "date": "2026-09-08",
-          "base_error_pct": 0.1100369282010405,
-          "challenger_error_pct": 0.7756799073146192,
-          "actual_return": 0.002968920055725466,
-          "base_pred_return": 0.005890147860800221,
-          "challenger_pred_return": 0.009928209360618112,
-          "challenger_prediction": 73.74970734907846
-        },
-        {
-          "date": "2026-09-09",
-          "base_error_pct": -0.10905698003284003,
-          "challenger_error_pct": 0.3781955447631047,
-          "actual_return": 0.0015370299368593354,
-          "base_pred_return": -0.000654864790811116,
-          "challenger_pred_return": -0.0024132813712095524,
-          "challenger_prediction": 73.57172855420077
-        },
-        {
-          "date": "2026-09-10",
-          "base_error_pct": -0.4096034684606953,
-          "challenger_error_pct": -0.30596725334113284,
-          "actual_return": -0.017105379726151115,
-          "base_pred_return": -0.0200626601130115,
-          "challenger_pred_return": -0.023804642748350924,
-          "challenger_prediction": 71.82037983958938
-        },
-        {
-          "date": "2026-09-11",
-          "base_error_pct": -0.13124503000151444,
-          "challenger_error_pct": 0.17479718554724855,
-          "actual_return": 0.0055578962738658255,
-          "base_pred_return": 0.008368463713452678,
-          "challenger_pred_return": 0.010407098020979388,
-          "challenger_prediction": 72.56782157248395
-        },
-        {
-          "date": "2026-09-14",
-          "base_error_pct": -0.04881462065929876,
-          "challenger_error_pct": -0.20024391798650898,
-          "actual_return": -0.02440931524979606,
-          "base_pred_return": -0.02360407501706685,
-          "challenger_pred_return": -0.028061796884755186,
-          "challenger_prediction": 70.53143810314775
-        },
-        {
-          "date": "2026-09-15",
-          "base_error_pct": 0.18277869987644024,
-          "challenger_error_pct": 0.24802271495658612,
-          "actual_return": -0.0043564245177099,
-          "base_pred_return": -0.0020494543618193584,
-          "challenger_pred_return": 0.0001156685085106357,
-          "challenger_prediction": 70.53959636939625
-        },
-        {
-          "date": "2026-09-16",
-          "base_error_pct": 0.28706806073106605,
-          "challenger_error_pct": 0.3125944961303695,
-          "actual_return": 0.002340756405077249,
-          "base_pred_return": 0.003384184010106761,
-          "challenger_pred_return": 0.0029863843808846102,
-          "challenger_prediction": 70.75025471822772
-        },
-        {
-          "date": "2026-09-17",
-          "base_error_pct": 0.4077263345535487,
-          "challenger_error_pct": 0.21474053693533168,
-          "actual_return": 0.016398059925960995,
-          "base_pred_return": 0.0176209178457174,
-          "challenger_pred_return": 0.015406573515092115,
-          "challenger_prediction": 71.8402737187556
-        },
-        {
-          "date": "2026-09-18",
-          "base_error_pct": -0.0027929992768460643,
-          "challenger_error_pct": -0.3978806362323173,
-          "actual_return": 0.005623038268879776,
-          "base_pred_return": 0.0015115249937049935,
-          "challenger_pred_return": -0.0005244203002678915,
-          "challenger_prediction": 71.80259922084068
-        },
-        {
-          "date": "2026-09-21",
-          "base_error_pct": 0.5487363336575513,
-          "challenger_error_pct": 0.16567601001300503,
-          "actual_return": 0.0169379243981278,
-          "base_pred_return": 0.022546792004549454,
-          "challenger_pred_return": 0.022691839372772193,
-          "challenger_prediction": 73.43193226890753
-        },
-        {
-          "date": "2026-09-22",
-          "base_error_pct": 0.10011730550252285,
-          "challenger_error_pct": -0.5089787893388764,
-          "actual_return": 0.013039123096985517,
-          "base_pred_return": 0.00851923907399077,
-          "challenger_pred_return": 0.0062159104601506865,
-          "challenger_prediction": 73.88837858480692
-        },
-        {
-          "date": "2026-09-23",
-          "base_error_pct": 0.17184344167564536,
-          "challenger_error_pct": -0.29847516642407257,
-          "actual_return": -0.017707687152921703,
-          "base_pred_return": -0.0170038315122929,
-          "challenger_pred_return": -0.01562934794100579,
-          "challenger_prediction": 72.73355140710821
-        },
-        {
-          "date": "2026-09-24",
-          "base_error_pct": -0.3177349119626749,
-          "challenger_error_pct": -0.7540762544866464,
-          "actual_return": -0.00020567421636463745,
-          "base_pred_return": -0.005092053893295367,
-          "challenger_pred_return": -0.00477438450867107,
-          "challenger_prediction": 72.38629346600948
-        },
-        {
-          "date": "2026-09-25",
-          "base_error_pct": -0.1916347473425506,
-          "challenger_error_pct": -0.44438946932494616,
-          "actual_return": 0.008065079955185572,
-          "base_pred_return": 0.009340303510929182,
-          "challenger_pred_return": 0.011210644247030777,
-          "challenger_prediction": 73.19779045041808
-        },
-        {
-          "date": "2026-09-28",
-          "base_error_pct": -0.08640247797415679,
-          "challenger_error_pct": -0.19063462816059085,
-          "actual_return": -0.012354157899722273,
-          "base_pred_return": -0.011312840240292,
-          "challenger_pred_return": -0.009836771762940288,
-          "challenger_prediction": 72.47776049220579
-        },
-        {
-          "date": "2026-09-29",
-          "base_error_pct": -0.030245603830236778,
-          "challenger_error_pct": -0.06878693532396118,
-          "actual_return": 0.0037108280151747497,
-          "base_pred_return": 0.004274968072621066,
-          "challenger_pred_return": 0.004936162413536671,
-          "challenger_prediction": 72.83552248936473
-        },
-        {
-          "date": "2026-09-30",
-          "base_error_pct": -0.08096736582898778,
-          "challenger_error_pct": -0.13017364042727797,
-          "actual_return": -0.004897262483804621,
-          "base_pred_return": -0.005402148831895381,
-          "challenger_pred_return": -0.005508543748406813,
-          "challenger_prediction": 72.434304827294
-        },
-        {
           "date": "2026-10-01",
           "base_error_pct": -1.010637870754294,
           "challenger_error_pct": -1.0106378707481545,
           "actual_return": 0.008299141578237856,
           "base_pred_return": -0.0010823140599366399,
-          "challenger_pred_return": -0.0005901432035995136,
+          "challenger_pred_return": null,
           "challenger_prediction": 72.39155821459272
         },
         {
@@ -787,12 +508,12 @@
       ],
       "base": {
         "full": {
-          "n": 85,
-          "mae_pct": 0.7213040477795971,
-          "rmse_pct": 0.9323258151471294,
-          "bias_pct": -0.16304623192204962,
-          "direction_n": 85,
-          "direction_accuracy": 0.9294117647058824
+          "n": 54,
+          "mae_pct": 1.0284963385604464,
+          "rmse_pct": 1.156078614925957,
+          "bias_pct": -0.26475673629268653,
+          "direction_n": 54,
+          "direction_accuracy": 0.9444444444444444
         },
         "recent_5": {
           "n": 5,
@@ -822,12 +543,12 @@
       "challenger": {
         "window": 30,
         "full": {
-          "n": 85,
-          "mae_pct": 0.4679246738941283,
-          "rmse_pct": 0.6127256365047615,
-          "bias_pct": 0.114876393552259,
-          "direction_n": 84,
-          "direction_accuracy": 0.8214285714285714
+          "n": 54,
+          "mae_pct": 0.564706420289948,
+          "rmse_pct": 0.715443395395055,
+          "bias_pct": 0.2067943214682977,
+          "direction_n": 53,
+          "direction_accuracy": 0.8301886792452831
         },
         "coefficients": {
           "intercept": 15.558244682799526,
@@ -837,299 +558,20 @@
           "QQQ": 0.012505719341076306,
           "SPBLSCUP": 0.05384216467810661
         },
-        "effect_drift": 1.0319128200020167
+        "effect_drift": 0.33142677777045715
       },
       "status": {
         "code": "WATCH",
         "label": "VIGILAR",
         "reason": "Hay señales de deterioro reciente o el challenger empieza a mejorar al modelo base. Todavía no se cumple el umbral de cambio.",
-        "mae_improvement": 0.3512795674243767,
-        "rmse_improvement": 0.34279880858166745,
-        "challenger_win_share": 0.5882352941176471,
+        "mae_improvement": 0.45093978547327684,
+        "rmse_improvement": 0.3811464149945575,
+        "challenger_win_share": 0.7592592592592593,
         "challenger_recent5_wins": 3
       }
     },
     "retornos": {
       "evaluation": [
-        {
-          "date": "2026-08-18",
-          "base_error_pct": 0.1925307453136238,
-          "challenger_error_pct": 0.14035226513986476,
-          "actual_return": -0.026653564682672215,
-          "base_pred_return": -0.024779573536272186,
-          "challenger_pred_return": -0.025287450913046322,
-          "challenger_prediction": 69.73054382976468
-        },
-        {
-          "date": "2026-08-19",
-          "base_error_pct": -0.305637465828712,
-          "challenger_error_pct": -0.394733209745346,
-          "actual_return": 0.00997810334032101,
-          "base_pred_return": 0.006891231859846925,
-          "challenger_pred_return": 0.0059913843552808,
-          "challenger_prediction": 70.05000954402583
-        },
-        {
-          "date": "2026-08-20",
-          "base_error_pct": -0.29788750845927137,
-          "challenger_error_pct": -0.2450242927763413,
-          "actual_return": 0.01016803128944388,
-          "base_pred_return": 0.007158866909783735,
-          "challenger_pred_return": 0.007692874214924159,
-          "challenger_prediction": 70.8686375037235
-        },
-        {
-          "date": "2026-08-21",
-          "base_error_pct": 0.13598261918463805,
-          "challenger_error_pct": 0.11806215531828812,
-          "actual_return": 0.010741942508177837,
-          "base_pred_return": 0.012116375874798193,
-          "challenger_pred_return": 0.011935246230209067,
-          "challenger_prediction": 71.8906216295502
-        },
-        {
-          "date": "2026-08-24",
-          "base_error_pct": -0.07918754958270435,
-          "challenger_error_pct": 0.21577688594729416,
-          "actual_return": -0.011513122467057602,
-          "base_pred_return": -0.012295881003322465,
-          "challenger_pred_return": -0.009380196264719295,
-          "challenger_prediction": 71.13229317062776
-        },
-        {
-          "date": "2026-08-25",
-          "base_error_pct": 0.31234678829763496,
-          "challenger_error_pct": 0.5361784587581964,
-          "actual_return": 0.010778406679012642,
-          "base_pred_return": 0.013935540569080649,
-          "challenger_pred_return": 0.016197982761404953,
-          "challenger_prediction": 72.12885543106621
-        },
-        {
-          "date": "2026-08-26",
-          "base_error_pct": -0.4023637723154616,
-          "challenger_error_pct": -0.3966068500709907,
-          "actual_return": 0.0026986008311480347,
-          "base_pred_return": -0.0013358950841104351,
-          "challenger_pred_return": -0.0012781705053140572,
-          "challenger_prediction": 71.65247730698549
-        },
-        {
-          "date": "2026-08-27",
-          "base_error_pct": 0.09692240213239334,
-          "challenger_error_pct": 0.23431936197277903,
-          "actual_return": 0.00548502273579099,
-          "base_pred_return": 0.0064595629729078795,
-          "challenger_pred_return": 0.007841068825797224,
-          "challenger_prediction": 72.50185664296308
-        },
-        {
-          "date": "2026-08-28",
-          "base_error_pct": 0.029380127428790814,
-          "challenger_error_pct": -0.09935531804071696,
-          "actual_return": -0.010178244144002369,
-          "base_pred_return": -0.00988743325081397,
-          "challenger_pred_return": -0.011161684697569308,
-          "challenger_prediction": 71.52501681607161
-        },
-        {
-          "date": "2026-08-31",
-          "base_error_pct": -0.46623885177231594,
-          "challenger_error_pct": -0.35303693888510956,
-          "actual_return": 0.0035765344224913953,
-          "base_pred_return": -0.0011025292882565864,
-          "challenger_pred_return": 3.3538545996875956e-05,
-          "challenger_prediction": 71.59855263081693
-        },
-        {
-          "date": "2026-09-01",
-          "base_error_pct": 0.7060633011571227,
-          "challenger_error_pct": 0.9296603624742827,
-          "actual_return": -0.013808606533263768,
-          "base_pred_return": -0.006845471024825298,
-          "challenger_pred_return": -0.004640376050070876,
-          "challenger_prediction": 71.51879619076851
-        },
-        {
-          "date": "2026-09-02",
-          "base_error_pct": -0.292712011518359,
-          "challenger_error_pct": -0.28017338846128004,
-          "actual_return": 0.009889674276708282,
-          "base_pred_return": 0.006933605897016682,
-          "challenger_pred_return": 0.007060232156566595,
-          "challenger_prediction": 71.36032682243325
-        },
-        {
-          "date": "2026-09-03",
-          "base_error_pct": -0.27103956017914266,
-          "challenger_error_pct": -0.11884481457248297,
-          "actual_return": 0.005753863540067794,
-          "base_pred_return": 0.00302787269184423,
-          "challenger_pred_return": 0.004558577225888034,
-          "challenger_prediction": 71.88703672978818
-        },
-        {
-          "date": "2026-09-04",
-          "base_error_pct": -0.14782669629227474,
-          "challenger_error_pct": -0.06590252476095237,
-          "actual_return": 0.013794810535353363,
-          "base_pred_return": 0.012296151159756408,
-          "challenger_pred_return": 0.013126694159314932,
-          "challenger_prediction": 72.91733434575396
-        },
-        {
-          "date": "2026-09-08",
-          "base_error_pct": 0.33119851847034365,
-          "challenger_error_pct": 0.7954307601331534,
-          "actual_return": 0.002968920055725466,
-          "base_pred_return": 0.006290738259667894,
-          "challenger_pred_return": 0.010946843360424155,
-          "challenger_prediction": 73.76416142784629
-        },
-        {
-          "date": "2026-09-09",
-          "base_error_pct": -0.09655001663860796,
-          "challenger_error_pct": -0.09978834439147155,
-          "actual_return": 0.0015370299368593354,
-          "base_pred_return": 0.0005700457678135979,
-          "challenger_pred_return": 0.0005376127162177691,
-          "challenger_prediction": 73.2213925000875
-        },
-        {
-          "date": "2026-09-10",
-          "base_error_pct": -0.23582538065863856,
-          "challenger_error_pct": -0.48923546570200926,
-          "actual_return": -0.017105379726151115,
-          "base_pred_return": -0.019423294705885295,
-          "challenger_pred_return": -0.02191404879900808,
-          "challenger_prediction": 71.68835195124295
-        },
-        {
-          "date": "2026-09-11",
-          "base_error_pct": 0.07599929743511424,
-          "challenger_error_pct": 0.21022011289297815,
-          "actual_return": 0.0055578962738658255,
-          "base_pred_return": 0.0063221132103371954,
-          "challenger_pred_return": 0.0076717812186170966,
-          "challenger_prediction": 72.5934823648531
-        },
-        {
-          "date": "2026-09-14",
-          "base_error_pct": 0.4000615051977352,
-          "challenger_error_pct": 0.2404579076817015,
-          "actual_return": -0.02440931524979606,
-          "base_pred_return": -0.02050635247181541,
-          "challenger_pred_return": -0.02206343030170809,
-          "challenger_prediction": 70.84289511225624
-        },
-        {
-          "date": "2026-09-15",
-          "base_error_pct": 0.2509116171282688,
-          "challenger_error_pct": 0.31630029482516697,
-          "actual_return": -0.0043564245177099,
-          "base_pred_return": -0.0018582391216335197,
-          "challenger_pred_return": -0.0012072009530514414,
-          "challenger_prediction": 70.58763993967895
-        },
-        {
-          "date": "2026-09-16",
-          "base_error_pct": 0.19976413494096068,
-          "challenger_error_pct": 0.17979384634163598,
-          "actual_return": 0.002340756405077249,
-          "base_pred_return": 0.004343073746270537,
-          "challenger_pred_return": 0.004142903404467703,
-          "challenger_prediction": 70.65659070877314
-        },
-        {
-          "date": "2026-09-17",
-          "base_error_pct": 0.07487372341623555,
-          "challenger_error_pct": 0.12660743705033006,
-          "actual_return": 0.016398059925960995,
-          "base_pred_return": 0.017159074998158046,
-          "challenger_pred_return": 0.01768489545986246,
-          "challenger_prediction": 71.77709433031934
-        },
-        {
-          "date": "2026-09-18",
-          "base_error_pct": -0.2887191102786679,
-          "challenger_error_pct": -0.32750027410292093,
-          "actual_return": 0.005623038268879776,
-          "base_pred_return": 0.0027196123800324887,
-          "challenger_pred_return": 0.002329620062107281,
-          "challenger_prediction": 71.85333602209828
-        },
-        {
-          "date": "2026-09-21",
-          "base_error_pct": 0.44747767597954624,
-          "challenger_error_pct": 0.6194511170583228,
-          "actual_return": 0.0169379243981278,
-          "base_pred_return": 0.021488494588379134,
-          "challenger_pred_return": 0.023237357730601742,
-          "challenger_prediction": 73.76459695259156
-        },
-        {
-          "date": "2026-09-22",
-          "base_error_pct": -0.20172415944841315,
-          "challenger_error_pct": -0.3371133718712671,
-          "actual_return": 0.013039123096985517,
-          "base_pred_return": 0.010995578441034444,
-          "challenger_pred_return": 0.009624032750737884,
-          "challenger_prediction": 74.01601680659775
-        },
-        {
-          "date": "2026-09-23",
-          "base_error_pct": 0.11825199612902626,
-          "challenger_error_pct": 0.21515041248827416,
-          "actual_return": -0.017707687152921703,
-          "base_pred_return": -0.016546106885157976,
-          "challenger_pred_return": -0.015594281189990782,
-          "challenger_prediction": 73.10824790758987
-        },
-        {
-          "date": "2026-09-24",
-          "base_error_pct": -0.45353756396925293,
-          "challenger_error_pct": -0.4484402844748381,
-          "actual_return": -0.00020567421636463745,
-          "base_pred_return": -0.004740117046226537,
-          "challenger_pred_return": -0.004689154735071887,
-          "challenger_prediction": 72.60921299946834
-        },
-        {
-          "date": "2026-09-25",
-          "base_error_pct": -0.022605675223330568,
-          "challenger_error_pct": -0.035356319919122026,
-          "actual_return": 0.008065079955185572,
-          "base_pred_return": 0.007837200037170984,
-          "challenger_pred_return": 0.007708665240523653,
-          "challenger_prediction": 73.49853013347449
-        },
-        {
-          "date": "2026-09-28",
-          "base_error_pct": 0.18378094843596315,
-          "challenger_error_pct": 0.20138589182683297,
-          "actual_return": -0.012354157899722273,
-          "base_pred_return": -0.010539053003922102,
-          "challenger_pred_return": -0.010365178512517913,
-          "challenger_prediction": 72.76243086607128
-        },
-        {
-          "date": "2026-09-29",
-          "base_error_pct": 0.061314628987707565,
-          "challenger_error_pct": 0.0808065484113829,
-          "actual_return": 0.0037108280151747497,
-          "base_pred_return": 0.0043262495854818695,
-          "challenger_pred_return": 0.004521892091325309,
-          "challenger_prediction": 72.94455468475915
-        },
-        {
-          "date": "2026-09-30",
-          "base_error_pct": 0.16219616921018254,
-          "challenger_error_pct": 0.17906537118455024,
-          "actual_return": -0.004897262483804621,
-          "base_pred_return": -0.00328324396384781,
-          "challenger_pred_return": -0.003115378073203538,
-          "challenger_prediction": 72.65859191828118
-        },
         {
           "date": "2026-10-01",
           "base_error_pct": -0.994068037213014,
@@ -1619,12 +1061,12 @@
       ],
       "base": {
         "full": {
-          "n": 85,
-          "mae_pct": 0.39889756698787576,
-          "rmse_pct": 0.5670742083808201,
-          "bias_pct": 0.013212388219707324,
-          "direction_n": 85,
-          "direction_accuracy": 0.9294117647058824
+          "n": 54,
+          "mae_pct": 0.4919515124622038,
+          "rmse_pct": 0.6785862321423963,
+          "bias_pct": 0.016775039296203477,
+          "direction_n": 54,
+          "direction_accuracy": 0.9259259259259259
         },
         "recent_5": {
           "n": 5,
@@ -1654,12 +1096,12 @@
       "challenger": {
         "window": 30,
         "full": {
-          "n": 85,
-          "mae_pct": 0.402425584791773,
-          "rmse_pct": 0.508672951453374,
-          "bias_pct": 0.008995699288706034,
-          "direction_n": 85,
-          "direction_accuracy": 0.9176470588235294
+          "n": 54,
+          "mae_pct": 0.4662230392596449,
+          "rmse_pct": 0.5779477403259984,
+          "bias_pct": -0.01635691392944764,
+          "direction_n": 54,
+          "direction_accuracy": 0.8888888888888888
         },
         "coefficients": {
           "intercept": -0.001030381552349164,
@@ -1675,59 +1117,19 @@
         "code": "MAINTAIN",
         "label": "MANTENER",
         "reason": "No existe evidencia suficiente de que recalibrar mejore de forma consistente al modelo base.",
-        "mae_improvement": -0.00884442046247047,
-        "rmse_improvement": 0.10298697430482784,
-        "challenger_win_share": 0.43529411764705883,
+        "mae_improvement": 0.05229879886696265,
+        "rmse_improvement": 0.14830612094599605,
+        "challenger_win_share": 0.48148148148148145,
         "challenger_recent5_wins": 2
       }
     }
   },
   "signal_plus_1pct": {
     "threshold": 0.01,
-    "n_signals": 19,
+    "n_signals": 14,
     "same_day_positive_rate": 1.0,
-    "same_day_avg_return": 0.01350581595781441,
+    "same_day_avg_return": 0.013425668510845796,
     "signals": [
-      {
-        "date": "2026-08-21",
-        "model_return": 0.011166096347538845,
-        "actual_same_day_return": 0.010741942508177837,
-        "forward_1d": -0.011513122467057602,
-        "forward_3d": 0.0018374743445854769,
-        "forward_5d": -0.0029203012204322976
-      },
-      {
-        "date": "2026-08-25",
-        "model_return": 0.01497415702807059,
-        "actual_same_day_return": 0.010778406679012642,
-        "forward_1d": 0.0026986008311480347,
-        "forward_3d": -0.00206326426601533,
-        "forward_5d": -0.012323509966284507
-      },
-      {
-        "date": "2026-09-04",
-        "model_return": 0.013093337773943725,
-        "actual_same_day_return": 0.013794810535353363,
-        "forward_1d": 0.002968920055725466,
-        "forward_3d": -0.012672020457515254,
-        "forward_5d": -0.031418499166215974
-      },
-      {
-        "date": "2026-09-17",
-        "model_return": 0.0176209178457174,
-        "actual_same_day_return": 0.016398059925960995,
-        "forward_1d": 0.005623038268879776,
-        "forward_3d": 0.03599074541042824,
-        "forward_5d": 0.017436441906157008
-      },
-      {
-        "date": "2026-09-21",
-        "model_return": 0.022546792004549454,
-        "actual_same_day_return": 0.0169379243981278,
-        "forward_1d": 0.013039123096985517,
-        "forward_3d": -0.005104123292919205,
-        "forward_5d": -0.009470437965137468
-      },
       {
         "date": "2026-10-02",
         "model_return": 0.012158393383110422,
@@ -1841,14 +1243,14 @@
         "forward_5d": null
       }
     ],
-    "forward_1d_n": 18,
-    "forward_1d_positive_rate": 0.5555555555555556,
-    "forward_1d_avg_return": 0.0005868795168039793,
-    "forward_3d_n": 18,
-    "forward_3d_positive_rate": 0.3888888888888889,
-    "forward_3d_avg_return": -0.007346479651204885,
-    "forward_5d_n": 18,
-    "forward_5d_positive_rate": 0.2222222222222222,
-    "forward_5d_avg_return": -0.017854324089500346
+    "forward_1d_n": 13,
+    "forward_1d_positive_rate": 0.46153846153846156,
+    "forward_1d_avg_return": -0.00017328680640073577,
+    "forward_3d_n": 13,
+    "forward_3d_positive_rate": 0.38461538461538464,
+    "forward_3d_avg_return": -0.01155580349694245,
+    "forward_5d_n": 13,
+    "forward_5d_positive_rate": 0.23076923076923078,
+    "forward_5d_avg_return": -0.021744732861468694
   }
 }

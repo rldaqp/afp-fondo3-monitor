@@ -1,6 +1,6 @@
 {
-  "generated_at_lima": "2026-12-18T15:01:50.599243-05:00",
-  "model_version": "v3-30vc-through-20260930",
+  "generated_at_lima": "2026-12-18T15:05:57.852552-05:00",
+  "model_version": "v5-wls15-levels-fixed-returns",
   "history_start": "2026-01-05",
   "training": {
     "start": "2026-08-19",
@@ -18,14 +18,28 @@
     }
   },
   "methodology": {
-    "calibration_note": "OLS de las últimas 30 sesiones con VC SBS antes del 01/10/2026 (19/08–30/09).",
+    "calibration_note": "Niveles WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
     "before_training": "RETROSPECTIVO: fechas anteriores al 19/08/2026; no son validación fuera de muestra.",
-    "after_training": "VALIDACIÓN/PROYECCIÓN: coeficientes congelados desde el 01/10/2026.",
+    "after_training": "Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos conserva la regresión del 19/08 al 30/09/2026.",
     "returns_base": "Usa VC SBS real del día anterior cuando existe; si no, encadena desde el VC estimado anterior."
   },
   "models": {
     "niveles": {
       "coefficients": {
+        "intercept": 11.46575017780544,
+        "SPY": 0.028821632626960608,
+        "EEM": 0.03024825940625226,
+        "MCHI": -0.10538097919614352,
+        "QQQ": 0.023336384020008975,
+        "SPBLSCUP": 0.04810522434802818
+      },
+      "start": "2026-11-25",
+      "end": "2026-12-16",
+      "n": 15,
+      "r2": 0.982279271187213,
+      "equation": "VC = 11.4657501778 +0.0288216326·SPY +0.0302482594·EEM -0.1053809792·MCHI +0.0233363840·QQQ +0.0481052243·SPBLSCUP",
+      "target": "2026-12-18",
+      "historical_ols_coefficients": {
         "intercept": 13.889350161777259,
         "SPY": -0.03515844391161688,
         "EEM": 0.7415787466367807,
@@ -33,7 +47,9 @@
         "QQQ": 0.03592193097315369,
         "SPBLSCUP": 0.03329519521057234
       },
-      "equation": "VC = 13.88935016 - 0.03515844·SPY + 0.74157875·EEM - 0.10681725·MCHI + 0.03592193·QQQ + 0.03329520·SPBLSCUP"
+      "effective_from": "2026-12-18",
+      "rolling_window": 15,
+      "decay_sessions": 12
     },
     "retornos": {
       "coefficients": {
@@ -85,7 +101,7 @@
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
     "SPBLSCUP": "Semilla auditada + Google Finance (SPBLSCUP:INDEXSP) con control estricto de fecha",
     "VC_SBS": "data/rolling90/sbs_profuturo_f3.csv · serie oficial usada por el monitor",
-    "YAHOO_CACHE": "data/fixed_models/yahoo_levels_2026.csv · respaldo persistente contra huecos de descarga"
+    "YAHOO_CACHE": "data/fixed_models/yahoo_levels_2026.csv"
   },
   "rows": [
     {
@@ -102,7 +118,8 @@
       "ret_vc_estimado": null,
       "vc_retornos": null,
       "error_niveles_pct": -7.489164026531448,
-      "error_retornos_pct": null
+      "error_retornos_pct": null,
+      "level_previous": null
     },
     {
       "fecha": "2026-01-06",
@@ -118,7 +135,8 @@
       "ret_vc_estimado": 0.010786862561629158,
       "vc_retornos": 64.78825158677358,
       "error_niveles_pct": -7.884827306787711,
-      "error_retornos_pct": -0.3598890820866174
+      "error_retornos_pct": -0.3598890820866174,
+      "level_previous": 59.29652963991095
     },
     {
       "fecha": "2026-01-07",
@@ -134,7 +152,8 @@
       "ret_vc_estimado": -0.0010963252425063314,
       "vc_retornos": 64.95097405547571,
       "error_niveles_pct": -7.677980473218637,
-      "error_retornos_pct": 0.3155587555080608
+      "error_retornos_pct": 0.3155587555080608,
+      "level_previous": 59.895366719568806
     },
     {
       "fecha": "2026-01-08",
@@ -150,7 +169,8 @@
       "ret_vc_estimado": 0.0017748044756064208,
       "vc_retornos": 64.86157296248102,
       "error_niveles_pct": -7.706538365821746,
-      "error_retornos_pct": 0.0703520443315897
+      "error_retornos_pct": 0.0703520443315897,
+      "level_previous": 59.7754243651048
     },
     {
       "fecha": "2026-01-09",
@@ -166,7 +186,8 @@
       "ret_vc_estimado": 0.011115442198738501,
       "vc_retornos": 65.53643180810575,
       "error_niveles_pct": -7.645267335288574,
-      "error_retornos_pct": 0.19557594423018632
+      "error_retornos_pct": 0.19557594423018632,
+      "level_previous": 59.820905727335095
     },
     {
       "fecha": "2026-01-12",
@@ -182,7 +203,8 @@
       "ret_vc_estimado": 0.0159157248084261,
       "vc_retornos": 66.44953232141559,
       "error_niveles_pct": -7.68243231992839,
-      "error_retornos_pct": 0.27925444403824606
+      "error_retornos_pct": 0.27925444403824606,
+      "level_previous": 60.407853165150044
     },
     {
       "fecha": "2026-01-13",
@@ -198,7 +220,8 @@
       "ret_vc_estimado": -0.0027758655538797656,
       "vc_retornos": 66.08054449642223,
       "error_niveles_pct": -8.184853561177208,
-      "error_retornos_pct": -0.5024848171555241
+      "error_retornos_pct": -0.5024848171555241,
+      "level_previous": 61.173761526266446
     },
     {
       "fecha": "2026-01-14",
@@ -214,7 +237,8 @@
       "ret_vc_estimado": 0.0030696595479381156,
       "vc_retornos": 66.61813528605317,
       "error_niveles_pct": -8.226063879051793,
-      "error_retornos_pct": -0.0813491582051129
+      "error_retornos_pct": -0.0813491582051129,
+      "level_previous": 60.978355675984446
     },
     {
       "fecha": "2026-01-15",
@@ -230,7 +254,8 @@
       "ret_vc_estimado": 0.006346819716656443,
       "vc_retornos": 67.09553022960863,
       "error_niveles_pct": -8.067837051684023,
-      "error_retornos_pct": 0.1636674822487416
+      "error_retornos_pct": 0.1636674822487416,
+      "level_previous": 61.18786073201851
     },
     {
       "fecha": "2026-01-16",
@@ -246,7 +271,8 @@
       "ret_vc_estimado": -0.0013844075604598643,
       "vc_retornos": 66.89316031899499,
       "error_niveles_pct": -8.158738994129799,
-      "error_retornos_pct": -0.1850587837762263
+      "error_retornos_pct": -0.1850587837762263,
+      "level_previous": 61.58158315504164
     },
     {
       "fecha": "2026-01-20",
@@ -262,7 +288,8 @@
       "ret_vc_estimado": 0.004935438969522729,
       "vc_retornos": 67.34794070920266,
       "error_niveles_pct": -8.25009982941981,
-      "error_retornos_pct": 0.21062717109043838
+      "error_retornos_pct": 0.21062717109043838,
+      "level_previous": 61.54942458019275
     },
     {
       "fecha": "2026-01-21",
@@ -278,7 +305,8 @@
       "ret_vc_estimado": 0.008776384607912269,
       "vc_retornos": 67.79621488988853,
       "error_niveles_pct": -7.799410460753542,
-      "error_retornos_pct": 0.36595899507312346
+      "error_retornos_pct": 0.36595899507312346,
+      "level_previous": 61.66179187975497
     },
     {
       "fecha": "2026-01-22",
@@ -294,7 +322,8 @@
       "ret_vc_estimado": 0.001958641394825119,
       "vc_retornos": 67.68131749343311,
       "error_niveles_pct": -8.62808989278221,
-      "error_retornos_pct": -1.002260498825347
+      "error_retornos_pct": -1.002260498825347,
+      "level_previous": 62.28058839834341
     },
     {
       "fecha": "2026-01-23",
@@ -310,7 +339,8 @@
       "ret_vc_estimado": 0.011188524881102006,
       "vc_retornos": 69.13144880180027,
       "error_niveles_pct": -8.782167704097033,
-      "error_retornos_pct": -0.07583034449738513
+      "error_retornos_pct": -0.07583034449738513,
+      "level_previous": 62.467802690329705
     },
     {
       "fecha": "2026-01-26",
@@ -326,7 +356,8 @@
       "ret_vc_estimado": 0.008490586030065982,
       "vc_retornos": 69.77132314994005,
       "error_niveles_pct": -8.90042198113945,
-      "error_retornos_pct": -0.030329982059673632
+      "error_retornos_pct": -0.030329982059673632,
+      "level_previous": 63.10806409416243
     },
     {
       "fecha": "2026-01-27",
@@ -342,7 +373,8 @@
       "ret_vc_estimado": 0.016342647962729988,
       "vc_retornos": 70.93308531412353,
       "error_niveles_pct": -8.300387771842676,
-      "error_retornos_pct": 0.6191033000271906
+      "error_retornos_pct": 0.6191033000271906,
+      "level_previous": 63.580664972050386
     },
     {
       "fecha": "2026-01-28",
@@ -358,7 +390,8 @@
       "ret_vc_estimado": 0.008625324543906871,
       "vc_retornos": 71.10469468459192,
       "error_niveles_pct": -8.260559981874849,
-      "error_retornos_pct": 0.17208820785796775
+      "error_retornos_pct": 0.17208820785796775,
+      "level_previous": 64.64514395498664
     },
     {
       "fecha": "2026-01-29",
@@ -374,7 +407,8 @@
       "ret_vc_estimado": -0.0008041423181526268,
       "vc_retornos": 70.92546203404734,
       "error_niveles_pct": -7.7677820908021005,
-      "error_retornos_pct": 0.6783213735350069
+      "error_retornos_pct": 0.6783213735350069,
+      "level_previous": 65.11898663316994
     },
     {
       "fecha": "2026-01-30",
@@ -390,7 +424,8 @@
       "ret_vc_estimado": -0.034703273160696366,
       "vc_retornos": 68.00283856245159,
       "error_niveles_pct": -6.365337078150713,
-      "error_retornos_pct": 1.0737178592050256
+      "error_retornos_pct": 1.0737178592050256,
+      "level_previous": 64.97538477389006
     },
     {
       "fecha": "2026-02-02",
@@ -406,7 +441,8 @@
       "ret_vc_estimado": 0.004137343711375551,
       "vc_retornos": 67.55879879085188,
       "error_niveles_pct": -5.99498510648564,
-      "error_retornos_pct": 0.28311720366636095
+      "error_retornos_pct": 0.28311720366636095,
+      "level_previous": 62.99780992912385
     },
     {
       "fecha": "2026-02-03",
@@ -422,7 +458,8 @@
       "ret_vc_estimado": 0.015414964897704157,
       "vc_retornos": 68.40654460652914,
       "error_niveles_pct": -6.896036220516988,
-      "error_retornos_pct": -0.8671323627229555
+      "error_retornos_pct": -0.8671323627229555,
+      "level_previous": 63.329362544882905
     },
     {
       "fecha": "2026-02-04",
@@ -438,7 +475,8 @@
       "ret_vc_estimado": -0.02229065655422158,
       "vc_retornos": 67.46674378407101,
       "error_niveles_pct": -7.0183014728442465,
-      "error_retornos_pct": -0.4236864709470267
+      "error_retornos_pct": -0.4236864709470267,
+      "level_previous": 64.24630501590539
     },
     {
       "fecha": "2026-02-05",
@@ -454,7 +492,8 @@
       "ret_vc_estimado": -0.008243068867981752,
       "vc_retornos": 67.19530819870953,
       "error_niveles_pct": -5.985767259560126,
-      "error_retornos_pct": 1.0749937736156845
+      "error_retornos_pct": 1.0749937736156845,
+      "level_previous": 62.998641030319455
     },
     {
       "fecha": "2026-02-06",
@@ -470,7 +509,8 @@
       "ret_vc_estimado": 0.021538680261744967,
       "vc_retornos": 67.91255076486505,
       "error_niveles_pct": -6.279449574365814,
-      "error_retornos_pct": -0.3476847935010241
+      "error_retornos_pct": -0.3476847935010241,
+      "level_previous": 62.501268693702535
     },
     {
       "fecha": "2026-02-09",
@@ -486,7 +526,8 @@
       "ret_vc_estimado": 0.013620068134347052,
       "vc_retornos": 69.07769698156542,
       "error_niveles_pct": -7.017042288273356,
-      "error_retornos_pct": -0.6507058091350659
+      "error_retornos_pct": -0.6507058091350659,
+      "level_previous": 63.870082950936656
     },
     {
       "fecha": "2026-02-10",
@@ -502,7 +543,8 @@
       "ret_vc_estimado": -0.003628998169835154,
       "vc_retornos": 69.2778088724172,
       "error_niveles_pct": -6.468684949047098,
-      "error_retornos_pct": 0.49185205631812057
+      "error_retornos_pct": 0.49185205631812057,
+      "level_previous": 64.65117472219504
     },
     {
       "fecha": "2026-02-11",
@@ -518,7 +560,8 @@
       "ret_vc_estimado": 0.01473692774373861,
       "vc_retornos": 69.95467741665003,
       "error_niveles_pct": -6.142316304220186,
-      "error_retornos_pct": 0.2630539105110019
+      "error_retornos_pct": 0.2630539105110019,
+      "level_previous": 64.47930289964603
     },
     {
       "fecha": "2026-02-12",
@@ -534,7 +577,8 @@
       "ret_vc_estimado": -0.01703349942370053,
       "vc_retornos": 68.58269499806212,
       "error_niveles_pct": -5.5230945900836215,
-      "error_retornos_pct": 0.4432897247111045
+      "error_retornos_pct": 0.4432897247111045,
+      "level_previous": 65.48557748772033
     },
     {
       "fecha": "2026-02-13",
@@ -550,7 +594,8 @@
       "ret_vc_estimado": 0.001217331935315582,
       "vc_retornos": 68.36313614487277,
       "error_niveles_pct": -6.119240245306634,
-      "error_retornos_pct": -0.7304961608042393
+      "error_retornos_pct": -0.7304961608042393,
+      "level_previous": 64.5088467915341
     },
     {
       "fecha": "2026-02-17",
@@ -566,7 +611,8 @@
       "ret_vc_estimado": -0.008595812107202332,
       "vc_retornos": 68.27424017480759,
       "error_niveles_pct": -5.6874545505763425,
-      "error_retornos_pct": 0.4036840296025579
+      "error_retornos_pct": 0.4036840296025579,
+      "level_previous": 64.652112806875
     },
     {
       "fecha": "2026-02-18",
@@ -582,7 +628,8 @@
       "ret_vc_estimado": 0.008821047381823852,
       "vc_retornos": 68.59956499408962,
       "error_niveles_pct": -6.1853422942913845,
-      "error_retornos_pct": -0.4175953735521376
+      "error_retornos_pct": -0.4175953735521376,
+      "level_previous": 64.13228201480065
     },
     {
       "fecha": "2026-02-19",
@@ -598,7 +645,8 @@
       "ret_vc_estimado": 0.0006586295824787281,
       "vc_retornos": 68.9326060707603,
       "error_niveles_pct": -6.552012970672871,
-      "error_retornos_pct": -0.33885983112026397
+      "error_retornos_pct": -0.33885983112026397,
+      "level_previous": 64.62632362436246
     },
     {
       "fecha": "2026-02-20",
@@ -614,7 +662,8 @@
       "ret_vc_estimado": 0.015274469547515669,
       "vc_retornos": 70.22347420913087,
       "error_niveles_pct": -6.060874480086619,
-      "error_retornos_pct": 0.3267127476437537
+      "error_retornos_pct": 0.3267127476437537,
+      "level_previous": 64.63515535827261
     },
     {
       "fecha": "2026-02-23",
@@ -630,7 +679,8 @@
       "ret_vc_estimado": -0.004326200280794941,
       "vc_retornos": 69.69198080989756,
       "error_niveles_pct": -7.35985494105782,
-      "error_retornos_pct": -1.1891902238845176
+      "error_retornos_pct": -1.1891902238845176,
+      "level_previous": 65.75249579609967
     },
     {
       "fecha": "2026-02-24",
@@ -646,7 +696,8 @@
       "ret_vc_estimado": 0.013570486820288056,
       "vc_retornos": 71.48786157810902,
       "error_niveles_pct": -7.176928378007485,
-      "error_retornos_pct": 0.03380006326374474
+      "error_retornos_pct": 0.03380006326374474,
+      "level_previous": 65.33976622904403
     },
     {
       "fecha": "2026-02-25",
@@ -662,7 +713,8 @@
       "ret_vc_estimado": 0.012762646401688105,
       "vc_retornos": 72.37577282044231,
       "error_niveles_pct": -6.749902565855892,
-      "error_retornos_pct": 0.5028066949952947
+      "error_retornos_pct": 0.5028066949952947,
+      "level_previous": 66.33480774669474
     },
     {
       "fecha": "2026-02-26",
@@ -678,7 +730,8 @@
       "ret_vc_estimado": -0.006458326539840488,
       "vc_retornos": 71.54859531855777,
       "error_niveles_pct": -7.195217374221352,
-      "error_retornos_pct": -0.6025632331288056
+      "error_retornos_pct": -0.6025632331288056,
+      "level_previous": 67.15282974991587
     },
     {
       "fecha": "2026-02-27",
@@ -694,7 +747,8 @@
       "ret_vc_estimado": 0.0044067148409235105,
       "vc_retornos": 72.2995400212848,
       "error_niveles_pct": -7.133711872659032,
-      "error_retornos_pct": 0.22194717145957998
+      "error_retornos_pct": 0.22194717145957998,
+      "level_previous": 66.80304896888109
     },
     {
       "fecha": "2026-03-02",
@@ -710,7 +764,8 @@
       "ret_vc_estimado": -0.008857648522354976,
       "vc_retornos": 71.50044289685768,
       "error_niveles_pct": -8.043620419833363,
-      "error_retornos_pct": -0.7904467380208113
+      "error_retornos_pct": -0.7904467380208113,
+      "level_previous": 66.99320961709341
     },
     {
       "fecha": "2026-03-03",
@@ -726,7 +781,8 @@
       "ret_vc_estimado": -0.04421183417262436,
       "vc_retornos": 68.88376665881307,
       "error_niveles_pct": -8.708664486763674,
-      "error_retornos_pct": -0.5309170054069612
+      "error_retornos_pct": -0.5309170054069612,
+      "level_previous": 66.27307200760504
     },
     {
       "fecha": "2026-03-04",
@@ -742,7 +798,8 @@
       "ret_vc_estimado": 0.012569734748930498,
       "vc_retornos": 70.12190646013399,
       "error_niveles_pct": -8.278793603814972,
-      "error_retornos_pct": 0.5445308468872367
+      "error_retornos_pct": 0.5445308468872367,
+      "level_previous": 63.220559234541426
     },
     {
       "fecha": "2026-03-05",
@@ -758,7 +815,8 @@
       "ret_vc_estimado": -0.02318171875023684,
       "vc_retornos": 68.12539634866208,
       "error_niveles_pct": -7.929866817137354,
-      "error_retornos_pct": 0.42928933426054083
+      "error_retornos_pct": 0.42928933426054083,
+      "level_previous": 63.968331257304264
     },
     {
       "fecha": "2026-03-06",
@@ -774,7 +832,8 @@
       "ret_vc_estimado": -0.007437680703491076,
       "vc_retornos": 67.3296623435873,
       "error_niveles_pct": -8.077163366843054,
-      "error_retornos_pct": -0.0489457651810743
+      "error_retornos_pct": -0.0489457651810743,
+      "level_previous": 62.455030365497954
     },
     {
       "fecha": "2026-03-09",
@@ -790,7 +849,8 @@
       "ret_vc_estimado": 0.014585223389269078,
       "vc_retornos": 68.34513255768697,
       "error_niveles_pct": -7.539508150721574,
-      "error_retornos_pct": 0.5562480092464739
+      "error_retornos_pct": 0.5562480092464739,
+      "level_previous": 61.921643543997256
     },
     {
       "fecha": "2026-03-10",
@@ -806,7 +866,8 @@
       "ret_vc_estimado": 0.012015751174147167,
       "vc_retornos": 68.78374246631017,
       "error_niveles_pct": -7.4641427705825265,
-      "error_retornos_pct": 0.41949247624191166
+      "error_retornos_pct": 0.41949247624191166,
+      "level_previous": 62.842684536189104
     },
     {
       "fecha": "2026-03-11",
@@ -822,7 +883,8 @@
       "ret_vc_estimado": -0.001068952690764734,
       "vc_retornos": 68.42318578335374,
       "error_niveles_pct": -6.675441969449148,
-      "error_retornos_pct": 0.7342808552925462
+      "error_retornos_pct": 0.7342808552925462,
+      "level_previous": 63.38373572315528
     },
     {
       "fecha": "2026-03-12",
@@ -838,7 +900,8 @@
       "ret_vc_estimado": -0.028770185672675808,
       "vc_retornos": 65.97023124582039,
       "error_niveles_pct": -7.704517031127911,
-      "error_retornos_pct": -0.934200510655181
+      "error_retornos_pct": -0.934200510655181,
+      "level_previous": 63.39017381229722
     },
     {
       "fecha": "2026-03-13",
@@ -854,7 +917,8 @@
       "ret_vc_estimado": -0.006910323018899304,
       "vc_retornos": 66.13216263936454,
       "error_niveles_pct": -6.78698628883454,
-      "error_retornos_pct": 0.9574397647120092
+      "error_retornos_pct": 0.9574397647120092,
+      "level_previous": 61.461719238999876
     },
     {
       "fecha": "2026-03-16",
@@ -870,7 +934,8 @@
       "ret_vc_estimado": 0.020567963787745443,
       "vc_retornos": 66.85229609925896,
       "error_niveles_pct": -5.724048974010021,
-      "error_retornos_pct": 1.0000889257622658
+      "error_retornos_pct": 1.0000889257622658,
+      "level_previous": 61.05917698803181
     },
     {
       "fecha": "2026-03-17",
@@ -886,7 +951,8 @@
       "ret_vc_estimado": 0.0061374486877014064,
       "vc_retornos": 66.59657367793308,
       "error_niveles_pct": -5.235761757264923,
-      "error_retornos_pct": 0.4622595040317812
+      "error_retornos_pct": 0.4622595040317812,
+      "level_previous": 62.40156677150324
     },
     {
       "fecha": "2026-03-18",
@@ -902,7 +968,8 @@
       "ret_vc_estimado": -0.022263958565253632,
       "vc_retornos": 64.81426024303838,
       "error_niveles_pct": -5.207061843974293,
-      "error_retornos_pct": -0.05985553487870554
+      "error_retornos_pct": -0.05985553487870554,
+      "level_previous": 62.819347338213475
     },
     {
       "fecha": "2026-03-19",
@@ -918,7 +985,8 @@
       "ret_vc_estimado": -0.00845781617650689,
       "vc_retornos": 64.30456298441221,
       "error_niveles_pct": -4.038531922289456,
-      "error_retornos_pct": 0.9375806163659517
+      "error_retornos_pct": 0.9375806163659517,
+      "level_previous": 61.47613849999087
     },
     {
       "fecha": "2026-03-20",
@@ -934,7 +1002,8 @@
       "ret_vc_estimado": -0.026098628889413465,
       "vc_retornos": 62.04458406548328,
       "error_niveles_pct": -4.526462598841818,
-      "error_retornos_pct": -0.38519764128600587
+      "error_retornos_pct": -0.38519764128600587,
+      "level_previous": 61.134418225586806
     },
     {
       "fecha": "2026-03-23",
@@ -950,7 +1019,8 @@
       "ret_vc_estimado": 0.02448949379209316,
       "vc_retornos": 63.80981843731737,
       "error_niveles_pct": -4.273659052484346,
-      "error_retornos_pct": 0.0916072765242637
+      "error_retornos_pct": 0.0916072765242637,
+      "level_previous": 59.465217789462805
     },
     {
       "fecha": "2026-03-24",
@@ -966,7 +1036,8 @@
       "ret_vc_estimado": -0.006497918149519321,
       "vc_retornos": 63.337166007169174,
       "error_niveles_pct": -5.298834156556009,
-      "error_retornos_pct": -0.8335120432298226
+      "error_retornos_pct": -0.8335120432298226,
+      "level_previous": 61.02689927492416
     },
     {
       "fecha": "2026-03-25",
@@ -982,7 +1053,8 @@
       "ret_vc_estimado": 0.014743802589227018,
       "vc_retornos": 64.81120588576027,
       "error_niveles_pct": -5.459235376008131,
-      "error_retornos_pct": -0.08864137645225867
+      "error_retornos_pct": -0.08864137645225867,
+      "level_previous": 60.485185930083915
     },
     {
       "fecha": "2026-03-26",
@@ -998,7 +1070,8 @@
       "ret_vc_estimado": -0.02556150411173413,
       "vc_retornos": 63.21056469463354,
       "error_niveles_pct": -5.810021597035064,
-      "error_retornos_pct": -0.2718715094494062
+      "error_retornos_pct": -0.2718715094494062,
+      "level_previous": 61.32737103225236
     },
     {
       "fecha": "2026-03-27",
@@ -1014,7 +1087,8 @@
       "ret_vc_estimado": -0.002342812943276618,
       "vc_retornos": 63.234390457342634,
       "error_niveles_pct": -6.457963784635156,
-      "error_retornos_pct": -0.5953418518075626
+      "error_retornos_pct": -0.5953418518075626,
+      "level_previous": 59.700325410106174
     },
     {
       "fecha": "2026-03-30",
@@ -1030,7 +1104,8 @@
       "ret_vc_estimado": -0.006848821482188988,
       "vc_retornos": 63.17743109376332,
       "error_niveles_pct": -6.4549496688690144,
-      "error_retornos_pct": 0.0686329472621372
+      "error_retornos_pct": 0.0686329472621372,
+      "level_previous": 59.50499455869639
     },
     {
       "fecha": "2026-03-31",
@@ -1046,7 +1121,8 @@
       "ret_vc_estimado": 0.0332668387433743,
       "vc_retornos": 65.23437223388812,
       "error_niveles_pct": -6.323162196482047,
-      "error_retornos_pct": 0.08381796854657342
+      "error_retornos_pct": 0.08381796854657342,
+      "level_previous": 59.05882590174172
     },
     {
       "fecha": "2026-04-01",
@@ -1062,7 +1138,8 @@
       "ret_vc_estimado": 0.011789103195131382,
       "vc_retornos": 65.94815057991292,
       "error_niveles_pct": -7.045138819993091,
-      "error_retornos_pct": -0.7191509038574573
+      "error_retornos_pct": -0.7191509038574573,
+      "level_previous": 61.05831922687788
     },
     {
       "fecha": "2026-04-07",
@@ -1078,7 +1155,8 @@
       "ret_vc_estimado": -0.0008959512362543206,
       "vc_retornos": 66.36633837515419,
       "error_niveles_pct": -6.267149568211883,
-      "error_retornos_pct": 0.7146731998279421
+      "error_retornos_pct": 0.7146731998279421,
+      "level_previous": 61.746059164920865
     },
     {
       "fecha": "2026-04-08",
@@ -1094,7 +1172,8 @@
       "ret_vc_estimado": 0.042824575843870574,
       "vc_retornos": 68.7173442235815,
       "error_niveles_pct": -5.308409318965401,
-      "error_retornos_pct": 0.7832196065408414
+      "error_retornos_pct": 0.7832196065408414,
+      "level_previous": 61.76563822315411
     },
     {
       "fecha": "2026-04-09",
@@ -1110,7 +1189,8 @@
       "ret_vc_estimado": -0.0004707753781278606,
       "vc_retornos": 68.15122007216868,
       "error_niveles_pct": -5.370543617911149,
-      "error_retornos_pct": -0.02709800660626316
+      "error_retornos_pct": -0.02709800660626316,
+      "level_previous": 64.56386943491569
     },
     {
       "fecha": "2026-04-10",
@@ -1126,7 +1206,8 @@
       "ret_vc_estimado": 0.0020391707663872157,
       "vc_retornos": 68.30870234450744,
       "error_niveles_pct": -5.811593396631565,
-      "error_retornos_pct": -0.5186757910874862
+      "error_retornos_pct": -0.5186757910874862,
+      "level_previous": 64.50860961935051
     },
     {
       "fecha": "2026-04-13",
@@ -1142,7 +1223,8 @@
       "ret_vc_estimado": 0.008185054078302553,
       "vc_retornos": 69.22687581298405,
       "error_niveles_pct": -5.605762710503415,
-      "error_retornos_pct": 0.17751946874946523
+      "error_retornos_pct": 0.17751946874946523,
+      "level_previous": 64.67432839415825
     },
     {
       "fecha": "2026-04-14",
@@ -1158,7 +1240,8 @@
       "ret_vc_estimado": 0.008736524458048506,
       "vc_retornos": 69.70793295442154,
       "error_niveles_pct": -5.578565319612306,
-      "error_retornos_pct": -0.1787855769251001
+      "error_retornos_pct": -0.1787855769251001,
+      "level_previous": 65.23038479047
     },
     {
       "fecha": "2026-04-15",
@@ -1174,7 +1257,8 @@
       "ret_vc_estimado": -0.014477809595404723,
       "vc_retornos": 68.82175815117877,
       "error_niveles_pct": -5.251421826852631,
-      "error_retornos_pct": 0.024306144672281427
+      "error_retornos_pct": 0.024306144672281427,
+      "level_previous": 65.9371164356348
     },
     {
       "fecha": "2026-04-16",
@@ -1190,7 +1274,8 @@
       "ret_vc_estimado": 0.012488423782127429,
       "vc_retornos": 69.66430072668221,
       "error_niveles_pct": -5.328184745197062,
-      "error_retornos_pct": 0.24490901868692294
+      "error_retornos_pct": 0.24490901868692294,
+      "level_previous": 65.19179171079637
     },
     {
       "fecha": "2026-04-17",
@@ -1206,7 +1291,8 @@
       "ret_vc_estimado": 0.007385495283581232,
       "vc_retornos": 70.00735177289741,
       "error_niveles_pct": -5.141136530319179,
-      "error_retornos_pct": -0.12066443277737315
+      "error_retornos_pct": -0.12066443277737315,
+      "level_previous": 65.79132918382973
     },
     {
       "fecha": "2026-04-20",
@@ -1222,7 +1308,8 @@
       "ret_vc_estimado": -0.005881375088719187,
       "vc_retornos": 69.67969088191678,
       "error_niveles_pct": -5.32590355400947,
-      "error_retornos_pct": -0.12052847879491235
+      "error_retornos_pct": -0.12052847879491235,
+      "level_previous": 66.48840609506927
     },
     {
       "fecha": "2026-04-21",
@@ -1238,7 +1325,8 @@
       "ret_vc_estimado": -0.014228878527952724,
       "vc_retornos": 68.77111580422181,
       "error_niveles_pct": -4.495492046186122,
-      "error_retornos_pct": 0.8155068208497207
+      "error_retornos_pct": 0.8155068208497207,
+      "level_previous": 66.0482246692789
     },
     {
       "fecha": "2026-04-22",
@@ -1254,7 +1342,8 @@
       "ret_vc_estimado": 0.01428324890584288,
       "vc_retornos": 69.189148543129,
       "error_niveles_pct": -4.607410966573166,
-      "error_retornos_pct": -0.26908659391513545
+      "error_retornos_pct": -0.26908659391513545,
+      "level_previous": 65.14822752404827
     },
     {
       "fecha": "2026-04-23",
@@ -1270,7 +1359,8 @@
       "ret_vc_estimado": -0.012128424328971252,
       "vc_retornos": 68.5344101004368,
       "error_niveles_pct": -4.651597375596916,
-      "error_retornos_pct": -0.014435334352724816
+      "error_retornos_pct": -0.014435334352724816,
+      "level_previous": 66.17940001885849
     },
     {
       "fecha": "2026-04-24",
@@ -1286,7 +1376,8 @@
       "ret_vc_estimado": 0.01797429988468511,
       "vc_retornos": 69.77634058806503,
       "error_niveles_pct": -3.901201477151617,
-      "error_retornos_pct": 0.6897239670768496
+      "error_retornos_pct": 0.6897239670768496,
+      "level_previous": 65.35589962145364
     },
     {
       "fecha": "2026-04-27",
@@ -1302,7 +1393,8 @@
       "ret_vc_estimado": -0.004281705330850553,
       "vc_retornos": 69.00165788647845,
       "error_niveles_pct": -3.5789848304501826,
-      "error_retornos_pct": 0.15179263145643773
+      "error_retornos_pct": 0.15179263145643773,
+      "level_previous": 66.59490394498076
     },
     {
       "fecha": "2026-04-28",
@@ -1318,7 +1410,8 @@
       "ret_vc_estimado": -0.013103307773177583,
       "vc_retornos": 67.99429759277602,
       "error_niveles_pct": -3.1063540410228296,
-      "error_retornos_pct": 0.3872225834610221
+      "error_retornos_pct": 0.3872225834610221,
+      "level_previous": 66.43126125838845
     },
     {
       "fecha": "2026-04-29",
@@ -1334,7 +1427,8 @@
       "ret_vc_estimado": -0.0027534958755429675,
       "vc_retornos": 67.54552405154918,
       "error_niveles_pct": -2.492666159099055,
-      "error_retornos_pct": 0.7284603537834444
+      "error_retornos_pct": 0.7284603537834444,
+      "level_previous": 65.6280274385158
     },
     {
       "fecha": "2026-04-30",
@@ -1350,7 +1444,8 @@
       "ret_vc_estimado": 0.01748457342987992,
       "vc_retornos": 68.22950384161885,
       "error_niveles_pct": -2.424802870335052,
-      "error_retornos_pct": 0.012294494815456858
+      "error_retornos_pct": 0.012294494815456858,
+      "level_previous": 65.38553195413382
     },
     {
       "fecha": "2026-05-05",
@@ -1366,7 +1461,8 @@
       "ret_vc_estimado": 0.017309577937917778,
       "vc_retornos": 69.40199513133756,
       "error_niveles_pct": -0.16341506261957628,
-      "error_retornos_pct": 2.0622234301163056
+      "error_retornos_pct": 2.0622234301163056,
+      "level_previous": 66.56688881135818
     },
     {
       "fecha": "2026-05-06",
@@ -1382,7 +1478,8 @@
       "ret_vc_estimado": 0.030019100575290784,
       "vc_retornos": 70.04097912119096,
       "error_niveles_pct": 0.0897738727888564,
-      "error_retornos_pct": 0.30348715935608617
+      "error_retornos_pct": 0.30348715935608617,
+      "level_previous": 67.88856786465904
     },
     {
       "fecha": "2026-05-07",
@@ -1398,7 +1495,8 @@
       "ret_vc_estimado": -0.0074081945047145435,
       "vc_retornos": 69.31174966440402,
       "error_niveles_pct": -0.37383215418533844,
-      "error_retornos_pct": -0.27628574904514647
+      "error_retornos_pct": -0.27628574904514647,
+      "level_previous": 69.89174514871107
     },
     {
       "fecha": "2026-05-08",
@@ -1414,7 +1512,8 @@
       "ret_vc_estimado": 0.023484055982725304,
       "vc_retornos": 71.13600933000176,
       "error_niveles_pct": 0.6397108353536352,
-      "error_retornos_pct": 1.0601733454821627
+      "error_retornos_pct": 1.0601733454821627,
+      "level_previous": 69.24395122684558
     },
     {
       "fecha": "2026-05-11",
@@ -1430,7 +1529,8 @@
       "ret_vc_estimado": 0.003418990874430642,
       "vc_retornos": 70.6304178330755,
       "error_niveles_pct": -0.5871905150778178,
-      "error_retornos_pct": -1.036989833970381
+      "error_retornos_pct": -1.036989833970381,
+      "level_previous": 70.84004679547127
     },
     {
       "fecha": "2026-05-12",
@@ -1446,7 +1546,8 @@
       "ret_vc_estimado": -0.017124653118991664,
       "vc_retornos": 70.14832745241644,
       "error_niveles_pct": -1.9359846998840524,
-      "error_retornos_pct": -0.9384222470912196
+      "error_retornos_pct": -0.9384222470912196,
+      "level_previous": 70.95144195896975
     },
     {
       "fecha": "2026-05-13",
@@ -1462,7 +1563,8 @@
       "ret_vc_estimado": 0.014405002948611792,
       "vc_retornos": 71.8329103274546,
       "error_niveles_pct": -0.8706107806137786,
-      "error_retornos_pct": 1.0527416732792894
+      "error_retornos_pct": 1.0527416732792894,
+      "level_previous": 69.4419250390883
     },
     {
       "fecha": "2026-05-14",
@@ -1478,7 +1580,8 @@
       "ret_vc_estimado": -0.0005673528561128501,
       "vc_retornos": 71.04424336425595,
       "error_niveles_pct": -0.2267067688623725,
-      "error_retornos_pct": 0.2782675188072403
+      "error_retornos_pct": 0.2782675188072403,
+      "level_previous": 70.46570344062629
     },
     {
       "fecha": "2026-05-15",
@@ -1494,7 +1597,8 @@
       "ret_vc_estimado": -0.029389502427026915,
       "vc_retornos": 68.76493791493064,
       "error_niveles_pct": 0.1144556982377809,
-      "error_retornos_pct": 0.41770372933513933
+      "error_retornos_pct": 0.41770372933513933,
+      "level_previous": 70.68648373125109
     },
     {
       "fecha": "2026-05-18",
@@ -1510,7 +1614,8 @@
       "ret_vc_estimado": -0.005734802495053865,
       "vc_retornos": 68.08618603915626,
       "error_niveles_pct": 0.4267744402620455,
-      "error_retornos_pct": 0.1516093160327303
+      "error_retornos_pct": 0.1516093160327303,
+      "level_previous": 68.557277001996
     },
     {
       "fecha": "2026-05-19",
@@ -1526,7 +1631,8 @@
       "ret_vc_estimado": -0.006171074321120508,
       "vc_retornos": 67.56358843056024,
       "error_niveles_pct": 0.8386620678930257,
-      "error_retornos_pct": 0.6488443316202686
+      "error_retornos_pct": 0.6488443316202686,
+      "level_previous": 68.27325186832977
     },
     {
       "fecha": "2026-05-20",
@@ -1542,7 +1648,8 @@
       "ret_vc_estimado": 0.02076345788985753,
       "vc_retornos": 68.521842065661,
       "error_niveles_pct": 0.9187225432767177,
-      "error_retornos_pct": 0.0870330135331443
+      "error_retornos_pct": 0.0870330135331443,
+      "level_previous": 67.6910093413071
     },
     {
       "fecha": "2026-05-21",
@@ -1558,7 +1665,8 @@
       "ret_vc_estimado": 0.008540069708908549,
       "vc_retornos": 69.04692974977124,
       "error_niveles_pct": 1.2301168175016697,
-      "error_retornos_pct": 0.20196397031853053
+      "error_retornos_pct": 0.20196397031853053,
+      "level_previous": 69.09123549145122
     },
     {
       "fecha": "2026-05-22",
@@ -1574,7 +1682,8 @@
       "ret_vc_estimado": -0.003838600499459241,
       "vc_retornos": 68.64325153459264,
       "error_niveles_pct": 1.332454986895737,
-      "error_retornos_pct": -0.019825498563097455
+      "error_retornos_pct": -0.019825498563097455,
+      "level_previous": 69.75540685539474
     },
     {
       "fecha": "2026-05-27",
@@ -1590,7 +1699,8 @@
       "ret_vc_estimado": 0.0341053348215797,
       "vc_retornos": 70.99842840382485,
       "error_niveles_pct": 2.757631073828404,
-      "error_retornos_pct": 1.215465413424277
+      "error_retornos_pct": 1.215465413424277,
+      "level_previous": 69.57168489622212
     },
     {
       "fecha": "2026-05-28",
@@ -1606,7 +1716,8 @@
       "ret_vc_estimado": 0.0037680783580845306,
       "vc_retornos": 70.41014508430968,
       "error_niveles_pct": 2.4523811825483577,
-      "error_retornos_pct": -0.3687638853714148
+      "error_retornos_pct": -0.3687638853714148,
+      "level_previous": 72.08019330783247
     },
     {
       "fecha": "2026-05-29",
@@ -1622,7 +1733,8 @@
       "ret_vc_estimado": 0.002291570619791112,
       "vc_retornos": 70.83270032194078,
       "error_niveles_pct": 1.902022829492367,
-      "error_retornos_pct": -0.452218755991074
+      "error_retornos_pct": -0.452218755991074,
+      "level_previous": 72.40386955549438
     },
     {
       "fecha": "2026-06-01",
@@ -1638,7 +1750,8 @@
       "ret_vc_estimado": 0.012198270729185653,
       "vc_retornos": 72.02243573988447,
       "error_niveles_pct": 3.441018114347605,
-      "error_retornos_pct": 1.229165178524294
+      "error_retornos_pct": 1.229165178524294,
+      "level_previous": 72.50784854348927
     },
     {
       "fecha": "2026-06-02",
@@ -1654,7 +1767,8 @@
       "ret_vc_estimado": 0.009548029856152648,
       "vc_retornos": 71.82723277270206,
       "error_niveles_pct": 2.9826107483874598,
-      "error_retornos_pct": -0.24337225526549489
+      "error_retornos_pct": -0.24337225526549489,
+      "level_previous": 73.59612288484381
     },
     {
       "fecha": "2026-06-03",
@@ -1670,7 +1784,8 @@
       "ret_vc_estimado": -0.011347755609357798,
       "vc_retornos": 71.18540040348272,
       "error_niveles_pct": 3.165545271051884,
-      "error_retornos_pct": 0.11315177126907106
+      "error_retornos_pct": 0.11315177126907106,
+      "level_previous": 74.15002011388091
     },
     {
       "fecha": "2026-06-04",
@@ -1686,7 +1801,8 @@
       "ret_vc_estimado": -0.012283234724038127,
       "vc_retornos": 70.23154518403673,
       "error_niveles_pct": 2.824938625212492,
-      "error_retornos_pct": -0.3899864169470413
+      "error_retornos_pct": -0.3899864169470413,
+      "level_previous": 73.35580308911054
     },
     {
       "fecha": "2026-06-05",
@@ -1702,7 +1818,8 @@
       "ret_vc_estimado": -0.061726638047678875,
       "vc_retornos": 66.15438111549831,
       "error_niveles_pct": 1.320613053668307,
-      "error_retornos_pct": -1.3051712211841204
+      "error_retornos_pct": -1.3051712211841204,
+      "level_previous": 72.4982766625287
     },
     {
       "fecha": "2026-06-08",
@@ -1718,7 +1835,8 @@
       "ret_vc_estimado": 0.01679876760574488,
       "vc_retornos": 68.15523571220535,
       "error_niveles_pct": 3.0551366168314553,
-      "error_retornos_pct": 1.5717368453660008
+      "error_retornos_pct": 1.5717368453660008,
+      "level_previous": 67.9144240254968
     },
     {
       "fecha": "2026-06-09",
@@ -1734,7 +1852,8 @@
       "ret_vc_estimado": 0.0167051213221215,
       "vc_retornos": 68.22151451344106,
       "error_niveles_pct": 2.5453005497694026,
-      "error_retornos_pct": 0.13796570140776065
+      "error_retornos_pct": 0.13796570140776065,
+      "level_previous": 69.15060572575132
     },
     {
       "fecha": "2026-06-10",
@@ -1750,7 +1869,8 @@
       "ret_vc_estimado": -0.013358217831623182,
       "vc_retornos": 67.21745962213113,
       "error_niveles_pct": 2.317128300234561,
-      "error_retornos_pct": -0.006928341558898321
+      "error_retornos_pct": -0.006928341558898321,
+      "level_previous": 69.86157208946497
     },
     {
       "fecha": "2026-06-11",
@@ -1766,7 +1886,8 @@
       "ret_vc_estimado": 0.045815117718426446,
       "vc_retornos": 70.30190620363685,
       "error_niveles_pct": 2.646043111897911,
-      "error_retornos_pct": 0.3120638008932586
+      "error_retornos_pct": 0.3120638008932586,
+      "level_previous": 68.7797396970238
     },
     {
       "fecha": "2026-06-12",
@@ -1782,7 +1903,8 @@
       "ret_vc_estimado": 0.007764781282802086,
       "vc_retornos": 70.62738263435197,
       "error_niveles_pct": 1.9575942327028528,
-      "error_retornos_pct": -0.5718247928470643
+      "error_retornos_pct": -0.5718247928470643,
+      "level_previous": 71.93763363647246
     },
     {
       "fecha": "2026-06-15",
@@ -1798,7 +1920,8 @@
       "ret_vc_estimado": 0.02333896130480847,
       "vc_retornos": 72.6914199462402,
       "error_niveles_pct": 1.4901518181870355,
-      "error_retornos_pct": -0.6645457903677099
+      "error_retornos_pct": -0.6645457903677099,
+      "level_previous": 72.42411927351813
     },
     {
       "fecha": "2026-06-16",
@@ -1814,7 +1937,8 @@
       "ret_vc_estimado": -0.011988819984094286,
       "vc_retornos": 72.30040489526684,
       "error_niveles_pct": 1.033574914504709,
-      "error_retornos_pct": -0.3907626519302876
+      "error_retornos_pct": -0.3907626519302876,
+      "level_previous": 74.2681785161469
     },
     {
       "fecha": "2026-06-17",
@@ -1830,7 +1954,8 @@
       "ret_vc_estimado": 0.004420344922696721,
       "vc_retornos": 72.9048826758855,
       "error_niveles_pct": 1.3423696601718937,
-      "error_retornos_pct": 0.4167568303097502
+      "error_retornos_pct": 0.4167568303097502,
+      "level_previous": 73.33424659009822
     },
     {
       "fecha": "2026-06-18",
@@ -1846,7 +1971,8 @@
       "ret_vc_estimado": 0.023033137011615173,
       "vc_retornos": 74.27456649831024,
       "error_niveles_pct": 3.9869127397425874,
-      "error_retornos_pct": 2.287265959134821
+      "error_retornos_pct": 2.287265959134821,
+      "level_previous": 73.57689894980707
     },
     {
       "fecha": "2026-06-23",
@@ -1862,7 +1988,8 @@
       "ret_vc_estimado": -0.043682326975946734,
       "vc_retornos": 69.44176279666313,
       "error_niveles_pct": 1.530922619067554,
-      "error_retornos_pct": -2.139649566495261
+      "error_retornos_pct": -2.139649566495261,
+      "level_previous": 75.50874288034713
     },
     {
       "fecha": "2026-06-24",
@@ -1878,7 +2005,8 @@
       "ret_vc_estimado": -0.005047313309385022,
       "vc_retornos": 70.60190174775563,
       "error_niveles_pct": 1.5357443341383004,
-      "error_retornos_pct": -0.23078647415741838
+      "error_retornos_pct": -0.23078647415741838,
+      "level_previous": 72.04640299985837
     },
     {
       "fecha": "2026-06-25",
@@ -1894,7 +2022,8 @@
       "ret_vc_estimado": 0.013498515073503978,
       "vc_retornos": 71.72044366590235,
       "error_niveles_pct": 1.8660585498700089,
-      "error_retornos_pct": 0.33752310723724754
+      "error_retornos_pct": 0.33752310723724754,
+      "level_previous": 71.85199113058285
     },
     {
       "fecha": "2026-06-26",
@@ -1910,7 +2039,8 @@
       "ret_vc_estimado": -0.009702458041552904,
       "vc_retornos": 70.78566110766336,
       "error_niveles_pct": 1.297401581203772,
-      "error_retornos_pct": -0.5044860965290998
+      "error_retornos_pct": -0.5044860965290998,
+      "level_previous": 72.81302834120385
     },
     {
       "fecha": "2026-07-01",
@@ -1926,7 +2056,8 @@
       "ret_vc_estimado": -0.005291973886454359,
       "vc_retornos": 70.76808036376192,
       "error_niveles_pct": 0.9008455002298632,
-      "error_retornos_pct": -0.21791750991851933
+      "error_retornos_pct": -0.21791750991851933,
+      "level_previous": 72.06760644877511
     },
     {
       "fecha": "2026-07-02",
@@ -1942,7 +2073,8 @@
       "ret_vc_estimado": -0.012210206953744559,
       "vc_retornos": 70.0566531709235,
       "error_niveles_pct": 0.6012726446907868,
-      "error_retornos_pct": -0.39695391866508833
+      "error_retornos_pct": -0.39695391866508833,
+      "level_previous": 71.56153654982674
     },
     {
       "fecha": "2026-07-06",
@@ -1958,7 +2090,8 @@
       "ret_vc_estimado": 0.019935958108467235,
       "vc_retornos": 71.73806674086087,
       "error_niveles_pct": 1.3136610246538893,
-      "error_retornos_pct": 0.5622687503804125
+      "error_retornos_pct": 0.5622687503804125,
+      "level_previous": 70.75876435011293
     },
     {
       "fecha": "2026-07-07",
@@ -1974,7 +2107,8 @@
       "ret_vc_estimado": -0.02468619001971706,
       "vc_retornos": 69.575923517919,
       "error_niveles_pct": 0.710973262448622,
-      "error_retornos_pct": -0.5138184408779001
+      "error_retornos_pct": -0.5138184408779001,
+      "level_previous": 72.27408715677052
     },
     {
       "fecha": "2026-07-08",
@@ -1990,7 +2124,8 @@
       "ret_vc_estimado": 0.004022636799022759,
       "vc_retornos": 70.21658796571126,
       "error_niveles_pct": 1.224113205640931,
-      "error_retornos_pct": 0.5779539418811597
+      "error_retornos_pct": 0.5779539418811597,
+      "level_previous": 70.43248482664092
     },
     {
       "fecha": "2026-07-09",
@@ -2006,7 +2141,8 @@
       "ret_vc_estimado": 0.014991161953513934,
       "vc_retornos": 70.85967989457332,
       "error_niveles_pct": 0.8482458937533854,
-      "error_retornos_pct": -0.16844292280014939
+      "error_retornos_pct": -0.16844292280014939,
+      "level_previous": 70.66769178126376
     },
     {
       "fecha": "2026-07-10",
@@ -2022,7 +2158,8 @@
       "ret_vc_estimado": 0.00463981635436744,
       "vc_retornos": 71.30857003578868,
       "error_niveles_pct": 1.1475560218135339,
-      "error_retornos_pct": 0.3462832883165179
+      "error_retornos_pct": 0.3462832883165179,
+      "level_previous": 71.58131788362789
     },
     {
       "fecha": "2026-07-13",
@@ -2038,7 +2175,8 @@
       "ret_vc_estimado": -0.028344683944402024,
       "vc_retornos": 69.04824860978606,
       "error_niveles_pct": 0.3914680601300846,
-      "error_retornos_pct": -0.5416315896656809
+      "error_retornos_pct": -0.5416315896656809,
+      "level_previous": 71.87797441193455
     },
     {
       "fecha": "2026-07-14",
@@ -2054,7 +2192,8 @@
       "ret_vc_estimado": 0.01860957763890599,
       "vc_retornos": 70.71622878725236,
       "error_niveles_pct": 0.6055418206703855,
-      "error_retornos_pct": 0.3004147512163158
+      "error_retornos_pct": 0.3004147512163158,
+      "level_previous": 69.69604625242371
     },
     {
       "fecha": "2026-07-15",
@@ -2070,7 +2209,8 @@
       "ret_vc_estimado": -0.004109925346875586,
       "vc_retornos": 70.21465518443446,
       "error_niveles_pct": 1.0270313305073664,
-      "error_retornos_pct": 0.43853696727127467
+      "error_retornos_pct": 0.43853696727127467,
+      "level_previous": 70.93135686729289
     },
     {
       "fecha": "2026-07-16",
@@ -2086,7 +2226,8 @@
       "ret_vc_estimado": -0.021437293383902118,
       "vc_retornos": 68.4094423276852,
       "error_niveles_pct": 1.001373321150023,
-      "error_retornos_pct": 0.00849286425135265
+      "error_retornos_pct": 0.00849286425135265,
+      "level_previous": 70.62606030880491
     },
     {
       "fecha": "2026-07-17",
@@ -2102,7 +2243,8 @@
       "ret_vc_estimado": -0.01054613224412837,
       "vc_retornos": 67.6822391414578,
       "error_niveles_pct": 0.2121293846959249,
-      "error_retornos_pct": -0.7806682584737379
+      "error_retornos_pct": -0.7806682584737379,
+      "level_previous": 69.088608630558
     },
     {
       "fecha": "2026-07-20",
@@ -2118,7 +2260,8 @@
       "ret_vc_estimado": 0.003430613153675377,
       "vc_retornos": 68.44878868792307,
       "error_niveles_pct": 0.6252630229929279,
-      "error_retornos_pct": 0.5655552660084107
+      "error_retornos_pct": 0.5655552660084107,
+      "level_previous": 68.35947377229701
     },
     {
       "fecha": "2026-07-21",
@@ -2134,7 +2277,8 @@
       "ret_vc_estimado": 0.026604224955471403,
       "vc_retornos": 69.87463597673546,
       "error_niveles_pct": 0.5196077657685372,
-      "error_retornos_pct": -0.21030111780201421
+      "error_retornos_pct": -0.21030111780201421,
+      "level_previous": 68.48942808607538
     },
     {
       "fecha": "2026-07-22",
@@ -2150,7 +2294,8 @@
       "ret_vc_estimado": -0.00132161388598454,
       "vc_retornos": 69.92935089415259,
       "error_niveles_pct": 0.2198766520280504,
-      "error_retornos_pct": -0.24294955415652408
+      "error_retornos_pct": -0.24294955415652408,
+      "level_previous": 70.3857319927269
     },
     {
       "fecha": "2026-07-23",
@@ -2166,7 +2311,8 @@
       "ret_vc_estimado": -0.0055772609247393716,
       "vc_retornos": 69.70869361827218,
       "error_niveles_pct": 0.2222357017271026,
-      "error_retornos_pct": 0.04584932493278959
+      "error_retornos_pct": 0.04584932493278959,
+      "level_previous": 70.25379048043388
     },
     {
       "fecha": "2026-07-24",
@@ -2182,7 +2328,8 @@
       "ret_vc_estimado": -0.02435877244871781,
       "vc_retornos": 67.97950726755249,
       "error_niveles_pct": -0.21066690681256217,
-      "error_retornos_pct": -0.5604624869685715
+      "error_retornos_pct": -0.5604624869685715,
+      "level_previous": 69.83159390830278
     },
     {
       "fecha": "2026-07-27",
@@ -2198,7 +2345,8 @@
       "ret_vc_estimado": 0.002425694029058917,
       "vc_retornos": 68.52848118234614,
       "error_niveles_pct": 0.1551571571948962,
-      "error_retornos_pct": 0.42233529684156945
+      "error_retornos_pct": 0.42233529684156945,
+      "level_previous": 68.21863681077123
     },
     {
       "fecha": "2026-07-28",
@@ -2214,7 +2362,8 @@
       "ret_vc_estimado": -0.01763018798428981,
       "vc_retornos": 67.03718946370772,
       "error_niveles_pct": 0.6488509299502621,
-      "error_retornos_pct": 0.561596404429765
+      "error_retornos_pct": 0.561596404429765,
+      "level_previous": 68.34615807602732
     },
     {
       "fecha": "2026-07-29",
@@ -2230,7 +2379,8 @@
       "ret_vc_estimado": -0.012751633497525531,
       "vc_retornos": 65.81275373433411,
       "error_niveles_pct": 0.9975542513058766,
-      "error_retornos_pct": 0.7495803166925885
+      "error_retornos_pct": 0.7495803166925885,
+      "level_previous": 67.09535578532575
     },
     {
       "fecha": "2026-07-30",
@@ -2246,7 +2396,8 @@
       "ret_vc_estimado": 0.033317287486394044,
       "vc_retornos": 67.49949325546199,
       "error_niveles_pct": 0.07571686732068539,
-      "error_retornos_pct": -1.1317892948025876
+      "error_retornos_pct": -1.1317892948025876,
+      "level_previous": 65.97473800702228
     },
     {
       "fecha": "2026-07-31",
@@ -2262,7 +2413,8 @@
       "ret_vc_estimado": -0.0001694399070571857,
       "vc_retornos": 68.26062256637015,
       "error_niveles_pct": 1.0034244016943417,
-      "error_retornos_pct": 0.7260653506200088
+      "error_retornos_pct": 0.7260653506200088,
+      "level_previous": 68.32388416397353
     },
     {
       "fecha": "2026-08-03",
@@ -2278,7 +2430,8 @@
       "ret_vc_estimado": 0.004084851963120707,
       "vc_retornos": 68.04540301051513,
       "error_niveles_pct": 0.9045601606482156,
-      "error_retornos_pct": -0.12894259705239497
+      "error_retornos_pct": -0.12894259705239497,
+      "level_previous": 68.44858485234695
     },
     {
       "fecha": "2026-08-04",
@@ -2294,7 +2447,8 @@
       "ret_vc_estimado": 0.025587304926182,
       "vc_retornos": 69.87660219176817,
       "error_niveles_pct": 1.1229990464057815,
-      "error_retornos_pct": 0.13248250675581552
+      "error_retornos_pct": 0.13248250675581552,
+      "level_previous": 68.74956208811935
     },
     {
       "fecha": "2026-08-05",
@@ -2310,7 +2464,8 @@
       "ret_vc_estimado": -0.003481436859710138,
       "vc_retornos": 69.54120128657388,
       "error_niveles_pct": 0.7193470993031026,
-      "error_retornos_pct": -0.3854231305396749
+      "error_retornos_pct": -0.3854231305396749,
+      "level_previous": 70.56782574353437
     },
     {
       "fecha": "2026-08-06",
@@ -2326,7 +2481,8 @@
       "ret_vc_estimado": -0.006747573014741287,
       "vc_retornos": 69.33921633163698,
       "error_niveles_pct": 0.7953500744787512,
-      "error_retornos_pct": 0.1987554972145089
+      "error_retornos_pct": 0.1987554972145089,
+      "level_previous": 70.31244432492548
     },
     {
       "fecha": "2026-08-07",
@@ -2342,7 +2498,8 @@
       "ret_vc_estimado": 0.009500889686212618,
       "vc_retornos": 69.85915167267542,
       "error_niveles_pct": 0.9917074197248743,
-      "error_retornos_pct": 0.2518846599102398
+      "error_retornos_pct": 0.2518846599102398,
+      "level_previous": 69.75206976729024
     },
     {
       "fecha": "2026-08-10",
@@ -2358,7 +2515,8 @@
       "ret_vc_estimado": -0.004938755837161565,
       "vc_retornos": 69.33947886904004,
       "error_niveles_pct": 1.0540856139713783,
-      "error_retornos_pct": 0.18523176205611502
+      "error_retornos_pct": 0.18523176205611502,
+      "level_previous": 70.37468702210168
     },
     {
       "fecha": "2026-08-11",
@@ -2374,7 +2532,8 @@
       "ret_vc_estimado": 0.0008002681743505738,
       "vc_retornos": 69.26666518276943,
       "error_niveles_pct": 0.9573435606180958,
-      "error_retornos_pct": -0.3337215817904582
+      "error_retornos_pct": -0.3337215817904582,
+      "level_previous": 69.9408237204274
     },
     {
       "fecha": "2026-08-12",
@@ -2390,7 +2549,8 @@
       "ret_vc_estimado": 0.009584387219495366,
       "vc_retornos": 70.16469846485967,
       "error_niveles_pct": 0.6806399076839886,
-      "error_retornos_pct": -0.5233944223123732
+      "error_retornos_pct": -0.5233944223123732,
+      "level_previous": 70.16393734309942
     },
     {
       "fecha": "2026-08-13",
@@ -2406,7 +2566,8 @@
       "ret_vc_estimado": 0.0011733746800830877,
       "vc_retornos": 70.61663145573822,
       "error_niveles_pct": 0.7750043113781802,
-      "error_retornos_pct": -0.06836013100786076
+      "error_retornos_pct": -0.06836013100786076,
+      "level_previous": 71.01395045948625
     },
     {
       "fecha": "2026-08-14",
@@ -2422,7 +2583,8 @@
       "ret_vc_estimado": 0.0012314613157065422,
       "vc_retornos": 70.75195923764694,
       "error_niveles_pct": 0.4909643169609623,
-      "error_retornos_pct": -0.1723327208924652
+      "error_retornos_pct": -0.1723327208924652,
+      "level_previous": 71.21259441690772
     },
     {
       "fecha": "2026-08-17",
@@ -2438,7 +2600,8 @@
       "ret_vc_estimado": 0.00898859308901162,
       "vc_retornos": 71.51115693196704,
       "error_niveles_pct": 0.42063794997742043,
-      "error_retornos_pct": -0.039755560371923515
+      "error_retornos_pct": -0.039755560371923515,
+      "level_previous": 71.22206503360276
     },
     {
       "fecha": "2026-08-18",
@@ -2454,7 +2617,8 @@
       "ret_vc_estimado": -0.024779573536272186,
       "vc_retornos": 69.76687717308161,
       "error_niveles_pct": 0.4220711393223775,
-      "error_retornos_pct": 0.1925307453136238
+      "error_retornos_pct": 0.1925307453136238,
+      "level_previous": 71.84052059802866
     },
     {
       "fecha": "2026-08-19",
@@ -2470,7 +2634,8 @@
       "ret_vc_estimado": 0.006891231859846925,
       "vc_retornos": 70.11266845667986,
       "error_niveles_pct": 0.22035377683329305,
-      "error_retornos_pct": -0.305637465828712
+      "error_retornos_pct": -0.305637465828712,
+      "level_previous": 69.92671260548303
     },
     {
       "fecha": "2026-08-20",
@@ -2486,7 +2651,8 @@
       "ret_vc_estimado": 0.007158866909783735,
       "vc_retornos": 70.83108204302638,
       "error_niveles_pct": -0.11217629131521356,
-      "error_retornos_pct": -0.29788750845927137
+      "error_retornos_pct": -0.29788750845927137,
+      "level_previous": 70.48258555801283
     },
     {
       "fecha": "2026-08-21",
@@ -2502,7 +2668,8 @@
       "ret_vc_estimado": 0.012116375874798193,
       "vc_retornos": 71.90348957025446,
       "error_niveles_pct": -0.07025876306233636,
-      "error_retornos_pct": 0.13598261918463805
+      "error_retornos_pct": 0.13598261918463805,
+      "level_previous": 70.96301632334524
     },
     {
       "fecha": "2026-08-24",
@@ -2518,7 +2685,8 @@
       "ret_vc_estimado": -0.012295881003322465,
       "vc_retornos": 70.9229299610115,
       "error_niveles_pct": -0.1569076327979313,
-      "error_retornos_pct": -0.07918754958270435
+      "error_retornos_pct": -0.07918754958270435,
+      "level_previous": 71.7553962007237
     },
     {
       "fecha": "2026-08-25",
@@ -2534,7 +2702,8 @@
       "ret_vc_estimado": 0.013935540569080649,
       "vc_retornos": 71.96826923764762,
       "error_niveles_pct": 0.25754195069394026,
-      "error_retornos_pct": 0.31234678829763496
+      "error_retornos_pct": 0.31234678829763496,
+      "level_previous": 70.86776491698053
     },
     {
       "fecha": "2026-08-26",
@@ -2550,7 +2719,8 @@
       "ret_vc_estimado": -0.0013358950841104351,
       "vc_retornos": 71.64833590449472,
       "error_niveles_pct": -0.15557613017154193,
-      "error_retornos_pct": -0.4023637723154616
+      "error_retornos_pct": -0.4023637723154616,
+      "level_previous": 71.92894995707579
     },
     {
       "fecha": "2026-08-27",
@@ -2566,7 +2736,8 @@
       "ret_vc_estimado": 0.0064595629729078795,
       "vc_retornos": 72.40247416848791,
       "error_niveles_pct": -0.02177744689436656,
-      "error_retornos_pct": 0.09692240213239334
+      "error_retornos_pct": 0.09692240213239334,
+      "level_previous": 71.82586947407647
     },
     {
       "fecha": "2026-08-28",
@@ -2582,7 +2753,8 @@
       "ret_vc_estimado": -0.00988743325081397,
       "vc_retornos": 71.61718644051543,
       "error_niveles_pct": 0.012577166575478138,
-      "error_retornos_pct": 0.029380127428790814
+      "error_retornos_pct": 0.029380127428790814,
+      "level_previous": 72.31661575699313
     },
     {
       "fecha": "2026-08-31",
@@ -2598,7 +2770,8 @@
       "ret_vc_estimado": -0.0011025292882565864,
       "vc_retornos": 71.51721454615505,
       "error_niveles_pct": -0.4495852825489144,
-      "error_retornos_pct": -0.46623885177231594
+      "error_retornos_pct": -0.46623885177231594,
+      "level_previous": 71.6051561672232
     },
     {
       "fecha": "2026-09-01",
@@ -2614,7 +2787,8 @@
       "ret_vc_estimado": -0.006845471024825298,
       "vc_retornos": 71.3603552270343,
       "error_niveles_pct": 0.3420187139803632,
-      "error_retornos_pct": 0.7060633011571227
+      "error_retornos_pct": 0.7060633011571227,
+      "level_previous": 71.52918050493496
     },
     {
       "fecha": "2026-09-02",
@@ -2630,7 +2804,8 @@
       "ret_vc_estimado": 0.006933605897016682,
       "vc_retornos": 71.35135408080643,
       "error_niveles_pct": 0.04211806111298344,
-      "error_retornos_pct": -0.292712011518359
+      "error_retornos_pct": -0.292712011518359,
+      "level_previous": 71.10239309240369
     },
     {
       "fecha": "2026-09-03",
@@ -2646,7 +2821,8 @@
       "ret_vc_estimado": 0.00302787269184423,
       "vc_retornos": 71.77749825631743,
       "error_niveles_pct": -0.11157927199965112,
-      "error_retornos_pct": -0.27103956017914266
+      "error_retornos_pct": -0.27103956017914266,
+      "level_previous": 71.59096123040598
     },
     {
       "fecha": "2026-09-04",
@@ -2662,7 +2838,8 @@
       "ret_vc_estimado": 0.012296151159756408,
       "vc_retornos": 72.85755802958691,
       "error_niveles_pct": -0.18069484212563935,
-      "error_retornos_pct": -0.14782669629227474
+      "error_retornos_pct": -0.14782669629227474,
+      "level_previous": 71.89226592767666
     },
     {
       "fecha": "2026-09-08",
@@ -2678,7 +2855,8 @@
       "ret_vc_estimado": 0.006290738259667894,
       "vc_retornos": 73.42442676174304,
       "error_niveles_pct": 0.1100369282010405,
-      "error_retornos_pct": 0.33119851847034365
+      "error_retornos_pct": 0.33119851847034365,
+      "level_previous": 72.83357564880191
     },
     {
       "fecha": "2026-09-09",
@@ -2694,7 +2872,8 @@
       "ret_vc_estimado": 0.0005700457678135979,
       "vc_retornos": 73.22376601725536,
       "error_niveles_pct": -0.10905698003284003,
-      "error_retornos_pct": -0.09655001663860796
+      "error_retornos_pct": -0.09655001663860796,
+      "level_previous": 73.26257617860414
     },
     {
       "fecha": "2026-09-10",
@@ -2710,7 +2889,8 @@
       "ret_vc_estimado": -0.019423294705885295,
       "vc_retornos": 71.87091060657639,
       "error_niveles_pct": -0.4096034684606953,
-      "error_retornos_pct": -0.23582538065863856
+      "error_retornos_pct": -0.23582538065863856,
+      "level_previous": 73.21459909698065
     },
     {
       "fecha": "2026-09-11",
@@ -2726,7 +2906,8 @@
       "ret_vc_estimado": 0.0063221132103371954,
       "vc_retornos": 72.49625120031759,
       "error_niveles_pct": -0.13124503000151444,
-      "error_retornos_pct": 0.07599929743511424
+      "error_retornos_pct": 0.07599929743511424,
+      "level_previous": 71.74571947998753
     },
     {
       "fecha": "2026-09-14",
@@ -2742,7 +2923,8 @@
       "ret_vc_estimado": -0.02050635247181541,
       "vc_retornos": 70.95569169314159,
       "error_niveles_pct": -0.04881462065929876,
-      "error_retornos_pct": 0.4000615051977352
+      "error_retornos_pct": 0.4000615051977352,
+      "level_previous": 72.34612093005136
     },
     {
       "fecha": "2026-09-15",
@@ -2758,7 +2940,8 @@
       "ret_vc_estimado": -0.0018582391216335197,
       "vc_retornos": 70.54162914757602,
       "error_niveles_pct": 0.18277869987644024,
-      "error_retornos_pct": 0.2509116171282688
+      "error_retornos_pct": 0.2509116171282688,
+      "level_previous": 70.63845766442464
     },
     {
       "fecha": "2026-09-16",
@@ -2774,7 +2957,8 @@
       "ret_vc_estimado": 0.004343073746270537,
       "vc_retornos": 70.67067570988686,
       "error_niveles_pct": 0.28706806073106605,
-      "error_retornos_pct": 0.19976413494096068
+      "error_retornos_pct": 0.19976413494096068,
+      "level_previous": 70.49368736925209
     },
     {
       "fecha": "2026-09-17",
@@ -2790,7 +2974,8 @@
       "ret_vc_estimado": 0.017159074998158046,
       "vc_retornos": 71.74000832752127,
       "error_niveles_pct": 0.4077263345535487,
-      "error_retornos_pct": 0.07487372341623555
+      "error_retornos_pct": 0.07487372341623555,
+      "level_previous": 70.73225097886058
     },
     {
       "fecha": "2026-09-18",
@@ -2806,7 +2991,8 @@
       "ret_vc_estimado": 0.0027196123800324887,
       "vc_retornos": 71.88129314169751,
       "error_niveles_pct": -0.0027929992768460643,
-      "error_retornos_pct": -0.2887191102786679
+      "error_retornos_pct": -0.2887191102786679,
+      "level_previous": 71.97861816240174
     },
     {
       "fecha": "2026-09-21",
@@ -2822,7 +3008,8 @@
       "ret_vc_estimado": 0.021488494588379134,
       "vc_retornos": 73.6385224070947,
       "error_niveles_pct": 0.5487363336575513,
-      "error_retornos_pct": 0.44747767597954624
+      "error_retornos_pct": 0.44747767597954624,
+      "level_previous": 72.08741564276656
     },
     {
       "fecha": "2026-09-22",
@@ -2838,7 +3025,8 @@
       "ret_vc_estimado": 0.010995578441034444,
       "vc_retornos": 74.11656547181465,
       "error_niveles_pct": 0.10011730550252285,
-      "error_retornos_pct": -0.20172415944841315
+      "error_retornos_pct": -0.20172415944841315,
+      "level_previous": 73.71275560940953
     },
     {
       "fecha": "2026-09-23",
@@ -2854,7 +3042,8 @@
       "ret_vc_estimado": -0.016546106885157976,
       "vc_retornos": 73.03755926005618,
       "error_niveles_pct": 0.17184344167564536,
-      "error_retornos_pct": 0.11825199612902626
+      "error_retornos_pct": 0.11825199612902626,
+      "level_previous": 74.34073219724874
     },
     {
       "fecha": "2026-09-24",
@@ -2870,7 +3059,8 @@
       "ret_vc_estimado": -0.004740117046226537,
       "vc_retornos": 72.60549523298045,
       "error_niveles_pct": -0.3177349119626749,
-      "error_retornos_pct": -0.45353756396925293
+      "error_retornos_pct": -0.45353756396925293,
+      "level_previous": 73.07665491246624
     },
     {
       "fecha": "2026-09-25",
@@ -2886,7 +3076,8 @@
       "ret_vc_estimado": 0.007837200037170984,
       "vc_retornos": 73.50790498451076,
       "error_niveles_pct": -0.1916347473425506,
-      "error_retornos_pct": -0.022605675223330568
+      "error_retornos_pct": -0.022605675223330568,
+      "level_previous": 72.70454464731021
     },
     {
       "fecha": "2026-09-28",
@@ -2902,7 +3093,8 @@
       "ret_vc_estimado": -0.010539053003922102,
       "vc_retornos": 72.74964682655947,
       "error_niveles_pct": -0.08640247797415679,
-      "error_retornos_pct": 0.18378094843596315
+      "error_retornos_pct": 0.18378094843596315,
+      "level_previous": 73.38362716094
     },
     {
       "fecha": "2026-09-29",
@@ -2918,7 +3110,8 @@
       "ret_vc_estimado": 0.0043262495854818695,
       "vc_retornos": 72.9303478709719,
       "error_niveles_pct": -0.030245603830236778,
-      "error_retornos_pct": 0.061314628987707565
+      "error_retornos_pct": 0.061314628987707565,
+      "level_previous": 72.55344991061513
     },
     {
       "fecha": "2026-09-30",
@@ -2934,7 +3127,8 @@
       "ret_vc_estimado": -0.00328324396384781,
       "vc_retornos": 72.64635690233546,
       "error_niveles_pct": -0.08096736582898778,
-      "error_retornos_pct": 0.16219616921018254
+      "error_retornos_pct": 0.16219616921018254,
+      "level_previous": 72.86361359254153
     },
     {
       "fecha": "2026-10-01",
@@ -2950,7 +3144,8 @@
       "ret_vc_estimado": -0.0017240379076847504,
       "vc_retornos": 72.40367584059983,
       "error_niveles_pct": -1.010637870754294,
-      "error_retornos_pct": -0.994068037213014
+      "error_retornos_pct": -0.994068037213014,
+      "level_previous": 72.4699935074849
     },
     {
       "fecha": "2026-10-02",
@@ -2966,7 +3161,8 @@
       "ret_vc_estimado": 0.009713222802805867,
       "vc_retornos": 73.84097844082733,
       "error_niveles_pct": -0.3935512838234678,
-      "error_retornos_pct": 0.3803009576160976
+      "error_retornos_pct": 0.3803009576160976,
+      "level_previous": 72.39155821458823
     },
     {
       "fecha": "2026-10-05",
@@ -2982,7 +3178,8 @@
       "ret_vc_estimado": 0.011527638689019118,
       "vc_retornos": 74.40921161640506,
       "error_niveles_pct": -0.4114190622877323,
-      "error_retornos_pct": -0.043359132273212975
+      "error_retornos_pct": -0.043359132273212975,
+      "level_previous": 73.27172325697754
     },
     {
       "fecha": "2026-10-06",
@@ -2998,7 +3195,8 @@
       "ret_vc_estimado": -0.003928251389863966,
       "vc_retornos": 74.14906391815786,
       "error_niveles_pct": -0.683271621764614,
-      "error_retornos_pct": -0.22790008999359346
+      "error_retornos_pct": -0.22790008999359346,
+      "level_previous": 74.13522232482602
     },
     {
       "fecha": "2026-10-07",
@@ -3014,7 +3212,8 @@
       "ret_vc_estimado": -0.011212226586029604,
       "vc_retornos": 73.48516055941232,
       "error_niveles_pct": -1.102074684494192,
-      "error_retornos_pct": -0.40413097714089297
+      "error_retornos_pct": -0.40413097714089297,
+      "level_previous": 73.81063891912251
     },
     {
       "fecha": "2026-10-08",
@@ -3030,7 +3229,8 @@
       "ret_vc_estimado": -0.015763160686709566,
       "vc_retornos": 72.62028322562786,
       "error_niveles_pct": -1.4884478162640047,
-      "error_retornos_pct": -0.3047967480031222
+      "error_retornos_pct": -0.3047967480031222,
+      "level_previous": 72.9701943675463
     },
     {
       "fecha": "2026-10-09",
@@ -3046,7 +3246,8 @@
       "ret_vc_estimado": 0.011480321147707364,
       "vc_retornos": 73.67855724535501,
       "error_niveles_pct": -1.1224767564737892,
-      "error_retornos_pct": 0.5060199958637046
+      "error_retornos_pct": 0.5060199958637046,
+      "level_previous": 71.75808451381872
     },
     {
       "fecha": "2026-10-12",
@@ -3062,7 +3263,8 @@
       "ret_vc_estimado": -0.010109731347777961,
       "vc_retornos": 72.56648589658028,
       "error_niveles_pct": -1.129218907695917,
-      "error_retornos_pct": -0.059167099204127105
+      "error_retornos_pct": -0.059167099204127105,
+      "level_previous": 72.48474526080014
     },
     {
       "fecha": "2026-10-13",
@@ -3078,7 +3280,8 @@
       "ret_vc_estimado": -0.00535112730722567,
       "vc_retornos": 72.22090440646598,
       "error_niveles_pct": -0.809950955137706,
-      "error_retornos_pct": 0.35341622027911246
+      "error_retornos_pct": 0.35341622027911246,
+      "level_previous": 71.789527197961
     },
     {
       "fecha": "2026-10-14",
@@ -3094,7 +3297,8 @@
       "ret_vc_estimado": -0.019021454728815817,
       "vc_retornos": 70.59765418180918,
       "error_niveles_pct": -0.8344748054062712,
-      "error_retornos_pct": 0.006849537792263938
+      "error_retornos_pct": 0.006849537792263938,
+      "level_previous": 71.38366903641167
     },
     {
       "fecha": "2026-10-15",
@@ -3110,7 +3314,8 @@
       "ret_vc_estimado": -0.006229421125334877,
       "vc_retornos": 70.1530665026474,
       "error_niveles_pct": -1.1741304628417826,
-      "error_retornos_pct": -0.3067561280546638
+      "error_retornos_pct": -0.3067561280546638,
+      "level_previous": 70.00373961185342
     },
     {
       "fecha": "2026-10-16",
@@ -3126,7 +3331,8 @@
       "ret_vc_estimado": -0.01752237510762134,
       "vc_retornos": 69.13589675642399,
       "error_niveles_pct": -1.6134160274937748,
-      "error_retornos_pct": -0.45224898163404026
+      "error_retornos_pct": -0.45224898163404026,
+      "level_previous": 69.54270448584745
     },
     {
       "fecha": "2026-10-19",
@@ -3142,7 +3348,8 @@
       "ret_vc_estimado": 0.005488686273270659,
       "vc_retornos": 69.83117277166419,
       "error_niveles_pct": -1.5555915878082915,
-      "error_retornos_pct": -0.02914972239316249
+      "error_retornos_pct": -0.02914972239316249,
+      "level_previous": 68.3294664335058
     },
     {
       "fecha": "2026-10-20",
@@ -3158,7 +3365,8 @@
       "ret_vc_estimado": -0.0007393229717580571,
       "vc_retornos": 69.79989145607946,
       "error_niveles_pct": -1.4403016748055109,
-      "error_retornos_pct": 0.08367489449212506
+      "error_retornos_pct": 0.08367489449212506,
+      "level_previous": 68.76492970847417
     },
     {
       "fecha": "2026-10-21",
@@ -3174,7 +3382,8 @@
       "ret_vc_estimado": 0.003346851955047151,
       "vc_retornos": 69.97494989376679,
       "error_niveles_pct": -1.6672921690013665,
-      "error_retornos_pct": -0.37792266271622355
+      "error_retornos_pct": -0.37792266271622355,
+      "level_previous": 68.73704679903902
     },
     {
       "fecha": "2026-10-22",
@@ -3190,7 +3399,8 @@
       "ret_vc_estimado": -0.037012869200044145,
       "vc_retornos": 67.64060540308589,
       "error_niveles_pct": -1.5223140056798812,
-      "error_retornos_pct": -0.116392742358018
+      "error_retornos_pct": -0.116392742358018,
+      "level_previous": 69.0692915396312
     },
     {
       "fecha": "2026-10-23",
@@ -3206,7 +3416,8 @@
       "ret_vc_estimado": 0.005572277511283514,
       "vc_retornos": 68.09677733401959,
       "error_niveles_pct": -1.1959560533981062,
-      "error_retornos_pct": 0.38472643187106303
+      "error_retornos_pct": 0.38472643187106303,
+      "level_previous": 66.6885235949583
     },
     {
       "fecha": "2026-10-26",
@@ -3222,7 +3433,8 @@
       "ret_vc_estimado": -4.382139638007331e-05,
       "vc_retornos": 67.83282244073416,
       "error_niveles_pct": -1.0521367152834915,
-      "error_retornos_pct": 0.2279874498476664
+      "error_retornos_pct": 0.2279874498476664,
+      "level_previous": 67.02450880213081
     },
     {
       "fecha": "2026-10-27",
@@ -3238,7 +3450,8 @@
       "ret_vc_estimado": 0.013502906510766074,
       "vc_retornos": 68.59238068100835,
       "error_niveles_pct": -1.2923718888802949,
-      "error_retornos_pct": -0.2170864492323732
+      "error_retornos_pct": -0.2170864492323732,
+      "level_previous": 66.96645330168619
     },
     {
       "fecha": "2026-10-28",
@@ -3254,7 +3467,8 @@
       "ret_vc_estimado": 0.00853215311129037,
       "vc_retornos": 69.32812333651731,
       "error_niveles_pct": -1.7993324634844599,
-      "error_retornos_pct": -0.7366717602212414
+      "error_retornos_pct": -0.7366717602212414,
+      "level_previous": 67.8532121641505
     },
     {
       "fecha": "2026-10-29",
@@ -3270,7 +3484,8 @@
       "ret_vc_estimado": -0.014664085695874995,
       "vc_retornos": 68.81845592539915,
       "error_niveles_pct": -1.883307650023247,
-      "error_retornos_pct": -0.12243820420981821
+      "error_retornos_pct": -0.12243820420981821,
+      "level_previous": 68.58593310768737
     },
     {
       "fecha": "2026-10-30",
@@ -3286,7 +3501,8 @@
       "ret_vc_estimado": -0.033015858156508426,
       "vc_retornos": 66.62793359140767,
       "error_niveles_pct": -1.4296875013152355,
-      "error_retornos_pct": 0.4183685752970012
+      "error_retornos_pct": 0.4183685752970012,
+      "level_previous": 67.60516723304141
     },
     {
       "fecha": "2026-11-02",
@@ -3302,7 +3518,8 @@
       "ret_vc_estimado": -0.0019349298521440085,
       "vc_retornos": 66.22196133753341,
       "error_niveles_pct": -0.9798970370145765,
-      "error_retornos_pct": 0.4628405922740164
+      "error_retornos_pct": 0.4628405922740164,
+      "level_previous": 65.40174201617421
     },
     {
       "fecha": "2026-11-03",
@@ -3318,7 +3535,8 @@
       "ret_vc_estimado": -0.0021883477625146996,
       "vc_retornos": 65.77262226217867,
       "error_niveles_pct": -0.9769256625736245,
-      "error_retornos_pct": -0.07573983960370567
+      "error_retornos_pct": -0.07573983960370567,
+      "level_previous": 65.27095383123859
     },
     {
       "fecha": "2026-11-04",
@@ -3334,7 +3552,8 @@
       "ret_vc_estimado": 0.0064703426175500844,
       "vc_retornos": 66.2483700723025,
       "error_niveles_pct": -0.4432265878301589,
-      "error_retornos_pct": 0.7176427525313223
+      "error_retornos_pct": 0.7176427525313223,
+      "level_previous": 65.17943943923771
     },
     {
       "fecha": "2026-11-05",
@@ -3350,7 +3569,8 @@
       "ret_vc_estimado": -0.04529425714335252,
       "vc_retornos": 62.797040949739724,
       "error_niveles_pct": -0.6128099445011359,
-      "error_retornos_pct": 0.5590547027461312
+      "error_retornos_pct": 0.5590547027461312,
+      "level_previous": 65.48479281250883
     },
     {
       "fecha": "2026-11-06",
@@ -3366,7 +3586,8 @@
       "ret_vc_estimado": 0.015931841341912643,
       "vc_retornos": 63.4428332997748,
       "error_niveles_pct": 0.04665987689993489,
-      "error_retornos_pct": 0.4604716137961651
+      "error_retornos_pct": 0.4604716137961651,
+      "level_previous": 62.0652358183344
     },
     {
       "fecha": "2026-11-09",
@@ -3382,7 +3603,8 @@
       "ret_vc_estimado": 0.02776201458156321,
       "vc_retornos": 64.9052638470636,
       "error_niveles_pct": 0.4677619873975525,
-      "error_retornos_pct": 0.2266684676925479
+      "error_retornos_pct": 0.2266684676925479,
+      "level_previous": 63.18150276230406
     },
     {
       "fecha": "2026-11-10",
@@ -3398,7 +3620,8 @@
       "ret_vc_estimado": -0.008433687556044383,
       "vc_retornos": 64.21232404006345,
       "error_niveles_pct": 0.8422377362670819,
-      "error_retornos_pct": 0.3227680196018712
+      "error_retornos_pct": 0.3227680196018712,
+      "level_previous": 65.06139233808805
     },
     {
       "fecha": "2026-11-11",
@@ -3414,7 +3637,8 @@
       "ret_vc_estimado": 0.017605076864380415,
       "vc_retornos": 65.1325598668311,
       "error_niveles_pct": 1.8053818592804305,
-      "error_retornos_pct": 0.6445607630349626
+      "error_retornos_pct": 0.6445607630349626,
+      "level_previous": 64.54481444512274
     },
     {
       "fecha": "2026-11-12",
@@ -3430,7 +3654,8 @@
       "ret_vc_estimado": -0.011166318551207546,
       "vc_retornos": 63.992796497908145,
       "error_niveles_pct": 1.661991645594485,
-      "error_retornos_pct": -0.13073749721962402
+      "error_retornos_pct": -0.13073749721962402,
+      "level_previous": 65.88379022615379
     },
     {
       "fecha": "2026-11-13",
@@ -3446,7 +3671,8 @@
       "ret_vc_estimado": -0.008084220751770217,
       "vc_retornos": 63.558559474421656,
       "error_niveles_pct": 1.2250834262531152,
-      "error_retornos_pct": -0.5596478811459082
+      "error_retornos_pct": -0.5596478811459082,
+      "level_previous": 65.14151581691561
     },
     {
       "fecha": "2026-11-16",
@@ -3462,7 +3688,8 @@
       "ret_vc_estimado": -0.03066798444236764,
       "vc_retornos": 61.956082464031766,
       "error_niveles_pct": -0.24480382588472072,
-      "error_retornos_pct": -1.3176820033594883
+      "error_retornos_pct": -1.3176820033594883,
+      "level_previous": 64.69929307532044
     },
     {
       "fecha": "2026-11-17",
@@ -3478,7 +3705,8 @@
       "ret_vc_estimado": -0.004927499053037056,
       "vc_retornos": 62.474002615604526,
       "error_niveles_pct": -0.2002257885361458,
-      "error_retornos_pct": 0.1659208881825469
+      "error_retornos_pct": 0.1659208881825469,
+      "level_previous": 62.62967151409593
     },
     {
       "fecha": "2026-11-18",
@@ -3494,7 +3722,8 @@
       "ret_vc_estimado": -0.009731404304826493,
       "vc_retornos": 61.76356418334509,
       "error_niveles_pct": 0.168537100088062,
-      "error_retornos_pct": 0.2199335231724442
+      "error_retornos_pct": 0.2199335231724442,
+      "level_previous": 62.2456350407229
     },
     {
       "fecha": "2026-11-19",
@@ -3510,7 +3739,8 @@
       "ret_vc_estimado": -0.017083151532826368,
       "vc_retornos": 60.57522263588091,
       "error_niveles_pct": -0.26396294374000373,
-      "error_retornos_pct": -0.38945559412305597
+      "error_retornos_pct": -0.38945559412305597,
+      "level_previous": 61.73188958364849
     },
     {
       "fecha": "2026-11-20",
@@ -3526,7 +3756,8 @@
       "ret_vc_estimado": -0.04343989343165488,
       "vc_retornos": 58.17038925505645,
       "error_niveles_pct": -2.037642482217039,
-      "error_retornos_pct": -1.5312754913920035
+      "error_retornos_pct": -1.5312754913920035,
+      "level_previous": 60.65153729997054
     },
     {
       "fecha": "2026-11-23",
@@ -3542,7 +3773,8 @@
       "ret_vc_estimado": 0.0590527984347958,
       "vc_retornos": 62.563533582912854,
       "error_niveles_pct": 0.5852231308001832,
-      "error_retornos_pct": 2.282763958135914
+      "error_retornos_pct": 2.282763958135914,
+      "level_previous": 57.87125300535689
     },
     {
       "fecha": "2026-11-24",
@@ -3558,7 +3790,8 @@
       "ret_vc_estimado": -0.026272786402842956,
       "vc_retornos": 59.56019652872915,
       "error_niveles_pct": -1.0229229913495952,
-      "error_retornos_pct": -1.8294411787297626
+      "error_retornos_pct": -1.8294411787297626,
+      "level_previous": 61.52519487901497
     },
     {
       "fecha": "2026-11-25",
@@ -3574,7 +3807,8 @@
       "ret_vc_estimado": 0.0005412576914125353,
       "vc_retornos": 60.7029588694678,
       "error_niveles_pct": -1.0642264767232512,
-      "error_retornos_pct": 0.13085717801895047
+      "error_retornos_pct": 0.13085717801895047,
+      "level_previous": 60.04951208648015
     },
     {
       "fecha": "2026-11-27",
@@ -3590,7 +3824,8 @@
       "ret_vc_estimado": 0.032196489707235584,
       "vc_retornos": 62.575496531015524,
       "error_niveles_pct": -0.45982731654690134,
-      "error_retornos_pct": 0.8530570305700147
+      "error_retornos_pct": 0.8530570305700147,
+      "level_previous": 59.97845579435266
     },
     {
       "fecha": "2026-11-30",
@@ -3606,7 +3841,8 @@
       "ret_vc_estimado": 0.01751602551075461,
       "vc_retornos": 63.13300994465757,
       "error_niveles_pct": 1.4157853164946443,
-      "error_retornos_pct": 1.47679476937439
+      "error_retornos_pct": 1.47679476937439,
+      "level_previous": 61.76090159133277
     },
     {
       "fecha": "2026-12-01",
@@ -3622,7 +3858,8 @@
       "ret_vc_estimado": 0.011740876948805355,
       "vc_retornos": 62.94468305881366,
       "error_niveles_pct": 2.163727779725888,
-      "error_retornos_pct": 0.7200700541155403
+      "error_retornos_pct": 0.7200700541155403,
+      "level_previous": 63.0950533812469
     },
     {
       "fecha": "2026-12-02",
@@ -3638,7 +3875,8 @@
       "ret_vc_estimado": -0.0075488873817100306,
       "vc_retornos": 62.02291231684133,
       "error_niveles_pct": 1.1978757463375844,
-      "error_retornos_pct": -0.929325995004171
+      "error_retornos_pct": -0.929325995004171,
+      "level_previous": 63.846892300081336
     },
     {
       "fecha": "2026-12-03",
@@ -3654,7 +3892,8 @@
       "ret_vc_estimado": 0.012523894192452817,
       "vc_retornos": 63.38876901658954,
       "error_niveles_pct": 1.9847148455535146,
-      "error_retornos_pct": 0.7605378182004907
+      "error_retornos_pct": 0.7605378182004907,
+      "level_previous": 63.354640887465756
     },
     {
       "fecha": "2026-12-04",
@@ -3670,7 +3909,8 @@
       "ret_vc_estimado": -0.01750945747267352,
       "vc_retornos": 61.808786862190544,
       "error_niveles_pct": 1.0485586145697168,
-      "error_retornos_pct": -0.7189618013076493
+      "error_retornos_pct": -0.7189618013076493,
+      "level_previous": 64.15890260760219
     },
     {
       "fecha": "2026-12-07",
@@ -3686,7 +3926,8 @@
       "ret_vc_estimado": -0.015560834843896434,
       "vc_retornos": 61.287625151695714,
       "error_niveles_pct": 0.5642803774763783,
-      "error_retornos_pct": -0.270436811379815
+      "error_retornos_pct": -0.270436811379815,
+      "level_previous": 62.90918120376557
     },
     {
       "fecha": "2026-12-08",
@@ -3702,7 +3943,8 @@
       "ret_vc_estimado": 0.005588438428378081,
       "vc_retornos": 61.79724978311134,
       "error_niveles_pct": 0.6862371644759557,
-      "error_retornos_pct": 0.11823985369174839
+      "error_retornos_pct": 0.11823985369174839,
+      "level_previous": 61.800590741262575
     },
     {
       "fecha": "2026-12-09",
@@ -3718,7 +3960,8 @@
       "ret_vc_estimado": 0.008562120654991382,
       "vc_retornos": 62.25275772225111,
       "error_niveles_pct": 0.6401897319289418,
-      "error_retornos_pct": -0.09994902795440463
+      "error_retornos_pct": -0.09994902795440463,
+      "level_previous": 62.14784196034061
     },
     {
       "fecha": "2026-12-10",
@@ -3734,7 +3977,8 @@
       "ret_vc_estimado": -0.020351815680803527,
       "vc_retornos": 61.046816771426286,
       "error_niveles_pct": 0.8018183010400692,
-      "error_retornos_pct": 0.6354004951996117
+      "error_retornos_pct": 0.6354004951996117,
+      "level_previous": 62.713975493929304
     },
     {
       "fecha": "2026-12-11",
@@ -3750,7 +3994,8 @@
       "ret_vc_estimado": 0.006468986987414048,
       "vc_retornos": 61.053791739691555,
       "error_niveles_pct": 1.2149753167720378,
-      "error_retornos_pct": 0.5664665787719514
+      "error_retornos_pct": 0.5664665787719514,
+      "level_previous": 61.147768099196185
     },
     {
       "fecha": "2026-12-14",
@@ -3766,7 +4011,8 @@
       "ret_vc_estimado": -0.013983118219466982,
       "vc_retornos": 59.860976924047606,
       "error_niveles_pct": 1.2366846506167706,
-      "error_retornos_pct": -0.0010821222371393269
+      "error_retornos_pct": -0.0010821222371393269,
+      "level_previous": 61.44750068441434
     },
     {
       "fecha": "2026-12-15",
@@ -3782,7 +4028,8 @@
       "ret_vc_estimado": -0.01572225194513067,
       "vc_retornos": 58.920465154621745,
       "error_niveles_pct": 0.3080400855880683,
-      "error_retornos_pct": -0.5839407973777799
+      "error_retornos_pct": -0.5839407973777799,
+      "level_previous": 60.60192422427471
     },
     {
       "fecha": "2026-12-16",
@@ -3798,7 +4045,8 @@
       "ret_vc_estimado": 0.013720967600875142,
       "vc_retornos": 60.07974106708645,
       "error_niveles_pct": 0.5552045680691009,
-      "error_retornos_pct": 0.05022377530734534
+      "error_retornos_pct": 0.05022377530734534,
+      "level_previous": 59.44911142117977
     },
     {
       "fecha": "2026-12-17",
@@ -3814,8 +4062,10 @@
       "ret_vc_estimado": 0.02565281709465174,
       "vc_retornos": 61.590022841091006,
       "error_niveles_pct": null,
-      "error_retornos_pct": null
+      "error_retornos_pct": null,
+      "level_previous": 60.3829799218152
     }
   ],
-  "data_revision": "0ec65061ece8d934397e92dcdaf87a98a3ff056c87e275f65474d479dc92fdd6"
+  "level_fits": {},
+  "data_revision": "078afff7563cd289cd8802bb781895d6be55fecb4288d48bb83f4aef45f2df83"
 }
