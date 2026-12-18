@@ -1,6 +1,6 @@
 {
-  "generated_at_lima": "2026-12-18T15:49:51.152305-05:00",
-  "model_version": "v6-wls15-ols60",
+  "generated_at_lima": "2026-12-18T15:52:30.707252-05:00",
+  "model_version": "v7-wls15-both",
   "history_start": "2026-01-05",
   "training": {
     "start": "2026-08-19",
@@ -18,9 +18,9 @@
     }
   },
   "methodology": {
-    "calibration_note": "Niveles WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
+    "calibration_note": "Niveles y Retornos WLS de 15 ruedas previas con VC SBS disponible, decaimiento de 12 sesiones.",
     "before_training": "RETROSPECTIVO: fechas anteriores al 19/08/2026; no son validación fuera de muestra.",
-    "after_training": "Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos usa los últimos 60 retornos diarios con VC SBS disponible desde el 18/12/2026.",
+    "after_training": "Niveles móvil desde el 18/12/2026. Los cierres anteriores mantienen su ecuación original. Retornos usa las mismas 15 sesiones y ponderaciones que Niveles.",
     "returns_base": "Usa VC SBS real del día anterior cuando existe; si no, encadena desde el VC estimado anterior."
   },
   "models": {
@@ -53,18 +53,19 @@
     },
     "retornos": {
       "coefficients": {
-        "intercept": -0.0010065439375172077,
-        "SPY": -0.15478032005429615,
-        "EEM": 0.32720355762358483,
-        "MCHI": -0.15969964049209656,
-        "QQQ": 0.33789976549313266,
-        "SPBLSCUP": 0.2595082260854444
+        "intercept": 0.0011633275908716312,
+        "SPY": 0.7547494712327331,
+        "EEM": 0.015371011782142795,
+        "MCHI": -0.10948164009526486,
+        "QQQ": 0.10835148959259865,
+        "SPBLSCUP": 0.2396013147330817
       },
-      "start": "2026-09-23",
+      "start": "2026-11-25",
       "end": "2026-12-16",
-      "n": 60,
-      "r2": 0.8933728488762697,
-      "equation": "RVC = -0.0010065439 -0.1547803201·RSPY +0.3272035576·REEM -0.1596996405·RMCHI +0.3378997655·RQQQ +0.2595082261·RSPBLSCUP",
+      "n": 15,
+      "decay_sessions": 12,
+      "r2": 0.9457623836155448,
+      "equation": "RVC = 0.0011633276 +0.7547494712·RSPY +0.0153710118·REEM -0.1094816401·RMCHI +0.1083514896·RQQQ +0.2396013147·RSPBLSCUP",
       "target": "2026-12-18",
       "historical_ols_coefficients": {
         "intercept": 0.00010815547793719166,
@@ -75,7 +76,7 @@
         "SPBLSCUP": 0.27871670470934645
       },
       "effective_from": "2026-12-18",
-      "rolling_window": 60
+      "rolling_window": 15
     }
   },
   "metrics": {
@@ -4083,5 +4084,5 @@
   ],
   "level_fits": {},
   "return_fits": {},
-  "data_revision": "0166d410f9a95e402dcb744d572b93d87546b7771c40eb48782caf7fc6db6f18"
+  "data_revision": "9c358f31582c4a5bf4eae05c5691c6d15a5e12f8d23d35a8ca5b90169c7b52e8"
 }
