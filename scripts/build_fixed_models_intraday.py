@@ -119,7 +119,14 @@ def google_browser_snapshot(ticker, now_ny, baseline=None):
                     return google_html_quote("<main>" + escape(d.find_element(By.TAG_NAME, "body").text) + "</main>", ticker, GOOGLE_EXCHANGES[ticker], now_ny)
                 except ValueError:
                     return False
-        price, stamp, confirmed = WebDriverWait(driver, 25).until(parsed)
+        try:
+            price, stamp, confirmed = WebDriverWait(driver, 25).until(parsed)
+        except TimeoutException as exc:
+            from selenium.webdriver.common.by import By
+            panels = driver.find_elements(By.TAG_NAME, "main")
+            header = " ".join(panels[0].text.split())[:180] if panels else "sin main"
+            print("Diagnóstico cabecera pública SPBLSCUP:", repr(header))
+            raise ValueError("Google sin cotización verificable; revisar cabecera en el registro") from exc
         return quote_record(ticker, price, stamp, confirmed, baseline, now_ny, "GOOGLE FINANCE RENDERIZADO")
     finally:
         driver.quit()
@@ -132,6 +139,17 @@ def observed_google_snapshot(ticker, now, baseline=None):
     path = ROOT / "data/fixed_models/spblscup_manual_observations.json"
     ctx = session_context(now)
     item = json.loads(path.read_text(encoding="utf-8")).get(ctx["date"])
+    if item and item.get("kind") == "intraday":
+        stamp = datetime.fromisoformat(item["timestamp"])
+        if not (ctx["market_open"] and ctx["bvl_market_open"]
+                and item.get("verification") == "direct_browser"
+                and item.get("url", "").split("?")[0] == "https://www.google.com/finance/quote/SPBLSCUP:INDEXSP"
+                and stamp.tzinfo and stamp.astimezone(LIMA).date().isoformat() == ctx["date"]
+                and ctx["open"] <= stamp <= now < ctx["bvl_close"]
+                and (now - stamp).total_seconds() <= 720):
+            raise ValueError("Observación intradía vencida o fuera de rueda; no válida para cierre")
+        return quote_record(ticker, float(item["price"]), stamp.astimezone(NY), False,
+                            baseline, now, "GOOGLE FINANCE · OBSERVACIÓN DIRECTA INTRADÍA")
     if not item or ctx["market_open"]:
         raise ValueError("Sin observación manual para la sesión cerrada")
     stamp = datetime.fromisoformat(item["timestamp"])
