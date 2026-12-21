@@ -1,10 +1,10 @@
 {
-  "generated_for": "2026-12-18",
-  "current_signal": "NEUTRO",
+  "generated_for": "2026-12-21",
+  "current_signal": "SUBE",
   "confidence": {
-    "historical_accuracy": 0.5,
-    "n": 10,
-    "label": "NEUTRO",
+    "historical_accuracy": 0.972972972972973,
+    "n": 37,
+    "label": "SUBE",
     "description": "Aciertos históricos de la misma clase de señal; no es garantía futura."
   },
   "performance": {
@@ -31,23 +31,16 @@
     {
       "feature": "ret_EEM",
       "label": "EEM",
-      "value": -0.008343465190704391,
+      "value": 0.00858898659105467,
       "coefficient": 0.54146609766862,
-      "contribution_pp": -0.45177035378446745
+      "contribution_pp": 0.46506450523864756
     },
     {
-      "feature": "ret_USD_PEN",
-      "label": "USD/PEN",
-      "value": 0.027591886405554433,
-      "coefficient": 0.14215293692255207,
-      "contribution_pp": 0.39222676877830015
-    },
-    {
-      "feature": "ret_SPY",
-      "label": "SPY",
-      "value": 0.011472035809373171,
-      "coefficient": 0.10046456814494073,
-      "contribution_pp": 0.11525331233319712
+      "feature": "ret_MCHI",
+      "label": "MCHI",
+      "value": 0.0075414452762729844,
+      "coefficient": -0.1353590805196601,
+      "contribution_pp": -0.10208030983856453
     },
     {
       "feature": "intercept",
@@ -57,32 +50,39 @@
       "contribution_pp": -0.061689521210719696
     },
     {
+      "feature": "ret_SPY",
+      "label": "SPY",
+      "value": 0.005622796213788028,
+      "coefficient": 0.10046456814494073,
+      "contribution_pp": 0.05648917933852221
+    },
+    {
       "feature": "ret_EPU",
       "label": "EPU",
-      "value": 0.0042246552138409665,
+      "value": -0.003799684760758648,
       "coefficient": 0.12448079619633355,
-      "contribution_pp": 0.052588844467391524
-    },
-    {
-      "feature": "ret_MCHI",
-      "label": "MCHI",
-      "value": 0.0032425752555438336,
-      "coefficient": -0.1353590805196601,
-      "contribution_pp": -0.04389120051062153
-    },
-    {
-      "feature": "ret_NEM",
-      "label": "NEM",
-      "value": 0.013465797673934521,
-      "coefficient": 0.030441134353699273,
-      "contribution_pp": 0.040991415617197186
+      "contribution_pp": -0.04729877843143117
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
-      "value": 0.007922315268058977,
+      "value": 0.012576132782949445,
       "coefficient": 0.024658146371358176,
-      "contribution_pp": 0.019534960947984393
+      "contribution_pp": 0.031010412294760346
+    },
+    {
+      "feature": "ret_USD_PEN",
+      "label": "USD/PEN",
+      "value": 0.0013256622556938602,
+      "coefficient": 0.14215293692255207,
+      "contribution_pp": 0.01884467830142574
+    },
+    {
+      "feature": "ret_NEM",
+      "label": "NEM",
+      "value": 0.005371274783938729,
+      "coefficient": 0.030441134353699273,
+      "contribution_pp": 0.016350769734851587
     }
   ],
   "quality": {
