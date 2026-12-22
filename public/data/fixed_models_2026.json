@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-22T13:08:15.820941-05:00",
+  "generated_at_lima": "2026-12-22T13:14:18.668595-05:00",
   "model_version": "v7-wls15-both",
   "history_start": "2026-01-05",
   "training": {
@@ -26,18 +26,18 @@
   "models": {
     "niveles": {
       "coefficients": {
-        "intercept": 11.465750177806086,
-        "SPY": 0.02882163262696063,
-        "EEM": 0.030248259406253867,
-        "MCHI": -0.10538097919614574,
-        "QQQ": 0.023336384020008445,
-        "SPBLSCUP": 0.0481052243480272
+        "intercept": 20.99151138355873,
+        "SPY": -0.001202206775347475,
+        "EEM": 0.350459367931309,
+        "MCHI": -0.28596547375270126,
+        "QQQ": 0.027716630556751134,
+        "SPBLSCUP": 0.045461763559753794
       },
-      "start": "2026-11-25",
-      "end": "2026-12-16",
+      "start": "2026-11-30",
+      "end": "2026-12-18",
       "n": 15,
-      "r2": 0.9822792711872128,
-      "equation": "VC = 11.4657501778 +0.0288216326·SPY +0.0302482594·EEM -0.1053809792·MCHI +0.0233363840·QQQ +0.0481052243·SPBLSCUP",
+      "r2": 0.9782713224996212,
+      "equation": "VC = 20.9915113836 -0.0012022068·SPY +0.3504593679·EEM -0.2859654738·MCHI +0.0277166306·QQQ +0.0454617636·SPBLSCUP",
       "target": "2026-12-22",
       "historical_ols_coefficients": {
         "intercept": 13.889350161777259,
@@ -53,19 +53,19 @@
     },
     "retornos": {
       "coefficients": {
-        "intercept": 0.00116332759087163,
-        "SPY": 0.7547494712327331,
-        "EEM": 0.01537101178214273,
-        "MCHI": -0.1094816400952649,
-        "QQQ": 0.10835148959259874,
-        "SPBLSCUP": 0.23960131473308166
+        "intercept": 0.00011756996769605671,
+        "SPY": 0.32332244015306055,
+        "EEM": 0.32745583675356044,
+        "MCHI": -0.14206961629310577,
+        "QQQ": 0.0688297592302951,
+        "SPBLSCUP": 0.22555102403331115
       },
-      "start": "2026-11-25",
-      "end": "2026-12-16",
+      "start": "2026-11-30",
+      "end": "2026-12-18",
       "n": 15,
       "decay_sessions": 12,
-      "r2": 0.9457623836155448,
-      "equation": "RVC = 0.0011633276 +0.7547494712·RSPY +0.0153710118·REEM -0.1094816401·RMCHI +0.1083514896·RQQQ +0.2396013147·RSPBLSCUP",
+      "r2": 0.9283192529440856,
+      "equation": "RVC = 0.0001175700 +0.3233224402·RSPY +0.3274558368·REEM -0.1420696163·RMCHI +0.0688297592·RQQQ +0.2255510240·RSPBLSCUP",
       "target": "2026-12-22",
       "historical_ols_coefficients": {
         "intercept": 0.00010815547793719166,
@@ -82,14 +82,14 @@
   "metrics": {
     "validation_from_2026_08_18": {
       "niveles": {
-        "n": 54,
-        "mae_pct": 1.0284963385604462,
-        "rmse_pct": 1.156078614925957
+        "n": 56,
+        "mae_pct": 1.012912168305712,
+        "rmse_pct": 1.141387296934049
       },
       "retornos": {
-        "n": 54,
-        "mae_pct": 0.4919515124622038,
-        "rmse_pct": 0.6785862321423964
+        "n": 56,
+        "mae_pct": 0.5070789721807851,
+        "rmse_pct": 0.6968312576525796
       }
     },
     "retrospective_before_2026_07_07": {
@@ -109,9 +109,9 @@
     "market_date": "2026-12-21",
     "vc_niveles": 62.1775148550968,
     "ret_vc_estimado": 0.004272149651643905,
-    "vc_retornos": 62.5905095076953,
-    "latest_sbs_date": "2026-12-16",
-    "latest_sbs_vc": 60.0495819
+    "vc_retornos": 61.88810873104873,
+    "latest_sbs_date": "2026-12-18",
+    "latest_sbs_vc": 61.6248382
   },
   "sources": {
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
@@ -4066,36 +4066,36 @@
     },
     {
       "fecha": "2026-12-17",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 719.1400146484375,
       "EEM": 57.529998779296875,
       "MCHI": 46.2599983215332,
       "QQQ": 667.3900146484375,
       "SPBLSCUP": 352.71,
       "source": "GOOGLE FINANCE · SNAPSHOT FIJO DE CIERRE · FECHA COINCIDENTE",
-      "vc_sbs": null,
+      "vc_sbs": 61.8035404,
       "vc_niveles": 62.04465124669633,
       "ret_vc_estimado": 0.02565281709465174,
       "vc_retornos": 61.590022841091006,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null,
+      "error_niveles_pct": 0.39012465165559895,
+      "error_retornos_pct": -0.34547787639200855,
       "level_previous": 60.3829799218152
     },
     {
       "fecha": "2026-12-18",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 727.3900146484375,
       "EEM": 57.04999923706055,
       "MCHI": 46.40999984741211,
       "QQQ": 677.9000244140625,
       "SPBLSCUP": 354.0,
       "source": "GOOGLE FINANCE · SNAPSHOT FIJO DE CIERRE · FECHA COINCIDENTE",
-      "vc_sbs": null,
+      "vc_sbs": 61.6248382,
       "vc_niveles": 62.114234620260135,
       "ret_vc_estimado": 0.01192121882115622,
-      "vc_retornos": 62.324250980579656,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null,
+      "vc_retornos": 62.54031392903057,
+      "error_niveles_pct": 0.7941544912001719,
+      "error_retornos_pct": 1.4855628927729514,
       "level_previous": 61.59946124608057
     },
     {
@@ -4110,7 +4110,7 @@
       "vc_sbs": null,
       "vc_niveles": 62.1775148550968,
       "ret_vc_estimado": 0.004272149651643905,
-      "vc_retornos": 62.5905095076953,
+      "vc_retornos": 61.88810873104873,
       "error_niveles_pct": null,
       "error_retornos_pct": null,
       "level_previous": 62.11423462026009
@@ -4178,5 +4178,5 @@
       "r2": 0.9457623836155448
     }
   },
-  "data_revision": "35ae88a24fc73d828f0d357b15e39b5cbdf57aa4c05e07ddb284cbe219130d75"
+  "data_revision": "a75fbb31c67363152671125f54175e70413db4bc564303182a0fddb3082864f6"
 }
