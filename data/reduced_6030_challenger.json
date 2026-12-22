@@ -1,33 +1,33 @@
 {
-  "generated_at_lima": "2026-12-21T21:51:49.896310-05:00",
-  "signal_date": "2026-12-21",
-  "mode": "CIERRE DIARIO",
-  "market_open": false,
+  "generated_at_lima": "2026-12-22T14:51:42.867955-05:00",
+  "signal_date": "2026-12-22",
+  "mode": "INTRADÍA PROVISIONAL",
+  "market_open": true,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": 0.0024215496098270147,
-    "signal": "SUBE",
-    "vc_estimated": 71.58728854994466
+    "return_estimated": -0.007972242260571843,
+    "signal": "BAJA",
+    "vc_estimated": 70.84502260599731
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": 0.0002201319512119092,
-    "signal": "NEUTRO",
-    "vc_estimated": 61.01365552863644,
+    "return_estimated": -0.012731402637008416,
+    "signal": "BAJA",
+    "vc_estimated": 60.236866113745634,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
-    "same_signal": false,
-    "vc_difference": -10.573633021308218,
-    "return_difference_pp": -0.22014176586151055
+    "same_signal": true,
+    "vc_difference": -10.60815649225168,
+    "return_difference_pp": -0.4759160376436573
   },
   "cycle": {
     "train_window": 60,
     "freeze_horizon": 30,
     "cycle_start": "2026-11-16",
-    "cycle_day": 25,
+    "cycle_day": 26,
     "anchor_date": "2026-11-13",
     "anchor_vc": 63.9162655,
     "train_start": "2026-08-20",
@@ -44,8 +44,8 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": 0.00013271251965263353,
-    "source": "CIERRE DIARIO YAHOO"
+    "return": -0.01540674320600266,
+    "source": "INTRADIA YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
@@ -66,10 +66,10 @@
     "official_better_blocks": 3
   },
   "forward_sbs": {
-    "evaluated": 84,
-    "pending": 3,
-    "challenger_vc_mae": 0.7210629076127966,
-    "official_vc_mae": 4.282872365537053
+    "evaluated": 86,
+    "pending": 2,
+    "challenger_vc_mae": 0.7188374469107974,
+    "official_vc_mae": 4.446688638281603
   },
   "ledger": "data/rolling90/reduced_6030_shadow.csv"
 }
