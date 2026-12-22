@@ -1,88 +1,88 @@
 {
   "generated_for": "2026-12-21",
-  "current_signal": "NEUTRO",
+  "current_signal": "SUBE",
   "confidence": {
-    "historical_accuracy": 0.5,
-    "n": 10,
-    "label": "NEUTRO",
+    "historical_accuracy": 0.972972972972973,
+    "n": 37,
+    "label": "SUBE",
     "description": "Aciertos históricos de la misma clase de señal; no es garantía futura."
   },
   "performance": {
     "window_n": 90,
-    "classification_accuracy": 0.8555555555555555,
-    "mae_return_pp": 0.3165061537388373,
+    "classification_accuracy": 0.8666666666666667,
+    "mae_return_pp": 0.3200240594334908,
     "sube_n": 37,
     "sube_accuracy": 0.972972972972973,
     "baja_n": 43,
-    "baja_accuracy": 0.8372093023255814,
+    "baja_accuracy": 0.8604651162790697,
     "neutro_n": 10,
     "neutro_accuracy": 0.5
   },
   "uncertainty": {
-    "relative_q80": 0.004755283397758114,
+    "relative_q80": 0.004755283397758113,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
-    "zero_change_mae_pp": 0.9907927386199524,
-    "ols_mae_pp": 0.3165061537388373,
-    "ols_mae_improvement_vs_zero": 0.6805526106502457
+    "zero_change_mae_pp": 1.0214969781685472,
+    "ols_mae_pp": 0.3200240594334908,
+    "ols_mae_improvement_vs_zero": 0.6867107135184429
   },
   "contributions": [
     {
       "feature": "ret_EEM",
       "label": "EEM",
       "value": 0.00858898659105467,
-      "coefficient": 0.54146609766862,
-      "contribution_pp": 0.46506450523864756
-    },
-    {
-      "feature": "ret_USD_PEN",
-      "label": "USD/PEN",
-      "value": -0.02812823896274863,
-      "coefficient": 0.14215293692255215,
-      "contribution_pp": -0.39985117790140795
+      "coefficient": 0.5316845235855124,
+      "contribution_pp": 0.45666312437472567
     },
     {
       "feature": "ret_MCHI",
       "label": "MCHI",
       "value": 0.0075414452762729844,
-      "coefficient": -0.13535908051966034,
-      "contribution_pp": -0.10208030983856468
-    },
-    {
-      "feature": "intercept",
-      "label": "Base",
-      "value": 1.0,
-      "coefficient": -0.0006168952121071969,
-      "contribution_pp": -0.061689521210719696
+      "coefficient": -0.1330105944742221,
+      "contribution_pp": -0.10030921193918836
     },
     {
       "feature": "ret_SPY",
       "label": "SPY",
       "value": 0.005622796213788028,
-      "coefficient": 0.10046456814494036,
-      "contribution_pp": 0.056489179338522
+      "coefficient": 0.12065369033624614,
+      "contribution_pp": 0.0678411113202198
+    },
+    {
+      "feature": "intercept",
+      "label": "Base",
+      "value": 1.0,
+      "coefficient": -0.0006039131239049018,
+      "contribution_pp": -0.060391312390490184
     },
     {
       "feature": "ret_EPU",
       "label": "EPU",
       "value": -0.003799684760758648,
-      "coefficient": 0.12448079619633366,
-      "contribution_pp": -0.04729877843143122
+      "coefficient": 0.12248556905101306,
+      "contribution_pp": -0.04654065501359854
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
       "value": 0.012576132782949445,
-      "coefficient": 0.02465814637135827,
-      "contribution_pp": 0.031010412294760464
+      "coefficient": 0.030079380805018346,
+      "contribution_pp": 0.03782822870328115
+    },
+    {
+      "feature": "ret_USD_PEN",
+      "label": "USD/PEN",
+      "value": 0.002013229795801097,
+      "coefficient": 0.13420780174206565,
+      "contribution_pp": 0.027019114529609294
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
       "value": 0.005371274783938729,
-      "coefficient": 0.03044113435369955,
-      "contribution_pp": 0.016350769734851736
+      "coefficient": 0.025830707547177922,
+      "contribution_pp": 0.013874382809945258
     }
   ],
   "quality": {
@@ -90,8 +90,8 @@
     "warnings": [],
     "critical": [],
     "training_n": 90,
-    "latest_sbs_date": "2026-12-16",
-    "fx_provisional": true
+    "latest_sbs_date": "2026-12-18",
+    "fx_provisional": false
   },
   "challenger_huber": {
     "status": "NO APLICA EN HÁBITAT",
