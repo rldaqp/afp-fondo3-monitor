@@ -50,13 +50,6 @@
       "contribution_pp": -0.06039131239049007
     },
     {
-      "feature": "ret_USD_PEN",
-      "label": "USD/PEN",
-      "value": -0.00417862331519947,
-      "coefficient": 0.13420780174206598,
-      "contribution_pp": -0.05608038494410649
-    },
-    {
       "feature": "ret_SPY",
       "label": "SPY",
       "value": -0.0038004707387032655,
@@ -78,6 +71,13 @@
       "contribution_pp": -0.03982444419751565
     },
     {
+      "feature": "ret_USD_PEN",
+      "label": "USD/PEN",
+      "value": 0.0020091848450056737,
+      "coefficient": 0.13420780174206598,
+      "contribution_pp": 0.026964828134168502
+    },
+    {
       "feature": "ret_NEM",
       "label": "NEM",
       "value": -0.0016871337618969973,
@@ -91,7 +91,7 @@
     "critical": [],
     "training_n": 90,
     "latest_sbs_date": "2026-12-18",
-    "fx_provisional": true
+    "fx_provisional": false
   },
   "challenger_huber": {
     "status": "NO APLICA EN HÁBITAT",
