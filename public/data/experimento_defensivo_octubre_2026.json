@@ -1,7 +1,7 @@
 {
   "descripcion": "Experimento octubre 2026: amortiguación del 20% del movimiento diario de los modelos. Reanclaje al VC SBS de la rueda anterior cuando está disponible; de lo contrario encadenamiento independiente de cada serie experimental. No es VC oficial.",
   "fuente_version": "v7-wls15-both",
-  "fuente_generado": "2026-12-24T14:30:34.308777-05:00",
+  "fuente_generado": "2026-12-24T14:38:31.831598-05:00",
   "formula_niveles": "ancla_niveles + 0.8 * (niveles_hoy - niveles_ayer_con_ecuacion_de_hoy)",
   "formula_retornos": "ancla_retornos * (1 + 0.8 * retorno_estimado_hoy)",
   "observaciones": [
@@ -868,10 +868,10 @@
       "anclaje_tipo": "encadenado desde proyección 20% de rueda anterior",
       "anclaje_niveles": 61.29750149679004,
       "anclaje_retornos": 61.40362487172919,
-      "vc_niveles_visor": 61.56604207465755,
-      "vc_niveles_defensivo": 61.615326795574425,
-      "vc_retornos_visor": 61.6839376024022,
-      "vc_retornos_defensivo": 61.703449799107396,
+      "vc_niveles_visor": 61.56605534797162,
+      "vc_niveles_defensivo": 61.61533741422568,
+      "vc_retornos_visor": 61.68347173392997,
+      "vc_retornos_defensivo": 61.70307653355071,
       "error_abs_niveles_defensivo": null,
       "error_abs_retornos_defensivo": null
     }
