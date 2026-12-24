@@ -1,16 +1,16 @@
 {
-  "generated_for": "2026-12-22",
-  "current_signal": "BAJA",
+  "generated_for": "2026-12-23",
+  "current_signal": "SUBE",
   "confidence": {
-    "historical_accuracy": 0.8604651162790697,
-    "n": 43,
-    "label": "BAJA",
+    "historical_accuracy": 0.972972972972973,
+    "n": 37,
+    "label": "SUBE",
     "description": "Aciertos históricos de la misma clase de señal; no es garantía futura."
   },
   "performance": {
     "window_n": 90,
     "classification_accuracy": 0.8666666666666667,
-    "mae_return_pp": 0.3200240594334899,
+    "mae_return_pp": 0.3189497372619815,
     "sube_n": 37,
     "sube_accuracy": 0.972972972972973,
     "baja_n": 43,
@@ -19,70 +19,70 @@
     "neutro_accuracy": 0.5
   },
   "uncertainty": {
-    "relative_q80": 0.004755283397758129,
+    "relative_q80": 0.00475528339775813,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
-    "zero_change_mae_pp": 1.0214969781685472,
-    "ols_mae_pp": 0.3200240594334899,
-    "ols_mae_improvement_vs_zero": 0.6867107135184438
+    "zero_change_mae_pp": 1.016452389149194,
+    "ols_mae_pp": 0.3189497372619815,
+    "ols_mae_improvement_vs_zero": 0.6862128116704477
   },
   "contributions": [
     {
       "feature": "ret_EEM",
       "label": "EEM",
-      "value": -0.0147723718334003,
-      "coefficient": 0.5316845235855105,
-      "contribution_pp": -0.7854241480469454
+      "value": 0.00440994895142266,
+      "coefficient": 0.527124748785672,
+      "contribution_pp": 0.2324593233176307
     },
     {
       "feature": "ret_EPU",
       "label": "EPU",
-      "value": -0.007219811772941953,
-      "coefficient": 0.12248556905101358,
-      "contribution_pp": -0.08843227534500024
+      "value": 0.011937469530313827,
+      "coefficient": 0.1308109500071106,
+      "contribution_pp": 0.1561551729941288
+    },
+    {
+      "feature": "ret_MCHI",
+      "label": "MCHI",
+      "value": 0.008315551747546168,
+      "coefficient": -0.13687503699122708,
+      "contribution_pp": -0.11381914530478447
+    },
+    {
+      "feature": "ret_SPY",
+      "label": "SPY",
+      "value": 0.007877027773047773,
+      "coefficient": 0.130528733540426,
+      "contribution_pp": 0.1028178459278688
     },
     {
       "feature": "intercept",
       "label": "Base",
       "value": 1.0,
-      "coefficient": -0.0006039131239049007,
-      "contribution_pp": -0.06039131239049007
-    },
-    {
-      "feature": "ret_SPY",
-      "label": "SPY",
-      "value": -0.0038004707387032655,
-      "coefficient": 0.12065369033624912,
-      "contribution_pp": -0.045854081963947975
+      "coefficient": -0.0006465001852197715,
+      "contribution_pp": -0.06465001852197716
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
-      "value": -0.014166496400726092,
-      "coefficient": 0.030079380805017823,
-      "contribution_pp": -0.04261194399103545
-    },
-    {
-      "feature": "ret_MCHI",
-      "label": "MCHI",
-      "value": 0.002994080611017358,
-      "coefficient": -0.13301059447422062,
-      "contribution_pp": -0.03982444419751565
-    },
-    {
-      "feature": "ret_USD_PEN",
-      "label": "USD/PEN",
-      "value": 0.0020091848450056737,
-      "coefficient": 0.13420780174206598,
-      "contribution_pp": 0.026964828134168502
+      "value": 0.014370069944878328,
+      "coefficient": 0.026017127460879023,
+      "contribution_pp": 0.03738679413776463
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
-      "value": -0.0016871337618969973,
-      "coefficient": 0.025830707547177922,
-      "contribution_pp": -0.004357985879653145
+      "value": 0.012111547175422732,
+      "coefficient": 0.024060137266533388,
+      "contribution_pp": 0.029140548755076566
+    },
+    {
+      "feature": "ret_USD_PEN",
+      "label": "USD/PEN",
+      "value": 0.0014406054802642565,
+      "coefficient": 0.13689535460898306,
+      "contribution_pp": 0.019721219807241973
     }
   ],
   "quality": {
@@ -90,8 +90,8 @@
     "warnings": [],
     "critical": [],
     "training_n": 90,
-    "latest_sbs_date": "2026-12-18",
-    "fx_provisional": false
+    "latest_sbs_date": "2026-12-21",
+    "fx_provisional": true
   },
   "challenger_huber": {
     "status": "NO APLICA EN HÁBITAT",
