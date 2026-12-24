@@ -1,7 +1,7 @@
 {
   "descripcion": "Experimento octubre 2026: amortiguación del 20% del movimiento diario de los modelos. Reanclaje al VC SBS de la rueda anterior cuando está disponible; de lo contrario encadenamiento independiente de cada serie experimental. No es VC oficial.",
   "fuente_version": "v7-wls15-both",
-  "fuente_generado": "2026-12-23T20:22:40.765658-05:00",
+  "fuente_generado": "2026-12-23T21:52:55.532361-05:00",
   "formula_niveles": "ancla_niveles + 0.8 * (niveles_hoy - niveles_ayer_con_ecuacion_de_hoy)",
   "formula_retornos": "ancla_retornos * (1 + 0.8 * retorno_estimado_hoy)",
   "observaciones": [
@@ -853,10 +853,10 @@
       "anclaje_tipo": "SBS oficial de rueda anterior",
       "anclaje_niveles": 61.7792062,
       "anclaje_retornos": 61.7792062,
-      "vc_niveles_visor": 61.15480561325726,
-      "vc_niveles_defensivo": 61.297631065067726,
-      "vc_retornos_visor": 61.306070807612166,
-      "vc_retornos_defensivo": 61.40069788608974,
+      "vc_niveles_visor": 61.15464365291015,
+      "vc_niveles_defensivo": 61.29750149679004,
+      "vc_retornos_visor": 61.30972953966149,
+      "vc_retornos_defensivo": 61.40362487172919,
       "error_abs_niveles_defensivo": null,
       "error_abs_retornos_defensivo": null
     },
@@ -866,12 +866,12 @@
       "vc_sbs_origen": "pendiente",
       "vc_sbs_anterior": null,
       "anclaje_tipo": "encadenado desde proyección 20% de rueda anterior",
-      "anclaje_niveles": 61.297631065067726,
-      "anclaje_retornos": 61.40069788608974,
+      "anclaje_niveles": 61.29750149679004,
+      "anclaje_retornos": 61.40362487172919,
       "vc_niveles_visor": 61.56604207465755,
-      "vc_niveles_defensivo": 61.61538205694663,
-      "vc_retornos_visor": 61.683396814958805,
-      "vc_retornos_defensivo": 61.70302461982363,
+      "vc_niveles_defensivo": 61.615326795574425,
+      "vc_retornos_visor": 61.6839376024022,
+      "vc_retornos_defensivo": 61.703449799107396,
       "error_abs_niveles_defensivo": null,
       "error_abs_retornos_defensivo": null
     }
