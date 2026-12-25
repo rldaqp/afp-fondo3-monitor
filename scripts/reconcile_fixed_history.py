@@ -42,7 +42,7 @@ def cache_close(root, snap):
         rows[snap["signal_date"]] = {"fecha": snap["signal_date"], **{f: prices[f] for f in factors},
                                     "source": ("FERIADO BVL · ARRASTRE CIERRE 2026-12-07; NO COTIZACIÓN NUEVA"
                                                if factors == ["SPBLSCUP"] and snap["signal_date"] in BVL_HOLIDAYS
-                                               else next((t["source"] for t in snap["tickers"] if t["ticker"] == "SPBLSCUP" and any(label in t["source"] for label in ("CAPTURA APORTADA", "OBSERVACIÓN VERIFICADA"))), "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO") if factors == ["SPBLSCUP"]
+                                               else next((t["source"] for t in snap["tickers"] if t["ticker"] == "SPBLSCUP" and any(label in t["source"] for label in ("CAPTURA APORTADA", "OBSERVACIÓN VERIFICADA", "MARKETSCREENER USD PR"))), "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO") if factors == ["SPBLSCUP"]
                                                else "CIERRE REGULAR VERIFICADO · TIMESTAMP PROPIO")}
         write_rows(path, [rows[k] for k in sorted(rows)])
 
@@ -154,3 +154,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--sbs-only", action="store_true")
     main(parser.parse_args().sbs_only)
+

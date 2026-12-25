@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from fixed_market_quotes import google_html_quote, positive, session_context, yahoo_chart_quote
+from fixed_market_quotes import (google_html_quote, positive, session_context, yahoo_chart_quote,
+                                 marketscreener_close_quote, MARKETSCREENER_SPBLSCUP_URL)
 from fixed_model_contract import BVL_HOLIDAYS, factor_date, confirmed_close, history_revision, validate_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +44,8 @@ def quote_record(ticker, price, stamp, confirmed, baseline, now, provider):
     if not 0.5 * previous < price < 1.5 * previous:
         raise ValueError(f"{ticker}: precio fuera de rango frente al cierre previo")
     same_date = stamp.date().isoformat() == ctx["date"]
-    current = same_date and (confirmed if not ctx["market_open"] else 0 <= (now-stamp).total_seconds() <= 12*60)
+    open_for_ticker = ctx["bvl_market_open"] if ticker == "SPBLSCUP" else ctx["market_open"]
+    current = same_date and (confirmed if not open_for_ticker else 0 <= (now-stamp).total_seconds() <= 12*60)
     return {
         "precio_anterior": previous, "precio_actual": price, "retorno": price / previous - 1,
         "timestamp": stamp.date().isoformat(), "quote_timestamp": stamp.isoformat(),
@@ -185,6 +187,17 @@ def observed_google_snapshot(ticker, now, baseline=None):
     return quote_record(ticker, float(item["price"]), stamp, True, baseline, now, provider)
 
 
+def marketscreener_snapshot(ticker, now, baseline=None):
+    if ticker != "SPBLSCUP" or session_context(now)["market_open"]:
+        raise ValueError("MarketScreener: solo cierre de SPBLSCUP")
+    response = requests.get(MARKETSCREENER_SPBLSCUP_URL, headers=HEADERS, timeout=12)
+    response.raise_for_status()
+    if response.url.rstrip("/") != MARKETSCREENER_SPBLSCUP_URL.rstrip("/"):
+        raise ValueError("MarketScreener: redirección a otro instrumento")
+    price, stamp, confirmed = marketscreener_close_quote(response.text, now, baseline)
+    return quote_record(ticker, price, stamp, confirmed, baseline, now, "MARKETSCREENER USD PR")
+
+
 def build_snapshot(base, now, previous_snapshot=None):
     ctx = session_context(now)
     target = ctx["date"]
@@ -209,7 +222,7 @@ def build_snapshot(base, now, previous_snapshot=None):
             if ctx["close"] <= stamp <= now:
                 fmap[ticker] = quote_record(ticker, float(old["price_current"]), stamp, True, baseline[ticker], now, "CACHE CIERRE VERIFICADO")
                 continue
-        providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot, google_browser_snapshot, observed_google_snapshot]
+        providers = [liquid_snapshot, google_finance_snapshot] if ticker in LIQUID else [google_finance_snapshot, observed_google_snapshot, google_browser_snapshot, marketscreener_snapshot]
         for provider in providers:
             try:
                 quote = provider(ticker, now, baseline.get(ticker))
@@ -288,7 +301,7 @@ def build_snapshot(base, now, previous_snapshot=None):
         },
         "tickers": tickers,
         "weight_note": "Peso relativo del aporte absoluto; no representa tenencia de cartera.",
-        "source_live": "Cierre regular Yahoo con hora propia; Google Finance con precio y fecha del instrumento principal.",
+        "source_live": "Cierre regular Yahoo con hora propia; Google Finance con observación fechada; MarketScreener USD PR como respaldo de cierre validado.",
     }
     payload["close_consolidated"] = confirmed_close(payload)
     validate_snapshot(base, payload)
@@ -305,3 +318,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -8,7 +8,8 @@ from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 from build_fixed_models_intraday import build_snapshot, quote_record
-from fixed_market_quotes import google_html_quote, session_context, visible_google_stamp, yahoo_chart_quote
+from fixed_market_quotes import (google_html_quote, session_context, visible_google_stamp, yahoo_chart_quote,
+                                 marketscreener_close_quote)
 from fixed_model_contract import FACTORS, history_revision, recalculate, validate_history, validate_snapshot
 from reconcile_fixed_history import main as reconcile_files, write_rows
 
@@ -176,7 +177,7 @@ class ModelTests(unittest.TestCase):
 
     def test_missing_quote_cannot_become_current_close(self):
         base, _ = fixture()
-        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", side_effect=ValueError("missing")):
+        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.marketscreener_snapshot", side_effect=ValueError("missing")):
             snap = build_snapshot(base, NOW)
         self.assertEqual(snap["fresh_factors"], 4)
         self.assertFalse(snap["close_consolidated"])
@@ -184,7 +185,7 @@ class ModelTests(unittest.TestCase):
 
     def test_night_retry_keeps_four_confirmed_factors(self):
         base, _ = fixture()
-        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", side_effect=ValueError("missing")):
+        with patch("build_fixed_models_intraday.liquid_snapshot", provider), patch("build_fixed_models_intraday.google_finance_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.google_browser_snapshot", side_effect=ValueError("missing")), patch("build_fixed_models_intraday.marketscreener_snapshot", side_effect=ValueError("missing")):
             partial = build_snapshot(base, NOW)
         from datetime import timedelta
         with patch("build_fixed_models_intraday.liquid_snapshot", side_effect=AssertionError("already confirmed")) as liquid, patch("build_fixed_models_intraday.google_finance_snapshot", provider):
@@ -413,6 +414,49 @@ class QuoteTests(unittest.TestCase):
         self.assertEqual(after["bvl_phase"], "CERRADA")
 
 
+
+    def test_bvl_short_sessions_dec24_dec31(self):
+        for day, ny_close in ((24, 13), (31, 16)):
+            with self.subTest(day=day):
+                auction = session_context(datetime(2026, 12, day, 11, 55, tzinfo=NY))
+                self.assertEqual(auction["bvl_phase"], "SUBASTA DE CIERRE")
+                self.assertTrue(auction["bvl_market_open"])
+                closed = session_context(datetime(2026, 12, day, 12, 1, tzinfo=NY))
+                self.assertEqual(closed["bvl_close"].strftime("%H:%M"), "11:59")
+                self.assertFalse(closed["bvl_market_open"])
+                self.assertEqual(closed["bvl_phase"], "AFTER MARKET (CONDICIONAL)")
+                self.assertEqual(closed["close"].hour, ny_close)
+                self.assertTrue(closed["market_open"])
+                self.assertEqual(session_context(datetime(2026, 12, day, 12, 6, tzinfo=NY))["bvl_phase"], "CERRADA")
+        self.assertEqual(session_context(datetime(2026, 12, 28, 16, 10, tzinfo=NY))["bvl_close"].strftime("%H:%M"), "15:59")
+
+    def test_marketscreener_exact_dated_close(self):
+        # Minimal fixture matching the actual observed USD Price Return quote and two tables.
+        html = """<h1>Quotes S&amp;P Peru Select 20% Capped (USD) PR</h1>
+          <div>Real-time USA 04:47:19 2026-12-24 pm EST</div><div>357.76 PTS</div>
+          <table id="cotation-5days-table"><tr><th></th><th>2026-12-23</th><th>2026-12-24</th></tr>
+          <tr><td>Last</td><td>357.18</td><td>357.76</td></tr></table>
+          <table id="hdt"><tr><th>Date</th><th>Opening</th><th>High</th><th>Low</th><th>Close</th></tr>
+          <tr><td>2026-12-24</td><td>356.89</td><td>359.03</td><td>356.89</td><td>357.76</td></tr>
+          <tr><td>2026-12-23</td><td>352.73</td><td>357.63</td><td>351.74</td><td>357.18</td></tr></table>"""
+        now = datetime(2026, 12, 25, 16, 30, tzinfo=NY)
+        prev = {"date":"2026-12-23", "price":357.17999267578125}
+        price, stamp, confirmed = marketscreener_close_quote(html, now, prev)
+        self.assertEqual(price, 357.76)
+        self.assertEqual(stamp.isoformat(), "2026-12-24T16:47:19-05:00")
+        self.assertTrue(confirmed)
+        for bad in (html.replace("(USD) PR", "(USD) TR"), html.replace("(USD) PR", "(PEN) PR"),
+                    html.replace("04:47:19 2026-12-24 pm EST","11:47:19 2026-12-24 am EST"),
+                    html.replace("04:47:19 2026-12-24 pm EST","04:47:19 2026-12-23 pm EST"),
+                    html.replace("357.76 PTS","357.75 PTS"),
+                    html.replace("<td>357.18</td></tr></table>","<td>350.00</td></tr></table>")):
+            with self.assertRaises(ValueError):
+                marketscreener_close_quote(bad, now, prev)
+        with self.assertRaises(ValueError):
+            marketscreener_close_quote(html, datetime(2026,12,24,12,30,tzinfo=NY),prev)
+
+
+
 class PeruQuoteTests(unittest.TestCase):
     @patch("build_fixed_models_intraday.requests.get")
     def test_peru_identity_and_freshness(self, get):
@@ -439,3 +483,4 @@ class PeruQuoteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

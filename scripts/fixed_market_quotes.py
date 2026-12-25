@@ -11,6 +11,10 @@ from bs4 import BeautifulSoup
 
 NY = ZoneInfo("America/New_York")
 LIMA = ZoneInfo("America/Lima")
+# BVL: aviso oficial 02/12/2026, sesión continua especial del 24 y 31.
+# https://documents.bvl.com.pe/empresas/alertas/Aviso%20Horario%20Diciembre%202026.pdf
+BVL_SHORT_SESSIONS = {"2026-12-24", "2026-12-31"}
+MARKETSCREENER_SPBLSCUP_URL = "https://www.marketscreener.com/quote/index/S-P-PERU-SELECT-20-CAPPED-196411057/quotes/"
 SPBLSCUP_LABEL = r"S&P(?:\s*/\s*BVL)?\s+Per[uú]\s+Select\s+20\s*%\s+Capped(?:\s+Index)?\s*\(USD\)"
 
 
@@ -35,7 +39,12 @@ def session_context(now):
     shift = timedelta(hours=1) if opening.astimezone(NY).dst() else timedelta(0)
     def bvl_time(hour, minute):
         return (datetime.combine(session_date, time(hour, minute)) - shift).time()
-    bvl_close = datetime.combine(session_date, bvl_time(15, 59), tzinfo=LIMA)
+    short = session_date.isoformat() in BVL_SHORT_SESSIONS
+    # Horario especial publicado en hora de Lima; no depende del DST de NY.
+    regular_end = time(11, 50) if short else bvl_time(15, 50)
+    auction_end = time(11, 59) if short else bvl_time(15, 59)
+    after_end = time(12, 5) if short else bvl_time(16, 5)
+    bvl_close = datetime.combine(session_date, auction_end, tzinfo=LIMA)
     same_bvl_day = local_now.date() == session_date
     local_time = local_now.timetz().replace(tzinfo=None)
     if bvl_holiday or not same_bvl_day:
@@ -44,17 +53,17 @@ def session_context(now):
         bvl_phase = "PREAPERTURA NO INICIADA"
     elif local_time < bvl_time(9, 30):
         bvl_phase = "SUBASTA DE APERTURA"
-    elif local_time < bvl_time(15, 50):
+    elif local_time < regular_end:
         bvl_phase = "NEGOCIACIÓN REGULAR"
-    elif local_time < bvl_time(15, 59):
+    elif local_time < auction_end:
         bvl_phase = "SUBASTA DE CIERRE"
-    elif local_time < bvl_time(16, 5):
+    elif local_time < after_end:
         bvl_phase = "AFTER MARKET (CONDICIONAL)"
     else:
         bvl_phase = "CERRADA"
     bvl_market_open = (
         not bvl_holiday and same_bvl_day
-        and bvl_time(9, 15) <= local_time < bvl_time(15, 59)
+        and bvl_time(9, 15) <= local_time < auction_end
     )
     return {"date": session_date.isoformat(), "open": opening, "close": closing,
             "next_open": cal.session_open(following).to_pydatetime().astimezone(NY),
@@ -230,3 +239,60 @@ def google_html_quote(html, ticker, exchange, now):
     close_threshold = ctx["bvl_close"] if ticker == "SPBLSCUP" else ctx["close"]
     confirmed = stamp.date().isoformat() == ctx["date"] and now >= close_threshold and stamp >= close_threshold
     return price, stamp, confirmed
+
+
+
+def marketscreener_close_quote(html, now, baseline):
+    """Accept only the dated USD price-return close, never a sidebar, TR or stale quote."""
+    ctx = session_context(now)
+    # The source is a daily historical table, not an intraday feed.
+    # Allow the local closing auction its published extension of 60 seconds.
+    if now < max(ctx["close"], ctx["bvl_close"] + timedelta(minutes=1)):
+        raise ValueError("MarketScreener: solo cierre posterior a ambas sesiones")
+    soup = BeautifulSoup(html, "lxml")
+    heading = soup.find("h1")
+    if not heading or not re.fullmatch(r"Quotes\s+S&P\s+Peru\s+Select\s+20%\s+Capped\s+\(USD\)\s+PR",
+                                       " ".join(heading.get_text(" ", strip=True).split()), re.I):
+        raise ValueError("MarketScreener: instrumento distinto de USD PR")
+    # Use the exact date, time and timezone printed next to the primary quote.
+    # The historical OHLC row and the five-day table must agree.
+    text = " ".join(soup.get_text(" ", strip=True).split())
+    section = text.split(heading.get_text(" ", strip=True), 1)[-1][:1200]
+    match = re.search(r"(?:Real-time USA|Market Closed\s*-\s*USA)\s+(\d{2}:\d{2}:\d{2})\s+(\d{4}-\d{2}-\d{2})\s+(am|pm)\s+(EST|EDT)\b", section, re.I)
+    if not match:
+        raise ValueError("MarketScreener: sin fecha, hora y zona propias del índice")
+    clock, quote_date, ampm, zone = match.groups()
+    stamp = datetime.strptime(f"{quote_date} {clock} {ampm.upper()}", "%Y-%m-%d %I:%M:%S %p").replace(tzinfo=NY)
+    if (quote_date != ctx["date"] or stamp.tzname() != zone.upper()
+            or not ctx["bvl_close"] + timedelta(minutes=1) <= stamp <= now):
+        raise ValueError("MarketScreener: cotización fuera de fecha/hora de cierre")
+    header_price = re.search(r"([\d,]+\.\d+)\s+PTS\b", section[match.end():], re.I)
+    if not header_price:
+        raise ValueError("MarketScreener: sin precio principal")
+    price = float(header_price.group(1).replace(",", ""))
+
+    hist = soup.select_one("table.hdt, table#hdt")
+    if not hist:
+        raise ValueError("MarketScreener: sin histórico OHLC")
+    hist_rows = {}
+    for tr in hist.find_all("tr"):
+        cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
+        if len(cells) >= 5 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cells[0]):
+            hist_rows[cells[0]] = float(cells[4].replace(",", ""))
+    five = soup.select_one("table.cotation-5days-table, table#cotation-5days-table")
+    if not five:
+        raise ValueError("MarketScreener: sin tabla de cinco días")
+    table_rows = [[c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])] for tr in five.find_all("tr")]
+    dates = next((r for r in table_rows if quote_date in r), None)
+    lasts = next((r for r in table_rows if r and r[0].lower() == "last"), None)
+    if dates is not None and lasts is not None and len(dates) + 1 == len(lasts):
+        dates = [""] + dates
+    if dates is None or lasts is None or len(dates) != len(lasts):
+        raise ValueError("MarketScreener: fecha no asociada a precio")
+    # Previous close must be the same instrument as the validated baseline.
+    if baseline["date"] not in hist_rows or abs(hist_rows[baseline["date"]] - float(baseline["price"])) > 0.011:
+        raise ValueError("MarketScreener: cierre previo no coincide con la base")
+    if (not positive(price) or abs(hist_rows.get(quote_date, float("inf")) - price) > 1e-6
+            or abs(float(lasts[dates.index(quote_date)].replace(",", "")) - price) > 1e-6):
+        raise ValueError("MarketScreener: cierre no coincide entre tablas")
+    return price, stamp, True
