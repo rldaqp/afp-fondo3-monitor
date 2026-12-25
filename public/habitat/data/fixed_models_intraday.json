@@ -1,7 +1,7 @@
 {
   "fund": "HÁBITAT Fondo 3",
-  "generated_at_lima": "2026-12-24T19:17:48.726593-05:00",
-  "generated_at_ny": "2026-12-24T19:17:48.726593-05:00",
+  "generated_at_lima": "2026-12-25T01:31:43.033400-05:00",
+  "generated_at_ny": "2026-12-25T01:31:43.033400-05:00",
   "signal_date": "2026-12-24",
   "market_open": false,
   "session_open_ny": "2026-12-24T09:30:00-05:00",
@@ -27,14 +27,14 @@
       "return_intraday": 0.00043111393132733156,
       "vc_normalized_intraday": null,
       "vc_raw_intraday": 29.12218705837519,
-      "vc_raw_previous": 29.109637488118175,
+      "vc_raw_previous": 29.10963748811817,
       "normalized_base_vc": null,
       "normalized_base_date": "2026-12-23",
       "normalized_base_rule": "Sin base consecutiva para diagnóstico normalizado",
       "equation": "7.035150272160 − 0.010775269086×VC_SPY + 0.137746279523×VC_EEM − 0.074302931567×VC_MCHI + 0.020825513802×VC_QQQ + 0.032349238931×VC_SPBLSCUP"
     },
     "retornos": {
-      "return_intraday": 0.0003961386302001062,
+      "return_intraday": 0.00039613863020010085,
       "vc_intraday": 29.009596711360633,
       "base_vc": 28.998109440008676,
       "base_date": "2026-12-23",
@@ -55,12 +55,12 @@
       "previous_close_date": "2026-12-23",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO SPY · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": -0.01077526908648443,
-      "return_coefficient": -0.15549561844963866,
-      "level_contribution": -7.97617743588837,
-      "return_contribution": -0.0012258581343644358,
-      "level_weight_abs_pct": 17.680429145414305,
-      "return_weight_abs_pct": 26.20470513895747
+      "level_coefficient": -0.010775269086484445,
+      "return_coefficient": -0.15549561844963894,
+      "level_contribution": -7.976177435888381,
+      "return_contribution": -0.0012258581343644382,
+      "level_weight_abs_pct": 17.68042914541432,
+      "return_weight_abs_pct": 26.2047051389575
     },
     {
       "ticker": "EEM",
@@ -74,12 +74,12 @@
       "previous_close_date": "2026-12-23",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO EEM · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": 0.13774627952313667,
-      "return_coefficient": 0.44069886556878385,
-      "level_contribution": 7.866690023566335,
-      "return_contribution": 0.0013157606983036348,
-      "level_weight_abs_pct": 17.437733386520506,
-      "return_weight_abs_pct": 28.126518204614054
+      "level_coefficient": 0.13774627952313687,
+      "return_coefficient": 0.44069886556878357,
+      "level_contribution": 7.866690023566346,
+      "return_contribution": 0.001315760698303634,
+      "level_weight_abs_pct": 17.437733386520524,
+      "return_weight_abs_pct": 28.126518204614015
     },
     {
       "ticker": "MCHI",
@@ -93,12 +93,12 @@
       "previous_close_date": "2026-12-23",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO MCHI · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": -0.07430293156659035,
-      "return_coefficient": -0.11574925131140515,
-      "level_contribution": -3.5368195425697007,
-      "return_contribution": -0.0007587684762160692,
-      "level_weight_abs_pct": 7.839906750464045,
-      "return_weight_abs_pct": 16.21990639095196
+      "level_coefficient": -0.07430293156659025,
+      "return_coefficient": -0.1157492513114052,
+      "level_contribution": -3.5368195425696958,
+      "return_contribution": -0.0007587684762160697,
+      "level_weight_abs_pct": 7.839906750464029,
+      "return_weight_abs_pct": 16.219906390951955
     },
     {
       "ticker": "QQQ",
@@ -112,11 +112,11 @@
       "previous_close_date": "2026-12-23",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "YAHOO QQQ · CIERRE REGULAR CONFIRMADO",
-      "level_coefficient": 0.020825513801599846,
-      "return_coefficient": 0.2606172544684653,
-      "level_contribution": 14.17884281668124,
-      "return_contribution": 0.0013776204300466925,
-      "level_weight_abs_pct": 31.429594915522102,
+      "level_coefficient": 0.02082551380159986,
+      "return_coefficient": 0.2606172544684655,
+      "level_contribution": 14.178842816681248,
+      "return_contribution": 0.0013776204300466935,
+      "level_weight_abs_pct": 31.42959491552211,
       "return_weight_abs_pct": 29.448870265476522
     },
     {
@@ -131,11 +131,11 @@
       "previous_close_date": "2026-12-23",
       "previous_close_basis": "CIERRE BASE FIJA",
       "source": "CIERRE PREVIO · FALLBACK NO ACTUAL",
-      "level_coefficient": 0.03234923893095623,
-      "return_coefficient": 0.24925578569276577,
-      "level_contribution": 11.554500924426044,
+      "level_coefficient": 0.0323492389309562,
+      "return_coefficient": 0.24925578569276466,
+      "level_contribution": 11.554500924426035,
       "return_contribution": 0.0,
-      "level_weight_abs_pct": 25.612335802079045,
+      "level_weight_abs_pct": 25.612335802079016,
       "return_weight_abs_pct": 0.0
     }
   ],
