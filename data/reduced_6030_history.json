@@ -2,7 +2,7 @@
   "model": "OLS 60/30 sin NEM ni FCX + QQQ",
   "rule": "Backtest: coeficientes estimados con 60 observaciones y congelados 30; SBS solo evalua dentro de cada bloque. Operativo: cadena ciega desde el ancla del ciclo.",
   "first_date": "2025-05-19",
-  "last_date": "2026-12-25",
+  "last_date": "2026-12-24",
   "backtest_history": [
     {
       "fecha": "2025-05-19",
@@ -7032,24 +7032,10 @@
       "cycle_start": "2026-11-16",
       "train_start": "2026-08-20",
       "train_end": "2026-11-13",
-      "challenger_vc": 60.600806212144185,
-      "challenger_return": 0.0013450908302685,
-      "official_vc": 71.57694975411691,
-      "official_return": 0.0022767776545722,
-      "actual_vc": null,
-      "challenger_abs_error": null,
-      "official_abs_error": null
-    },
-    {
-      "fecha": "2026-12-25",
-      "source": "SOMBRA OPERATIVA 60/30",
-      "cycle_start": "2026-11-16",
-      "train_start": "2026-08-20",
-      "train_end": "2026-11-13",
-      "challenger_vc": 60.66225210448369,
-      "challenger_return": 0.0010139451301094,
-      "official_vc": 71.41448703245017,
-      "official_return": 1.8467763984077049e-06,
+      "challenger_vc": 60.55361359552194,
+      "challenger_return": 0.000565297657011,
+      "official_vc": 71.57429408919685,
+      "official_return": 0.0022395909444968,
       "actual_vc": null,
       "challenger_abs_error": null,
       "official_abs_error": null

@@ -1,33 +1,33 @@
 {
-  "generated_at_lima": "2026-12-25T18:28:23.214142-05:00",
-  "signal_date": "2026-12-25",
-  "mode": "INTRADIA PROVISIONAL - ULTIMO CORTE",
+  "generated_at_lima": "2026-12-28T18:16:47.371214-05:00",
+  "signal_date": "2026-12-24",
+  "mode": "CIERRE DIARIO",
   "market_open": false,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": 1.8467763984077049e-06,
-    "signal": "NEUTRO",
-    "vc_estimated": 71.41448703245017
+    "return_estimated": 0.002239590944496861,
+    "signal": "SUBE",
+    "vc_estimated": 71.57429408919685
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": 0.0010139451301094879,
-    "signal": "SUBE",
-    "vc_estimated": 60.66225210448369,
+    "return_estimated": 0.000565297657011091,
+    "signal": "NEUTRO",
+    "vc_estimated": 60.55361359552194,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": false,
-    "vc_difference": -10.752234927966477,
-    "return_difference_pp": 0.10120983537110803
+    "vc_difference": -11.020680493674917,
+    "return_difference_pp": -0.167429328748577
   },
   "cycle": {
     "train_window": 60,
     "freeze_horizon": 30,
     "cycle_start": "2026-11-16",
-    "cycle_day": 29,
+    "cycle_day": 28,
     "anchor_date": "2026-11-13",
     "anchor_vc": 63.9162655,
     "train_start": "2026-08-20",
@@ -44,8 +44,8 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": -0.00010282492429547485,
-    "source": "ULTIMO CORTE YAHOO"
+    "return": 0.005286030532177133,
+    "source": "CIERRE DIARIO YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
@@ -67,7 +67,7 @@
   },
   "forward_sbs": {
     "evaluated": 87,
-    "pending": 4,
+    "pending": 3,
     "challenger_vc_mae": 0.719374380525197,
     "official_vc_mae": 4.51631712804346
   },
