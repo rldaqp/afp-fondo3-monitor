@@ -1,12 +1,12 @@
 {
-  "generated_at_lima": "2026-12-29T15:41:30.520106-05:00",
+  "generated_at_lima": "2026-12-29T16:15:13.693576-05:00",
   "mode": "INTRADÍA PROVISIONAL",
-  "market_open": true,
+  "market_open": false,
   "signal_date": "2026-12-29",
-  "vc_base": 28.903486838019937,
-  "vc_estimated": 28.861438188342213,
-  "return_estimated": -0.0014547950533917746,
-  "signal": "BAJA",
+  "vc_base": 29.018773809614267,
+  "vc_estimated": 29.086092723310603,
+  "return_estimated": 0.0023198400503756903,
+  "signal": "SUBE",
   "assets": [
     {
       "serie": "SPY",
@@ -14,8 +14,8 @@
       "timestamp": "2026-12-29T15:40:00-05:00",
       "precio_anterior": 738.5800170898438,
       "precio_actual": 736.3099975585938,
-      "retorno": -0.0030734916714838523,
-      "retorno_modelo": -0.0030734916714838523,
+      "retorno": -0.0031276198991893045,
+      "retorno_modelo": -0.0031276198991893045,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -25,8 +25,8 @@
       "timestamp": "2026-12-29T15:40:00-05:00",
       "precio_anterior": 107.9800033569336,
       "precio_actual": 106.61499786376953,
-      "retorno": -0.012641280336433858,
-      "retorno_modelo": -0.012641280336433858,
+      "retorno": -0.014817614871030504,
+      "retorno_modelo": -0.014817614871030504,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -36,8 +36,8 @@
       "timestamp": "2026-12-29T15:40:00-05:00",
       "precio_anterior": 51.470001220703125,
       "precio_actual": 50.959999084472656,
-      "retorno": -0.009908725940059426,
-      "retorno_modelo": -0.009908725940059426,
+      "retorno": -0.013600169930788497,
+      "retorno_modelo": -0.013600169930788497,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -47,8 +47,8 @@
       "timestamp": "2026-12-29T15:15:00-05:00",
       "precio_anterior": 73.08000183105469,
       "precio_actual": 72.66999816894531,
-      "retorno": -0.00561034006344463,
-      "retorno_modelo": -0.00561034006344463,
+      "retorno": -0.009441740888312844,
+      "retorno_modelo": -0.009441740888312844,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -58,8 +58,8 @@
       "timestamp": "2026-12-29T15:40:00-05:00",
       "precio_anterior": 46.88999938964844,
       "precio_actual": 46.6150016784668,
-      "retorno": -0.005864741197722179,
-      "retorno_modelo": -0.005864741197722179,
+      "retorno": -0.005544856577468837,
+      "retorno_modelo": -0.005544856577468837,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -69,8 +69,8 @@
       "timestamp": "2026-12-29T15:40:00-05:00",
       "precio_anterior": 56.77000045776367,
       "precio_actual": 56.720001220703125,
-      "retorno": -0.0008807334271160316,
-      "retorno_modelo": -0.0008807334271160316,
+      "retorno": -0.0007046136199541086,
+      "retorno_modelo": -0.0007046136199541086,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -80,18 +80,19 @@
       "timestamp": "2026-12-29T15:10:00-05:00",
       "precio_anterior": 3.483099937438965,
       "precio_actual": 3.4971001148223877,
-      "retorno": 0.004019458997698733,
-      "retorno_modelo": 0.004019458997698733,
+      "retorno": 0.03391420794362743,
+      "retorno_modelo": 0.03391420794362743,
       "estado": "YAHOO PEN=X · PROVISIONAL · USADO POR MODELO",
       "usado_modelo": true
     }
   ],
-  "action": "ESPERAR",
+  "action": "CIERRE",
   "engine": "LIVE HABITAT INDEPENDIENTE",
-  "fx_fresh": false,
+  "warning": null,
   "fx_source": "YAHOO PEN=X PROVISIONAL",
   "fx_provisional": true,
   "fx_rule": "Histórico/entrenamiento: BCRP. Predicción: BCRP si existe; si está rezagado, Yahoo PEN=X provisional; 0 % solo si ambas fuentes faltan.",
-  "checked_at_lima": null,
-  "note": "Snapshot calculado con los coeficientes propios de Habitat y los mismos retornos de mercado del motor en vivo."
+  "model_snapshot_source": "PREDICCION OLS EXACTA DE HÁBITAT",
+  "model_snapshot_date": "2026-12-29",
+  "note": "Cierre diario de Hábitat alineado con el OLS exacto del mismo día."
 }

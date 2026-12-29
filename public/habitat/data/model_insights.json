@@ -1,88 +1,88 @@
 {
-  "generated_for": "2026-12-28",
-  "current_signal": "BAJA",
+  "generated_for": "2026-12-29",
+  "current_signal": "SUBE",
   "confidence": {
-    "historical_accuracy": 0.8604651162790697,
-    "n": 43,
-    "label": "BAJA",
+    "historical_accuracy": 0.9459459459459459,
+    "n": 37,
+    "label": "SUBE",
     "description": "Aciertos históricos de la misma clase de señal; no es garantía futura."
   },
   "performance": {
     "window_n": 90,
-    "classification_accuracy": 0.8666666666666667,
-    "mae_return_pp": 0.31894973726198267,
+    "classification_accuracy": 0.8555555555555555,
+    "mae_return_pp": 0.30615574479435226,
     "sube_n": 37,
-    "sube_accuracy": 0.972972972972973,
+    "sube_accuracy": 0.9459459459459459,
     "baja_n": 43,
     "baja_accuracy": 0.8604651162790697,
     "neutro_n": 10,
     "neutro_accuracy": 0.5
   },
   "uncertainty": {
-    "relative_q80": 0.0047552833977581085,
+    "relative_q80": 0.0046655219256516575,
     "label": "Banda empírica 80%"
   },
   "benchmarks": {
-    "zero_change_mae_pp": 1.0164523891491934,
-    "ols_mae_pp": 0.31894973726198267,
-    "ols_mae_improvement_vs_zero": 0.6862128116704465
+    "zero_change_mae_pp": 1.0094787139665151,
+    "ols_mae_pp": 0.30615574479435226,
+    "ols_mae_improvement_vs_zero": 0.6967189693466804
   },
   "contributions": [
     {
-      "feature": "ret_EEM",
-      "label": "EEM",
-      "value": -0.005953425826548897,
-      "coefficient": 0.5271247487856707,
-      "contribution_pp": -0.31381980932337117
-    },
-    {
-      "feature": "ret_MCHI",
-      "label": "MCHI",
-      "value": -0.014915947630936732,
-      "coefficient": -0.1368750369912272,
-      "contribution_pp": 0.20416208837436728
+      "feature": "ret_USD_PEN",
+      "label": "USD/PEN",
+      "value": 0.03391420794362743,
+      "coefficient": 0.14456180398478272,
+      "contribution_pp": 0.4902699081045829
     },
     {
       "feature": "ret_EPU",
       "label": "EPU",
-      "value": -0.014031312425650255,
-      "coefficient": 0.1308109500071092,
-      "contribution_pp": -0.18354493082458656
+      "value": -0.009441740888312844,
+      "coefficient": 0.12283791501174143,
+      "contribution_pp": -0.11598037648014572
+    },
+    {
+      "feature": "ret_MCHI",
+      "label": "MCHI",
+      "value": -0.005544856577468837,
+      "coefficient": -0.13430320845624769,
+      "contribution_pp": 0.07446920287837934
+    },
+    {
+      "feature": "ret_NEM",
+      "label": "NEM",
+      "value": -0.014817614871030504,
+      "coefficient": 0.03868021870396743,
+      "contribution_pp": -0.057314858388261995
     },
     {
       "feature": "intercept",
       "label": "Base",
       "value": 1.0,
-      "coefficient": -0.0006465001852197752,
-      "contribution_pp": -0.06465001852197752
-    },
-    {
-      "feature": "ret_USD_PEN",
-      "label": "USD/PEN",
-      "value": 0.002809141454243269,
-      "coefficient": 0.13689535460898372,
-      "contribution_pp": 0.038455841552542856
-    },
-    {
-      "feature": "ret_SPY",
-      "label": "SPY",
-      "value": -0.002228987507181812,
-      "coefficient": 0.13052873354042643,
-      "contribution_pp": -0.029094691638987414
-    },
-    {
-      "feature": "ret_NEM",
-      "label": "NEM",
-      "value": -0.006532331111643974,
-      "coefficient": 0.02406013726653372,
-      "contribution_pp": -0.015716878321660282
+      "coefficient": -0.0004552838977197449,
+      "contribution_pp": -0.045528389771974494
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
-      "value": 0.005666293743613382,
-      "coefficient": 0.02601712746087942,
-      "contribution_pp": 0.014742068655837298
+      "value": -0.013600169930788497,
+      "coefficient": 0.032374321150936615,
+      "contribution_pp": -0.04402962690466582
+    },
+    {
+      "feature": "ret_EEM",
+      "label": "EEM",
+      "value": -0.0007046136199541086,
+      "coefficient": 0.532863568927636,
+      "contribution_pp": -0.03754629282437673
+    },
+    {
+      "feature": "ret_SPY",
+      "label": "SPY",
+      "value": -0.0031276198991893045,
+      "coefficient": 0.10345106700579314,
+      "contribution_pp": -0.03235556157596847
     }
   ],
   "quality": {
@@ -90,7 +90,7 @@
     "warnings": [],
     "critical": [],
     "training_n": 90,
-    "latest_sbs_date": "2026-12-21",
+    "latest_sbs_date": "2026-12-24",
     "fx_provisional": true
   },
   "challenger_huber": {
