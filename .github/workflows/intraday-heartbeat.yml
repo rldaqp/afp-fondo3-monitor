@@ -33,7 +33,7 @@ concurrency:
 jobs:
   heartbeat:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Iniciar la consulta de índices y premercado
         continue-on-error: true
@@ -44,11 +44,27 @@ jobs:
           gh workflow run update-international-markets.yml --repo "$GITHUB_REPOSITORY" \
             --ref migracion-github-actions -f force_refresh=false
 
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: migracion-github-actions
-          persist-credentials: false
+      # No bloquear el relevo descargando el historial y los datos del visor.
+      - name: Descargar supervisor y pruebas de la misma revisión
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p scripts
+          for attempt in 1 2 3; do
+            if revision=$(timeout 12s gh api "repos/$GITHUB_REPOSITORY/commits/migracion-github-actions" --jq .sha) &&
+               [[ "$revision" =~ ^[0-9a-f]{40}$ ]] &&
+               timeout 18s gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/scripts/profuturo_watchdog.py?ref=$revision" > scripts/profuturo_watchdog.py &&
+               timeout 18s gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/scripts/test_profuturo_watchdog.py?ref=$revision" > scripts/test_profuturo_watchdog.py &&
+               test -s scripts/profuturo_watchdog.py && test -s scripts/test_profuturo_watchdog.py; then
+              echo "Supervisor: $revision"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
 
       - name: Python
         uses: actions/setup-python@v5
