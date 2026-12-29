@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-29T15:57:02.535568-05:00",
+  "generated_at_lima": "2026-12-29T16:02:08.379270-05:00",
   "model_version": "v7-wls15-both",
   "history_start": "2026-01-05",
   "training": {
@@ -106,10 +106,10 @@
     }
   },
   "latest": {
-    "market_date": "2026-12-28",
-    "vc_niveles": 61.43641784270627,
-    "ret_vc_estimado": -0.002769870339896481,
-    "vc_retornos": 61.51900084828942,
+    "market_date": "2026-12-29",
+    "vc_niveles": 61.27886023665242,
+    "ret_vc_estimado": 0.0008035274018971019,
+    "vc_retornos": 61.56843305120836,
     "latest_sbs_date": "2026-12-24",
     "latest_sbs_vc": 61.6898738
   },
@@ -4182,6 +4182,23 @@
       "error_niveles_pct": null,
       "error_retornos_pct": null,
       "level_previous": 61.65821890341403
+    },
+    {
+      "fecha": "2026-12-29",
+      "fase": "PROYECCIÓN",
+      "SPY": 736.23,
+      "EEM": 56.73,
+      "MCHI": 46.63,
+      "QQQ": 674.72,
+      "SPBLSCUP": 351.75,
+      "source": "CIERRE REGULAR VERIFICADO · 5/5 CON FECHA PROPIA",
+      "vc_sbs": null,
+      "vc_niveles": 61.27886023665242,
+      "ret_vc_estimado": 0.0008035274018971019,
+      "vc_retornos": 61.56843305120836,
+      "error_niveles_pct": null,
+      "error_retornos_pct": null,
+      "level_previous": 61.3637441974615
     }
   ],
   "level_fits": {
@@ -4268,6 +4285,20 @@
       "end": "2026-12-21",
       "n": 15,
       "r2": 0.9783036539115794
+    },
+    "2026-12-29": {
+      "coefficients": {
+        "intercept": 16.505330871842844,
+        "SPY": -0.007371123116828564,
+        "EEM": 0.47251813841493556,
+        "MCHI": -0.229717029844908,
+        "QQQ": 0.03085517199719844,
+        "SPBLSCUP": 0.03777546779403357
+      },
+      "start": "2026-12-04",
+      "end": "2026-12-24",
+      "n": 15,
+      "r2": 0.9868351327289042
     }
   },
   "return_fits": {
@@ -4360,7 +4391,22 @@
       "n": 15,
       "decay_sessions": 12,
       "r2": 0.9507187519876152
+    },
+    "2026-12-29": {
+      "coefficients": {
+        "intercept": 0.0012043570720740699,
+        "SPY": -0.11063410109119073,
+        "EEM": 0.5332980191241447,
+        "MCHI": -0.28278078873464274,
+        "QQQ": 0.2381564351780646,
+        "SPBLSCUP": 0.3516525298114298
+      },
+      "start": "2026-12-04",
+      "end": "2026-12-24",
+      "n": 15,
+      "decay_sessions": 12,
+      "r2": 0.97586049417824
     }
   },
-  "data_revision": "6e1d734208d04d3d09bee9c1fcb7fba452ffab02f9ab8c47cf31eba39c5cb0eb"
+  "data_revision": "42aa42befbeed98635706d90d85c3da7baec48d2dcd017ddb2994458110dfb53"
 }
