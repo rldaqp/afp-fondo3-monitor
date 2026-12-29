@@ -1,5 +1,5 @@
 {
-  "generated_at_lima": "2026-12-29T11:12:49.786774-05:00",
+  "generated_at_lima": "2026-12-29T11:19:23.677007-05:00",
   "model_version": "v7-wls15-both",
   "history_start": "2026-01-05",
   "training": {
@@ -26,18 +26,18 @@
   "models": {
     "niveles": {
       "coefficients": {
-        "intercept": 20.8939388320159,
-        "SPY": -0.0006868411207578872,
-        "EEM": 0.34425488892518114,
-        "MCHI": -0.2841239288173884,
-        "QQQ": 0.027755917552165058,
-        "SPBLSCUP": 0.04539149840877409
+        "intercept": 16.505330871842162,
+        "SPY": -0.007371123116829068,
+        "EEM": 0.4725181384149387,
+        "MCHI": -0.22971702984490977,
+        "QQQ": 0.030855171997198918,
+        "SPBLSCUP": 0.03777546779403532
       },
-      "start": "2026-12-01",
-      "end": "2026-12-21",
+      "start": "2026-12-04",
+      "end": "2026-12-24",
       "n": 15,
-      "r2": 0.9783036539115794,
-      "equation": "VC = 20.8939388320 -0.0006868411·SPY +0.3442548889·EEM -0.2841239288·MCHI +0.0277559176·QQQ +0.0453914984·SPBLSCUP",
+      "r2": 0.9868351327289042,
+      "equation": "VC = 16.5053308718 -0.0073711231·SPY +0.4725181384·EEM -0.2297170298·MCHI +0.0308551720·QQQ +0.0377754678·SPBLSCUP",
       "target": "2026-12-29",
       "historical_ols_coefficients": {
         "intercept": 13.889350161777259,
@@ -53,19 +53,19 @@
     },
     "retornos": {
       "coefficients": {
-        "intercept": 0.0005624506432586781,
-        "SPY": 0.27638561888325464,
-        "EEM": 0.43113586598813836,
-        "MCHI": -0.21077793809033682,
-        "QQQ": 0.05099506435528814,
-        "SPBLSCUP": 0.20552754143786653
+        "intercept": 0.0012043570720740677,
+        "SPY": -0.11063410109119073,
+        "EEM": 0.5332980191241443,
+        "MCHI": -0.28278078873464224,
+        "QQQ": 0.2381564351780649,
+        "SPBLSCUP": 0.35165252981142964
       },
-      "start": "2026-12-01",
-      "end": "2026-12-21",
+      "start": "2026-12-04",
+      "end": "2026-12-24",
       "n": 15,
       "decay_sessions": 12,
-      "r2": 0.9507187519876152,
-      "equation": "RVC = 0.0005624506 +0.2763856189·RSPY +0.4311358660·REEM -0.2107779381·RMCHI +0.0509950644·RQQQ +0.2055275414·RSPBLSCUP",
+      "r2": 0.9758604941782398,
+      "equation": "RVC = 0.0012043571 -0.1106341011·RSPY +0.5332980191·REEM -0.2827807887·RMCHI +0.2381564352·RQQQ +0.3516525298·RSPBLSCUP",
       "target": "2026-12-29",
       "historical_ols_coefficients": {
         "intercept": 0.00010815547793719166,
@@ -82,14 +82,14 @@
   "metrics": {
     "validation_from_2026_08_18": {
       "niveles": {
-        "n": 57,
-        "mae_pct": 1.0064118800439752,
-        "rmse_pct": 1.134526024638281
+        "n": 60,
+        "mae_pct": 0.9606454015582957,
+        "rmse_pct": 1.1060875565518615
       },
       "retornos": {
-        "n": 57,
-        "mae_pct": 0.5011846066939021,
-        "rmse_pct": 0.6910633574636136
+        "n": 60,
+        "mae_pct": 0.48840587384743267,
+        "rmse_pct": 0.6765881227663295
       }
     },
     "retrospective_before_2026_07_07": {
@@ -109,9 +109,9 @@
     "market_date": "2026-12-28",
     "vc_niveles": 61.43641784270627,
     "ret_vc_estimado": -0.002769870339896481,
-    "vc_retornos": 61.71254265069986,
-    "latest_sbs_date": "2026-12-21",
-    "latest_sbs_vc": 61.7792062
+    "vc_retornos": 61.51900084828942,
+    "latest_sbs_date": "2026-12-24",
+    "latest_sbs_vc": 61.6898738
   },
   "sources": {
     "SPY_EEM_MCHI_QQQ": "Yahoo Finance · cierre diario no ajustado",
@@ -4117,53 +4117,53 @@
     },
     {
       "fecha": "2026-12-22",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 728.7000122070312,
       "EEM": 56.689998626708984,
       "MCHI": 46.900001525878906,
       "QQQ": 669.1900024414062,
       "SPBLSCUP": 352.7300109863281,
       "source": "GOOGLE FINANCE · SNAPSHOT FIJO DE CIERRE · FECHA COINCIDENTE",
-      "vc_sbs": null,
+      "vc_sbs": 61.0416164,
       "vc_niveles": 61.15464365291015,
       "ret_vc_estimado": -0.0075992666338032125,
       "vc_retornos": 61.30972953966149,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null,
+      "error_niveles_pct": 0.18516425280989957,
+      "error_retornos_pct": 0.43923007854931306,
       "level_previous": 61.7567745319226
     },
     {
       "fecha": "2026-12-23",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 734.4400024414062,
       "EEM": 56.939998626708984,
       "MCHI": 47.290000915527344,
       "QQQ": 677.260009765625,
       "SPBLSCUP": 357.17999267578125,
       "source": "GOOGLE FINANCE · SNAPSHOT FIJO DE CIERRE · FECHA COINCIDENTE",
-      "vc_sbs": null,
+      "vc_sbs": 61.543426,
       "vc_niveles": 61.56605534797162,
       "ret_vc_estimado": 0.006095968732445858,
-      "vc_retornos": 61.68347173392997,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null,
+      "vc_retornos": 61.41372418495235,
+      "error_niveles_pct": 0.03676972414832225,
+      "error_retornos_pct": -0.21074844784826352,
       "level_previous": 61.16876045117707
     },
     {
       "fecha": "2026-12-24",
-      "fase": "PROYECCIÓN",
+      "fase": "VALIDACIÓN",
       "SPY": 740.22998046875,
       "EEM": 57.11000061035156,
       "MCHI": 47.599998474121094,
       "QQQ": 680.8400268554688,
       "SPBLSCUP": 357.76,
       "source": "GOOGLE FINANCE · SNAPSHOT FIJO DE CIERRE · FECHA COINCIDENTE",
-      "vc_sbs": null,
+      "vc_sbs": 61.6898738,
       "vc_niveles": 61.65821890341403,
       "ret_vc_estimado": 0.0032501647127695654,
-      "vc_retornos": 61.88395317712071,
-      "error_niveles_pct": null,
-      "error_retornos_pct": null,
+      "vc_retornos": 61.743452271488145,
+      "error_niveles_pct": -0.05131295403293379,
+      "error_retornos_pct": 0.08685132289596442,
       "level_previous": 61.56605534797162
     },
     {
@@ -4178,7 +4178,7 @@
       "vc_sbs": null,
       "vc_niveles": 61.43641784270627,
       "ret_vc_estimado": -0.002769870339896481,
-      "vc_retornos": 61.71254265069986,
+      "vc_retornos": 61.51900084828942,
       "error_niveles_pct": null,
       "error_retornos_pct": null,
       "level_previous": 61.65821890341403
@@ -4362,5 +4362,5 @@
       "r2": 0.9507187519876152
     }
   },
-  "data_revision": "50448a7058eb4493b9e58786579fdd2901797e667f656ce03fbd4aa23415fa2e"
+  "data_revision": "c25dc2e9f6175d9bbe8f441c6ab45f96b69e6e3e6fb85578bfc7763b89ce3d93"
 }
