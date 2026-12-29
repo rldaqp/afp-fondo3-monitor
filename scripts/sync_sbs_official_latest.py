@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import math
+import os
 import re
 import unicodedata
 from datetime import datetime
@@ -209,7 +211,30 @@ def main() -> None:
     except Exception as first:
         print(f"SBS requests no disponible: {type(first).__name__}: {first}")
         method = "SELENIUM"
-        html = fetch_selenium()
+        try:
+            html = fetch_selenium()
+        except Exception as outage:
+            # Only the live monitor can proceed with a verified, dated reference.
+            if os.environ.get("GITHUB_WORKFLOW") != "Actualizar intradia modelos fijos":
+                raise
+            status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+            saved = load_saved().sort_values("fecha")
+            if saved.empty:
+                raise
+            last = saved.iloc[-1]
+            date = last["fecha"].strftime("%Y-%m-%d")
+            value = float(last["valor_cuota"])
+            if (date != status["latest_remote_date"] or not math.isfinite(value)
+                    or value <= 0 or not math.isclose(value, float(status["latest_remote_vc_profuturo_f3"]),
+                                                       rel_tol=0, abs_tol=1e-8)):
+                raise
+            # Keep checked_at_lima and latest_remote_* from the last successful query.
+            status.update(updated=False, sync_pending=True,
+                          failed_at_lima=datetime.now(LIMA).isoformat(),
+                          last_error=type(outage).__name__)
+            STATUS_PATH.write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"::warning::SBS no disponible; se conserva el VC confirmado del {date}. Sin nuevo VC oficial.")
+            return
 
     remote = parse_sbs_html(html)
     saved = load_saved()
