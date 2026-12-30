@@ -1,12 +1,12 @@
 {
-  "generated_at_lima": "2026-12-29T16:02:06.261073-05:00",
-  "generated_at_ny": "2026-12-29T16:02:06.261073-05:00",
+  "generated_at_lima": "2026-12-29T20:17:23.719878-05:00",
+  "generated_at_ny": "2026-12-29T20:17:23.719878-05:00",
   "signal_date": "2026-12-29",
   "market_open": false,
   "session_open_ny": "2026-12-29T09:30:00-05:00",
   "session_close_ny": "2026-12-29T16:00:00-05:00",
   "bvl_market_open": false,
-  "bvl_phase": "AFTER MARKET (CONDICIONAL)",
+  "bvl_phase": "CERRADA",
   "bvl_session_close_lima": "2026-12-29T15:59:00-05:00",
   "next_session_open_ny": "2026-12-30T09:30:00-05:00",
   "next_session_close_ny": "2026-12-30T16:00:00-05:00",
@@ -15,18 +15,18 @@
   "fresh_factors": 5,
   "total_factors": 5,
   "problems": [],
-  "base_revision": "42aa42befbeed98635706d90d85c3da7baec48d2dcd017ddb2994458110dfb53",
+  "base_revision": "d3c3799c08a54b4ebff78991ee1fc626710baebb32df8dd89a15d6bea9e2d7c4",
   "latest_sbs_date": "2026-12-24",
   "latest_sbs_vc": 61.6898738,
   "previous_close_rule": "Cierre regular validado de la sesión anterior; sin reutilizar otra fecha.",
   "models": {
     "niveles": {
-      "vc_intraday": 61.27886023665242,
+      "vc_intraday": 61.26752805744053,
       "equation": "VC = 16.5053308718 -0.0073711231·SPY +0.4725181384·EEM -0.2297170298·MCHI +0.0308551720·QQQ +0.0377754678·SPBLSCUP"
     },
     "retornos": {
-      "return_intraday": 0.0008035274018971019,
-      "vc_intraday": 61.56843305120836,
+      "return_intraday": 0.0005040994349332787,
+      "vc_intraday": 61.550012541854706,
       "base_vc": 61.51900084828942,
       "base_date": "2026-12-28",
       "base_rule": "VC estimado por retornos de la sesión anterior",
@@ -50,9 +50,9 @@
       "return_coefficient": -0.11063410109119073,
       "level_contribution": -5.426841972302693,
       "return_contribution": 0.00035201606091133633,
-      "level_weight_abs_pct": 7.0432161673612,
-      "return_weight_abs_pct": 8.300635789376203,
-      "source": "YAHOO SPY · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
+      "level_weight_abs_pct": 7.044252196982644,
+      "return_weight_abs_pct": 7.753212901917263,
+      "source": "CACHE CIERRE VERIFICADO SPY · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
       "ticker": "EEM",
@@ -70,9 +70,9 @@
       "return_coefficient": 0.5332980191241447,
       "level_contribution": 26.805953992279292,
       "return_contribution": -0.00037576474753239867,
-      "level_weight_abs_pct": 34.79005460331309,
-      "return_weight_abs_pct": 8.860636368915447,
-      "source": "YAHOO EEM · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
+      "level_weight_abs_pct": 34.79517208462337,
+      "return_weight_abs_pct": 8.276281715985913,
+      "source": "CACHE CIERRE VERIFICADO EEM · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
       "ticker": "MCHI",
@@ -90,9 +90,9 @@
       "return_coefficient": -0.28278078873464274,
       "level_contribution": -10.711705101668061,
       "return_contribution": 0.0015679853579085477,
-      "level_weight_abs_pct": 13.902165372997125,
-      "return_weight_abs_pct": 36.973527132194555,
-      "source": "YAHOO MCHI · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
+      "level_weight_abs_pct": 13.904210327288801,
+      "return_weight_abs_pct": 34.53514102589746,
+      "source": "CACHE CIERRE VERIFICADO MCHI · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
       "ticker": "QQQ",
@@ -110,28 +110,28 @@
       "return_coefficient": 0.2381564351780646,
       "level_contribution": 20.81860164994973,
       "return_contribution": -0.0013861138293803428,
-      "level_weight_abs_pct": 27.019381155954527,
-      "return_weight_abs_pct": 32.68494633601886,
-      "source": "YAHOO QQQ · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
+      "level_weight_abs_pct": 27.0233556015154,
+      "return_weight_abs_pct": 30.52939004446296,
+      "source": "CACHE CIERRE VERIFICADO QQQ · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     },
     {
       "ticker": "SPBLSCUP",
       "timestamp": "2026-12-29",
-      "quote_timestamp": "2026-12-29T16:02:03-05:00",
+      "quote_timestamp": "2026-12-29T16:00:00-05:00",
       "fresh": true,
       "close_confirmed": true,
       "price_previous": 352.30999755859375,
-      "price_current": 351.75,
-      "return": -0.001589502320326952,
+      "price_current": 351.45001220703125,
+      "return": -0.0024409904842949137,
       "previous_close_date": "2026-12-28",
       "previous_close_basis": "CIERRE BASE FIJA",
       "provider_previous_close": null,
       "level_coefficient": 0.03777546779403357,
       "return_coefficient": 0.3516525298114298,
-      "level_contribution": 13.287520796551307,
-      "return_contribution": -0.0005589525120841104,
-      "level_weight_abs_pct": 17.245182700374077,
-      "return_weight_abs_pct": 13.18025437349494,
+      "level_contribution": 13.276188617339413,
+      "return_contribution": -0.0008583804790479337,
+      "level_weight_abs_pct": 17.233009789589797,
+      "return_weight_abs_pct": 18.905974311736397,
       "source": "YAHOO INDEX SPBLSCUP · CIERRE REGULAR CONFIRMADO + CIERRE BASE FIJA"
     }
   ],
