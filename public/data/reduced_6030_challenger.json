@@ -1,33 +1,33 @@
 {
-  "generated_at_lima": "2026-12-29T20:39:31.166035-05:00",
-  "signal_date": "2026-12-29",
-  "mode": "CIERRE DIARIO",
-  "market_open": false,
+  "generated_at_lima": "2026-12-30T15:08:18.350362-05:00",
+  "signal_date": "2026-12-30",
+  "mode": "INTRADÍA PROVISIONAL",
+  "market_open": true,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
-    "return_estimated": -0.004816200347795861,
+    "return_estimated": -0.008232292140714723,
     "signal": "BAJA",
-    "vc_estimated": 71.07040930401229
+    "vc_estimated": 70.82645131150107
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": -0.004112249474633653,
+    "return_estimated": -0.006377762594774583,
     "signal": "BAJA",
-    "vc_estimated": 59.99434373613349,
+    "vc_estimated": 59.611714054755126,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -11.0760655678788,
-    "return_difference_pp": 0.07039508731622084
+    "vc_difference": -11.214737256745948,
+    "return_difference_pp": 0.185452954594014
   },
   "cycle": {
     "train_window": 60,
     "freeze_horizon": 30,
     "cycle_start": "2026-11-16",
-    "cycle_day": 30,
+    "cycle_day": 31,
     "anchor_date": "2026-11-13",
     "anchor_vc": 63.9162655,
     "train_start": "2026-08-20",
@@ -44,8 +44,8 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": -0.00590638158111878,
-    "source": "ULTIMO CORTE YAHOO"
+    "return": -0.012108701779854458,
+    "source": "INTRADIA YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
@@ -66,9 +66,9 @@
     "official_better_blocks": 3
   },
   "forward_sbs": {
-    "evaluated": 90,
+    "evaluated": 91,
     "pending": 2,
-    "challenger_vc_mae": 0.7275386032618862,
+    "challenger_vc_mae": 0.7334466672479492,
     "official_vc_mae": 4.722675965265865
   },
   "ledger": "data/rolling90/reduced_6030_shadow.csv"
