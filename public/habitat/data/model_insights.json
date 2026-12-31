@@ -1,5 +1,5 @@
 {
-  "generated_for": "2026-12-29",
+  "generated_for": "2026-12-30",
   "current_signal": "BAJA",
   "confidence": {
     "historical_accuracy": 0.8636363636363636,
@@ -29,32 +29,46 @@
   },
   "contributions": [
     {
-      "feature": "ret_EPU",
-      "label": "EPU",
-      "value": -0.007799667221436768,
-      "coefficient": 0.13254724136673826,
-      "contribution_pp": -0.10338243737800161
+      "feature": "ret_EEM",
+      "label": "EEM",
+      "value": -0.006345859567362333,
+      "coefficient": 0.5232800876301522,
+      "contribution_pp": -0.3320661950498001
+    },
+    {
+      "feature": "ret_SPY",
+      "label": "SPY",
+      "value": -0.009045640869538074,
+      "coefficient": 0.0978426309628938,
+      "contribution_pp": -0.08850493014210836
     },
     {
       "feature": "ret_MCHI",
       "label": "MCHI",
-      "value": -0.005544856577468837,
+      "value": 0.005361355227824438,
       "coefficient": -0.13099045453950903,
-      "contribution_pp": 0.07263232834390294
+      "contribution_pp": -0.0702286358240496
     },
     {
       "feature": "ret_FCX",
       "label": "FCX",
-      "value": -0.013600169930788497,
+      "value": -0.014575569663081156,
       "coefficient": 0.040668844180734465,
-      "contribution_pp": -0.05531031917467476
+      "contribution_pp": -0.059277157147328785
+    },
+    {
+      "feature": "ret_EPU",
+      "label": "EPU",
+      "value": -0.003999460860344417,
+      "coefficient": 0.13254724136673826,
+      "contribution_pp": -0.05301175039928942
     },
     {
       "feature": "ret_NEM",
       "label": "NEM",
-      "value": -0.014910173738647003,
+      "value": -0.01504189209553286,
       "coefficient": 0.0341176183950026,
-      "contribution_pp": -0.050869961781834776
+      "contribution_pp": -0.051319353445419616
     },
     {
       "feature": "intercept",
@@ -64,25 +78,11 @@
       "contribution_pp": -0.038636909833583616
     },
     {
-      "feature": "ret_EEM",
-      "label": "EEM",
-      "value": -0.0007046136199541086,
-      "coefficient": 0.5232800876301522,
-      "contribution_pp": -0.03687102767949847
-    },
-    {
-      "feature": "ret_SPY",
-      "label": "SPY",
-      "value": -0.0031276198991893045,
-      "coefficient": 0.0978426309628938,
-      "contribution_pp": -0.030601455958858225
-    },
-    {
       "feature": "ret_USD_PEN",
       "label": "USD/PEN",
-      "value": 0.0011428571428571122,
+      "value": 1.0006634680648219e-05,
       "coefficient": 0.14292074102306865,
-      "contribution_pp": 0.01633379897406455
+      "contribution_pp": 0.00014301556437053812
     }
   ],
   "quality": {
@@ -91,7 +91,7 @@
     "critical": [],
     "training_n": 90,
     "latest_sbs_date": "2026-12-28",
-    "fx_provisional": false
+    "fx_provisional": true
   },
   "challenger_huber": {
     "status": "NO APLICA EN HÁBITAT",
