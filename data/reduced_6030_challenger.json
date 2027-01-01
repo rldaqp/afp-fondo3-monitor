@@ -1,8 +1,8 @@
 {
-  "generated_at_lima": "2026-12-31T15:28:10.090979-05:00",
+  "generated_at_lima": "2026-12-31T20:35:05.109664-05:00",
   "signal_date": "2026-12-31",
-  "mode": "INTRADÍA PROVISIONAL",
-  "market_open": true,
+  "mode": "INTRADIA PROVISIONAL - ULTIMO CORTE",
+  "market_open": false,
   "role": "UNICO CHALLENGER EN SOMBRA; no reemplaza el OLS rolling 90 oficial.",
   "official": {
     "model": "OLS rolling 90 oficial · SPY EEM EPU MCHI NEM FCX USD/PEN",
@@ -12,16 +12,16 @@
   },
   "challenger": {
     "model": "OLS 60/30 · sin NEM ni FCX + QQQ",
-    "return_estimated": 0.0023457768996987603,
+    "return_estimated": 0.0021566549728627726,
     "signal": "SUBE",
-    "vc_estimated": 59.88178033156823,
+    "vc_estimated": 59.87048187754201,
     "blind_chain": true,
     "reanchored_with_latest_sbs": false
   },
   "comparison": {
     "same_signal": true,
-    "vc_difference": -12.338406434422701,
-    "return_difference_pp": -0.8938111587955384
+    "vc_difference": -12.349704888448919,
+    "return_difference_pp": -0.9127233514791373
   },
   "cycle": {
     "train_window": 60,
@@ -44,8 +44,8 @@
     "rule": "Coeficientes congelados 30 sesiones. El VC se encadena desde el ancla del ciclo y no se corrige con SBS dentro del bloque."
   },
   "qqq": {
-    "return": -0.010304234224495445,
-    "source": "INTRADIA YAHOO"
+    "return": -0.010692522926807224,
+    "source": "ULTIMO CORTE YAHOO"
   },
   "blind_backtest": {
     "design": "Bloques no superpuestos: entrenar 60 observaciones, congelar 30, un solo VC SBS como ancla al inicio; dentro del bloque SBS solo evalua y nunca corrige.",
