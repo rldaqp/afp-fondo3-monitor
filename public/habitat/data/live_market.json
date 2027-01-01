@@ -1,11 +1,11 @@
 {
-  "generated_at_lima": "2026-12-31T15:28:04.162289-05:00",
+  "generated_at_lima": "2027-01-01T02:18:20.563575-05:00",
   "mode": "INTRADIA PROVISIONAL - ULTIMO CORTE",
   "market_open": false,
   "signal_date": "2026-12-31",
   "vc_base": 28.690383686321585,
-  "vc_estimated": 28.87111065953109,
-  "return_estimated": 0.0062992177164806155,
+  "vc_estimated": 28.89804464131439,
+  "return_estimated": 0.0072379985316057115,
   "signal": "SUBE",
   "assets": [
     {
@@ -14,8 +14,8 @@
       "timestamp": "2026-12-31T15:25:00-05:00",
       "precio_anterior": 729.6099853515625,
       "precio_actual": 723.2899780273438,
-      "retorno": -0.008662172189397133,
-      "retorno_modelo": -0.008662172189397133,
+      "retorno": -0.008497707448512748,
+      "retorno_modelo": -0.008497707448512748,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -25,8 +25,8 @@
       "timestamp": "2026-12-31T15:25:00-05:00",
       "precio_anterior": 104.7699966430664,
       "precio_actual": 106.3499984741211,
-      "retorno": 0.015080670818740982,
-      "retorno_modelo": 0.015080670818740982,
+      "retorno": 0.011262769332673006,
+      "retorno_modelo": 0.011262769332673006,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -36,8 +36,8 @@
       "timestamp": "2026-12-31T15:25:00-05:00",
       "precio_anterior": 50.02999877929688,
       "precio_actual": 56.70479965209961,
-      "retorno": 0.133415971130602,
-      "retorno_modelo": 0.133415971130602,
+      "retorno": 0.12532481732456668,
+      "retorno_modelo": 0.12532481732456668,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -47,8 +47,8 @@
       "timestamp": "2026-12-31T15:10:00-05:00",
       "precio_anterior": 72.22000122070312,
       "precio_actual": 73.88500213623047,
-      "retorno": 0.02305456781202664,
-      "retorno_modelo": 0.02305456781202664,
+      "retorno": 0.024093019030173135,
+      "retorno_modelo": 0.024093019030173135,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -58,8 +58,8 @@
       "timestamp": "2026-12-31T15:25:00-05:00",
       "precio_anterior": 46.880001068115234,
       "precio_actual": 47.34000015258789,
-      "retorno": 0.009812266936690017,
-      "retorno_modelo": 0.009812266936690017,
+      "retorno": 0.009598992164816966,
+      "retorno_modelo": 0.009598992164816966,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -69,8 +69,8 @@
       "timestamp": "2026-12-31T15:25:00-05:00",
       "precio_anterior": 56.369998931884766,
       "precio_actual": 56.404998779296875,
-      "retorno": 0.0006208949454549195,
-      "retorno_modelo": 0.0006208949454549195,
+      "retorno": 0.0008869831117250815,
+      "retorno_modelo": 0.0008869831117250815,
       "estado": "INTRADÍA YAHOO · USADO POR MODELO",
       "usado_modelo": true
     },
@@ -80,18 +80,19 @@
       "timestamp": "2026-12-31T15:15:00-05:00",
       "precio_anterior": 3.4971001148223877,
       "precio_actual": 3.484800100326538,
-      "retorno": -0.0035172039953091927,
-      "retorno_modelo": -0.0035172039953091927,
+      "retorno": 0.004019737677992019,
+      "retorno_modelo": 0.004019737677992019,
       "estado": "YAHOO PEN=X · PROVISIONAL · USADO POR MODELO",
       "usado_modelo": true
     }
   ],
-  "action": "ULTIMO_CORTE",
+  "action": "CIERRE",
   "engine": "LIVE HABITAT INDEPENDIENTE",
-  "fx_fresh": false,
+  "warning": null,
   "fx_source": "YAHOO PEN=X PROVISIONAL",
   "fx_provisional": true,
   "fx_rule": "Histórico/entrenamiento: BCRP. Predicción: BCRP si existe; si está rezagado, Yahoo PEN=X provisional; 0 % solo si ambas fuentes faltan.",
-  "checked_at_lima": "2026-12-31T20:35:02.076610-05:00",
-  "note": "Snapshot calculado con los coeficientes propios de Habitat y los mismos retornos de mercado del motor en vivo."
+  "model_snapshot_source": "PREDICCION OLS EXACTA DE HÁBITAT",
+  "model_snapshot_date": "2026-12-31",
+  "note": "Cierre diario de Hábitat alineado con el OLS exacto del mismo día."
 }
